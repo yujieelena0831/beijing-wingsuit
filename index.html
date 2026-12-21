@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#172235">
-<title>翼装北京 · 下班飞行 | 穿云飞行</title>
+<title>翼装北京 · 下班飞行 | 北京飞行手账</title>
 <style>
 :root{--accent:#ff9953;--safeT:max(env(safe-area-inset-top),22px);--safeB:max(env(safe-area-inset-bottom),24px);--pad:clamp(18px,4vw,65px);--hud:1;--offset:0px;color:#fff;background:#151f31;-webkit-tap-highlight-color:transparent;user-select:none;font-family:"SF Pro Display","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box;-webkit-user-select:none}html,body,#view{padding:0;margin:0;overflow:hidden;height:100%;width:100%;touch-action:none;overscroll-behavior:none}#view{position:fixed;inset:0}button,a,input{font:inherit;color:inherit;cursor:pointer}button{border:none;outline-offset:3px;background:none;padding:0;display:flex;align-items:center;justify-content:center;transition:background-color .18s,transform .18s,box-shadow .18s}button:active{transform:scale(.964)}button:focus-visible{outline:2px solid #fff}button:disabled{opacity:.47;cursor:default}i{display:inline-flex;align-items:center;justify-content:center;font-style:normal}svg{width:1.38em;height:1.38em;flex:none;vertical-align:middle}#city,#fx,#shade,#game,#capture,#loader{position:absolute;inset:0;width:100%;height:100%}#fx,#shade,#game{pointer-events:none}#game button{pointer-events:auto}#shade{background:linear-gradient(180deg,rgba(23,29,53,.49),transparent 30%,transparent 65%,rgba(5,12,27,.74)),linear-gradient(105deg,#16243c40,transparent 35%)}[hidden],body:not([data-mode=home]) .home,body:not([data-mode=fly]) .fly,body[data-mode=photo] #tools{display:none!important}body:not([data-mode=home]) #shade{background:linear-gradient(#06152e55,transparent 18%,transparent 85%,#050e2530)}body[data-mode=photo] #shade{display:none}
@@ -88,7 +88,7 @@ header{position:absolute;left:var(--pad);top:calc(var(--safeT) + 2.5vh);pointer-
 #anchorMark span{background:#102938aa;border-radius:14px;padding:3px 6px}
 #anchorMark.tied i{border-color:#ffc76f;outline-color:#ffc76f}
 #tutorial{bottom:calc(var(--safeB) + var(--offset) + 167px)}#advice{background:#0e213788;padding:5px 11px;border-radius:30px;max-width:74%;text-align:center;font-size:13px}#advice:empty{display:none}
-body[data-land="1"] :is(#brake,#boost,#webShot,#bearing,#aim,#tutorial,#anchorMark,#cloudBtn,#changeMethod){display:none!important}
+body[data-land="1"] :is(#brake,#boost,#webShot,#bearing,#aim,#tutorial,#anchorMark,#changeMethod){display:none!important}
 body[data-land="1"] #maneuvers{top:auto;bottom:calc(var(--safeB) + 8px);left:50%;right:auto;transform:translateX(-50%);padding:0;background:#ffad67;color:#251913;white-space:nowrap}
 body[data-land="1"] #groundBtn{padding:0 28px;font-size:18px;height:54px}body[data-land="1"] #groundBtn svg{color:inherit}
 body[data-land="1"] #localName{bottom:calc(var(--safeB) + 75px)}body[data-land="1"] #advice{top:calc(var(--safeT) + 76px);white-space:nowrap}
@@ -163,8 +163,6 @@ body[data-land="1"] #maneuvers #groundBtn{flex-direction:row;height:51px;padding
 .pairSwitch [aria-pressed=true],#zoomMenu [aria-pressed=true]{transition:transform .18s}
 @media(orientation:landscape) and (max-height:590px){#anchorMark.off{top:47%!important}}
 
-#cloudBtn{border-radius:0!important;border-top:1px solid #ffffff32!important;color:#c0f6ff}
-#cloudBtn[data-lit="1"]{color:#fff2d4;background:linear-gradient(95deg,#ffa37711,#ffa37744)}
 #groundBtn:disabled{opacity:1}
 #webShot[data-air="1"]:not(.pressed){box-shadow:0 0 29px #a8f8ffaa,inset 0 0 16px #aaffff3b}
 @media(max-height:360px) and (orientation:landscape){#maneuvers{top:calc(var(--safeT) + 46px)}#maneuvers button{height:30px}}
@@ -174,6 +172,141 @@ body[data-third="1"] #aim{display:none}
 @media(orientation:portrait){#anchorMark.off{top:max(calc(var(--safeT) + var(--offset) + 295px),43%)!important}}
 @media(orientation:landscape) and (max-height:510px){#anchorMark.off{top:58%!important}}
 @media(orientation:landscape){#launch{white-space:nowrap}}
+</style><style>
+/* Departure board */
+.strip{flex-direction:column}
+#stripTop,#bookBar,#bookBar button,#launch span,.starStrip,.bookStat,.totalStars,.tasks>div,.trailGrid button,.bigPrint>span{display:flex;align-items:center}
+#stripTop{align-items:stretch;flex:1}
+#bookBar{justify-content:space-between;border-top:1px solid #ffffff22;background:linear-gradient(94deg,#ffb1570f,#fff1c804);padding:0 7px}
+#bookBar button{gap:8px;height:47px;font-size:15px;font-weight:500;padding:0 12px;white-space:nowrap}
+#bookBar button:hover{background-color:#f4e3d118}
+#bookBar i{display:flex}
+#bookBar svg{width:20px;height:20px}
+#bookBar #goalBtn{color:#ffdb9c}
+#bookBar #goalBtn i:last-child svg{width:12px}
+#bookBar #homeTask{font-weight:600}
+#albumBtn{margin-left:auto}
+#albumBtn b{color:#c7d7e9;font-weight:500;font-size:.93em}
+#launch{flex-direction:column;gap:5px}
+#launch span{gap:9px}
+#launch small{font-size:14px;letter-spacing:.04em;font-weight:500;color:#4a240f}
+#launch span i{display:flex}
+#launch span svg{width:1.05em;height:1.05em}
+#questHUD{position:absolute;top:calc(var(--safeT) + var(--offset) + 138px);left:var(--pad);display:flex;align-items:flex-start;flex-direction:column;gap:8px;border-radius:17px;font-size:14px;line-height:1.3;white-space:nowrap;text-align:left;background:linear-gradient(109deg,#0e2138d9,#1b2b428c);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #fff4;padding:11px 16px;box-shadow:0 4px 20px #08183812}
+#questHUD span{display:flex;gap:8px;align-items:center}
+#questHUD span:first-child{font-weight:650;color:#ffe1a5}
+#questHUD span.complete,#questHUD span.complete svg{color:#95ffdf}
+#questHUD svg{width:18px;height:18px;color:#ffcf7b}
+#questHUD span+span:not(.complete) svg{color:#bbdaee}
+#nextRing{position:absolute;transform:translate(-50%,-100%);font-size:13px;color:#ffe19f;background:#402916ba;padding:4px 9px;border-radius:14px;white-space:nowrap;pointer-events:none;border:1px solid #ffd66a66}
+#nextRing:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#ffcc77}
+#questHUD:not([hidden])~#advice{top:auto;bottom:calc(var(--safeB) + var(--offset) + 170px);max-width:86%;white-space:nowrap;padding:8px 15px;background:#10253bc9;pointer-events:none}
+#game:has(#tutorial:not([hidden])) #advice{display:none}
+#game:has(#tutorial:not([hidden])) #questHUD~#advice:empty{display:none}
+/* Stamp album and trip end */
+.bookStat{justify-content:space-between;gap:6px;margin:14px 0 12px;font-size:16px}
+.bookStat b{font-weight:600}
+.bookStat small,.travelFacts{color:#cbdaea;font-size:14px}
+.totalStars{gap:5px;color:#ffd783}
+.totalStars svg,.starStrip svg{width:19px;height:19px}
+.starStrip{gap:3px;color:#627486}
+.starStrip i{display:flex;align-items:center}
+.starStrip i.lit,.tasks .earned svg,.tasks .earned em{color:#ffd783}
+.progressRail{height:6px;border-radius:9px;background:#ffffff21;overflow:hidden}
+.progressRail i{display:block;height:100%;background:linear-gradient(90deg,#ff8c49,#ffde8c);border-radius:9px}
+.tasks{display:grid;gap:9px;margin:12px 0 16px}
+.tasks>div{gap:10px;border-radius:15px;border:1px solid #ffffff19;padding:13px;background:#ffffff09}
+.tasks>div>div{flex:1}
+.tasks b{font-size:16px;font-weight:600}
+.tasks small{display:block;margin-top:4px;font-size:14px;color:#ccdaea;line-height:1.55}
+.tasks svg{width:20px;height:20px;min-width:20px;color:#718296}
+.tasks em{font-style:normal;color:#b1c2d8;font-size:13px}
+.tasks.brief{gap:0;border-radius:16px;background:#ffffff0a;padding:7px 10px}
+.tasks.brief>div{padding:7px 3px;border:none;background:none;gap:7px}
+.tasks.brief b{font-weight:500;font-size:14px}
+.tasks.brief svg{width:17px;height:17px}
+.trailGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.trailGrid button,.collection button,.arrivalOps button{border:1px solid #ffffff20;background:#ffffff0a;border-radius:13px;min-height:44px;font-size:14px}
+.trailGrid button{padding:10px 1px;gap:4px;flex-direction:column}
+.trailGrid button[aria-pressed=true]{border-color:#ffbe72;color:#ffce8d;background:#ffb7761c}
+.trailGrid button:disabled{opacity:.68}
+.trailGrid button i{width:53%;height:5px;border-radius:60% 85% 35% 25%;background:linear-gradient(90deg,transparent,var(--tone,#b5babf));transform:rotate(-8deg) translateY(-2px);box-shadow:0 2px 6px var(--tone,#0002)}
+.trailGrid button:nth-child(2){--tone:#ffbe5f}
+.trailGrid button:nth-child(3){--tone:#63fbdf}
+.trailGrid button:nth-child(4){--tone:#ff94ca}
+.trailGrid small{font-size:12px}
+.collection{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.collection button{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:5px;text-align:left;padding:6px 6px 10px;min-width:0}
+.collection button:hover,.arrivalOps button:hover{background:#ffffff18}
+.collection .print>span:first-child{display:flex;align-items:stretch;aspect-ratio:7/4;overflow:hidden}
+.print b,.print .starStrip{padding-left:4px}
+.print b{font-weight:550;font-size:14px}
+.print .starStrip svg{width:13px;height:13px}
+.print .starStrip{gap:1px}
+.print.pending{color:#e3ebf4}
+.print .locked{position:relative;width:100%;border:1px dashed #e3f4ff42;border-radius:8px;display:grid;place-items:center;background:repeating-linear-gradient(-40deg,#ffffff05,#ffffff05 3px,transparent 3px,transparent 8px);color:#8395ad}
+.print .locked svg{width:31px;height:31px}
+.print .locked em{position:absolute;top:8px;left:10px;font-size:12px;font-style:normal;letter-spacing:1px}
+.print>span>svg,.bigPrint>svg{display:block;width:100%;height:auto;border-radius:9px}
+.bigPrint{display:block;width:100%;position:relative;box-shadow:0 8px 28px #080c1826;margin-top:12px;animation:postIn .42s ease-out}
+.bigPrint>span{position:absolute;bottom:10%;right:5%;gap:4px;padding:6px 10px;background:#0d1e37e0;border:1px solid #fff4;font-size:13px;border-radius:20px}
+.bigPrint>span svg{width:14px;height:14px}
+@keyframes postIn{0%{opacity:.04;transform:translateY(10px) rotate(-3deg)}100%{opacity:1;transform:none}}
+.blankCard{display:grid;place-items:center;padding:22px 8px;border:1px dashed #ffffff3d;background:#ffffff0a;border-radius:12px;margin:12px 0;gap:9px}
+.blankCard svg{width:52px;height:50px;color:#ffdfb5}
+.arrivalOps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.arrivalOps button{padding:8px 1px;font-size:14px;white-space:nowrap}
+#content .hint{overflow-wrap:anywhere}
+#panel:has(.bigPrint)>.top h2{font-size:21px}
+@media(max-width:880px){#bookBar button{font-size:14px;padding:0 8px;height:43px}#bookBar{padding:0 4px}}
+@media(max-width:660px) and (orientation:portrait){
+ #bookBar button{font-size:13px;gap:5px;height:43px;padding:0 7px}
+ #bookBar svg{width:17px;height:17px}
+ #bookBar #goalBtn i:last-child svg{width:11px}
+ #launch{flex-direction:row;gap:10px}
+ #launch small{border-left:1px solid #60230047;padding-left:10px;letter-spacing:0;font-size:14px}
+ #launch span{gap:6px}
+ #questHUD{left:3.5vw;top:calc(var(--safeT) + var(--offset) + 103px);font-size:13px;padding:10px 11px;gap:7px;border-radius:15px}
+ #questHUD svg{width:16px;height:16px}
+ #questHUD span{gap:6px}
+ #questHUD:not([hidden])~#advice{bottom:calc(var(--safeB) + var(--offset) + 134px)}
+ #nextRing{font-size:12px}
+}
+@media(max-width:365px){#bookBar button{font-size:12px;padding:0 5px;gap:4px}#bookBar svg{width:15px}#bookBar{padding:0 2px}.arrivalOps button{font-size:12px}}
+@media(max-height:650px) and (orientation:portrait){#bookBar button{height:36px}#map{height:56px}#route{padding-top:7px;padding-bottom:7px}}
+@media(max-height:590px) and (orientation:landscape){
+ #deck{width:min(78%,680px);gap:10px}
+ #map{height:50px}
+ #route{padding:6px 9px}
+ #bookBar button{font-size:13px;gap:6px;height:36px}
+ #bookBar svg{height:16px;width:16px}
+ #launch{min-width:112px}
+ #launch small{font-size:12px}
+ #questHUD{left:var(--pad);top:calc(var(--safeT) + var(--offset) + 48px);font-size:12px;padding:8px 12px;gap:4px}
+ #questHUD span{gap:6px}
+ #questHUD svg{width:15px;height:15px}
+ #questHUD:not([hidden])~#advice{left:24%;bottom:calc(var(--safeB) + 80px);max-width:33%;white-space:normal}
+ #bearing{top:calc(var(--safeT) + 45px)}
+ #preflight{gap:6px}
+}
+@media(max-height:400px) and (orientation:landscape){
+ #bookBar button{font-size:12px;height:32px;gap:4px}
+ #map{height:46px}#route{padding:4px 8px}
+ #launch{min-width:105px}
+ #deck{width:min(85%,660px)}
+}
+
+.collection .print>span:first-child{position:relative;border-radius:8px;background:#102338}
+.print.pending>span:first-child>svg{filter:saturate(.58);opacity:.67}
+.print .seal{position:absolute;bottom:5px;right:5px;display:grid;place-items:center;background:#0c172cd9;border:1px solid #ffffff60;width:26px;height:26px;border-radius:50%;color:#fff}
+.print .seal svg{width:14px;height:14px}
+#bookBar,#bookBar button{touch-action:manipulation}
+#panel{scrollbar-width:none}
+#panel::-webkit-scrollbar{display:none}
+
+#exportPicture{display:block;width:100%;aspect-ratio:7/4;height:auto;border-radius:9px;touch-action:auto;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+#getPrint{display:flex;width:100%;align-items:center;justify-content:center;text-decoration:none;border-radius:15px}
+.photoPanel{margin-top:14px}
 
 </style>
 </head>
@@ -197,7 +330,7 @@ body[data-third="1"] #aim{display:none}
 <div id="deck" class="home">
 <button id="along"><i data-icon="fly"></i>沿途试飞</button>
 <button id="see"><i data-icon="camera"></i>近看地标</button>
-<div class="strip">
+<div class="strip"><div id="stripTop">
 <button id="route" aria-label="选择目的地">
 <span id="map"></span>
 <span class="place"><span class="from"><i data-icon="pin"></i><span id="fromName">国贸 CBD</span> 出发</span>
@@ -206,7 +339,9 @@ body[data-third="1"] #aim{display:none}
 </button>
 <button id="weather" aria-label="选择天气"></button>
 </div>
-<button id="launch" class="primary" disabled><i data-icon="fly"></i><span>起飞</span></button>
+<div id="bookBar"><button id="goalBtn" aria-label="本程目标"><i data-icon="halo"></i><b id="homeTask">穿过 3 道金环</b><i data-icon="nextSign"></i></button>
+<button id="albumBtn" aria-label="飞行手账"><i data-icon="stamp"></i>飞行手账 <b id="albumCount">0/18</b></button></div></div>
+<button id="launch" class="primary" disabled><span><i data-icon="fly"></i><b>起飞</b></span><small id="launchNote">抵达收明信片</small></button>
 </div>
 <div id="section" hidden>
  <div class="sectionTop"><button id="secExit" class="round" aria-label="回国贸" data-icon="close"></button><strong id="secDest"></strong></div>
@@ -222,11 +357,11 @@ body[data-third="1"] #aim{display:none}
 <div id="game" class="fly">
 <div id="telemetry"><span id="clock"></span><span id="meters"></span><span id="speed"></span></div>
 <div id="bearing"><i data-icon="diamond"></i><b id="target"></b></div>
-<div id="localName"></div><div id="aim"></div><div id="advice"></div>
+<button id="questHUD" aria-label="查看本程目标" hidden></button><span id="nextRing" hidden></span><div id="localName"></div><div id="aim"></div><div id="advice"></div>
 <button id="brake" class="speedkey"><i data-icon="slow"></i><b>减速</b><small>Ctrl</small></button>
 <button id="boost" class="speedkey"><i data-icon="fast"></i><b>加速</b><small>Shift</small></button>
 <div id="maneuvers">
-<button id="changeMethod" title="切换飞行方式 M"></button><button id="cloudBtn" title="穿云或俯冲 F"></button><button id="groundBtn" title="降落或起飞 L"></button>
+<button id="changeMethod" title="切换飞行方式 M"></button><button id="groundBtn" title="降落或起飞 L"></button>
 </div>
 <button id="webShot" class="speedkey" title="按住发射蛛丝 E"><i data-icon="web"></i><b>按住吐丝</b><small>E</small></button>
 <div id="anchorMark" hidden><i></i><span></span></div>
@@ -2095,6 +2230,11 @@ function makeTraffic(scene,u) {
         gesture('air',460,2350,.165,.15,.67,-.42);
         gesture('air',1200,280,.204,.17,.82,.42,.095);
         break;
+      case 'ring':
+        gesture('sine',783.99,784,.046,.014,.26);
+        gesture('sine',1174.66,1175,.038,.018,.36,.19,.057);break;
+      case 'stamp':
+        [659.25,880,987.77,1318.51].forEach((v,i)=>gesture('sine',v,v,.04,.011,.49,.1,i*.064));break;
       case 'cast':
         gesture('triangle',1160,206,.075,.019,.28);
         gesture('air',3400,760,.062,.024,.21,.28);
@@ -3460,6 +3600,107 @@ function makeThrusters(T,scene,camera){
 }
 
 </script><script>
+// Natural patches and the named route banks share one ellipsoid field.
+// Coordinates and clock are in metres and seconds, independent of the camera.
+const beijingMist=(()=>{
+ const {sin,cos,abs,max,min,floor,sqrt}=Math,cell=372;
+ const grey={clear:0,cloud:.37,fog:.62,rain:.91,snow:.78};
+ const ease=(a,b,v)=>{const k=min(1,max(0,(v-a)/(b-a)));return k*k*(3-2*k)};
+ let oldX,oldZ,local=[],near=[],fixed=[],stamp=[];
+ function cluster(out,x,y,z,r,h,seed,gate,route){
+   const roll=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+   const tilt=roll()*Math.PI,ax=cos(tilt),az=sin(tilt),phase=roll()*6.28;
+   // The wide heart is optically thin. Smaller, higher lobes pick up the sunlight.
+   function piece(dx,dy,dz,width,height,alpha,depth,light){
+     out.push({x:x+r*(dx*ax-dz*az),y:y+h*dy,z:z+r*(dx*az+dz*ax),
+       r:r*width,h:h*height,a:alpha,k:depth,light,gate,route,
+       phase:phase+.36*roll(),i:floor(roll()*8),d:0,w:0,cx:0,cy:0,cz:0,
+       wind:r*(route?.058:.176),bob:h*(route?.067:.133)});
+   }
+   piece(0,0,0,1,1,.59,1,.03);
+   piece(-.035,-.29,0,1.12,.46,.36,.5,-.5);
+   piece(.055,.39,.09,.56,.64,.53,.67,.71);
+   for(let s of [-1,1]){
+     let u=.47+roll()*.28,v=(roll()-.5)*.64;
+     piece(s*u,.13+roll()*.23,v,.45+roll()*.18,.51+roll()*.2,.48,.59,.56);
+     piece(s*(.84+roll()*.35),-.13+roll()*.21,-v,.34+roll()*.14,.31+roll()*.16,.37,.41,.32);
+     if(route){
+       piece(s*.33,-.12,-.58,.37,.42,.33,.38,-.16);
+       piece(s*(1.09+roll()*.28),-.33+roll()*.29,v,.21+.16*roll(),.21+.1*roll(),.23,.29,.02);
+     }
+   }
+ }
+ function select(x,z,banks){
+   const ix=floor(x/cell),iz=floor(z/cell);
+   if(oldX!==ix||oldZ!==iz){
+     oldX=ix;oldZ=iz;local.length=near.length=0;
+     for(let i=ix-4;i<=ix+4;i++)for(let j=iz-4;j<=iz+4;j++){
+       let seed=(Math.imul(i,92729419)^Math.imul(j,61217623)^2741877)>>>0;
+       let roll=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+       roll();roll();let gate=roll();
+       if(gate>.83)continue;
+       const xx=(i+.08+.84*roll())*cell,zz=(j+.08+.84*roll())*cell;
+       const alt=89+229*roll(),r=43+roll()*54,h=16+r*(.08+.12*roll());
+       if((xx-224)**2+(zz+124)**2<205**2)continue;
+       let begin=local.length;
+       cluster(local,xx,alt,zz,r,h,seed,gate,false);
+       if(abs(i-ix)<=1&&abs(j-iz)<=1)
+         for(let n=begin;n<local.length;n++)near.push(local[n]);
+     }
+   }
+   const size=banks?.length||0;
+   let changed=stamp.length!==size*5;
+   for(let n=0;!changed&&n<size;n++){
+     const b=banks[n],k=n*5;
+     changed=stamp[k]!==b.x||stamp[k+1]!==b.y||stamp[k+2]!==b.z||stamp[k+3]!==b.r||stamp[k+4]!==b.h
+   }
+   if(changed){
+     stamp.length=fixed.length=0;
+     for(let n=0;n<size;n++){
+       const b=banks[n],r=b.r||86,h=b.h||33;
+       stamp.push(b.x,b.y,b.z,b.r,b.h);
+       const seed=Math.imul(b.x|0,103813)^Math.imul(b.z|0,425789)^994711;
+       cluster(fixed,b.x,b.y,b.z,r,h,seed,0,true)
+     }
+   }
+ }
+ function sample(x,y,z,weather,t,banks,live=null,aft=null,intensity=1){
+   select(x,z,banks);
+   // Drawing and proximity tests use the same drift and density kernel.
+   const fog=grey[weather]||0,limit=.45+fog*.47,range=weather==='fog'?835:1370;
+   let inside=0;
+   for(let pass=0;pass<2;pass++){
+     const set=pass===1?fixed:live?local:near;
+     for(let i=0;i<set.length;i++){
+       const q=set[i];
+       if(q.gate>=limit)continue;
+       const extent=live?range:q.r;
+       if(abs(q.x-x)>extent+q.wind||abs(q.z-z)>extent+q.wind)continue;
+       if(!live&&abs(q.y-y)>q.h+q.bob)continue;
+       const wx=q.x+q.wind*sin(q.phase+t*.051);
+       const wz=q.z+q.wind*.69*cos(q.phase+t*.038);
+       const wy=q.y+q.bob*sin(t*.114+q.phase);
+       const dx=x-wx,dz=z-wz,dy=y-wy,r2=dx*dx+dz*dz;
+       const exposure=ease(0,.09,limit-q.gate);
+       const norm=r2/(q.r*q.r)+dy*dy/(q.h*q.h);
+       if(norm<1)inside=max(inside,q.k*exposure*(1-ease(.021,.96,norm))*(q.route?.96:.76+.21*fog));
+       if(!live||r2>range*range)continue;
+       if(dx*aft[8]+dy*aft[9]+dz*aft[10]<-q.r*1.1)continue;
+       const d=sqrt(r2+dy*dy);
+       if(d<q.r*.30||d>range)continue;
+       // As the observer crosses the leading face, the camera veil takes over.
+       const distFade=(1-ease(.29*range,range,d))*ease(.34,1.09,d/q.r);
+       const strength=q.a*intensity*distFade*exposure*(q.route?.85+.1*fog:.45+.27*fog);
+       if(strength<.012)continue;
+       q.d=d;q.w=strength;q.cx=wx;q.cy=wy;q.cz=wz;
+       live.push(q)
+     }
+   }
+   return inside
+ }
+ return sample
+})();
+function flightMist(x,y,z,weather,t,banks){return beijingMist(x,y,z,weather,t||0,banks)}
 // Eight procedurally-grown 224 x 224 x 160 voxel puffs. RGB stores integrated
 // transmittance toward three light directions. A stores optical opacity.
 // The runtime projects the 3D ellipsoids into each viewing plane, far to near.
@@ -3481,7 +3722,7 @@ function makeClouds(T,scene,camera,puffs){
    vertexShader:`
     attribute vec4 shape,bank;
     uniform vec3 sunset;
-    varying vec2 tc;
+    varying vec2 tc,rim;
     varying vec4 lit;
     varying vec2 fill;
     void main(){
@@ -3491,7 +3732,7 @@ function makeClouds(T,scene,camera,puffs){
      vec3 up=cross(dir,across);
      float radius=shape.w;
      float ht=sqrt(mix(bank.x*bank.x,radius*radius,dir.y*dir.y));
-     vec2 uv=position.xy;
+     vec2 uv=position.xy;rim=uv;
      vec3 offset=radius*uv.x*across+ht*uv.y*up;
      gl_Position=projectionMatrix*viewMatrix*vec4(center+offset,1.);
      // Mirror by a fixed per-puff parity. Following the camera azimuth
@@ -3505,11 +3746,12 @@ function makeClouds(T,scene,camera,puffs){
    fragmentShader:`
     uniform sampler2D puffs;
     uniform float dark,grey;
-    varying vec2 tc;
+    varying vec2 tc,rim;
     varying vec4 lit;
     varying vec2 fill;
     void main(){
      vec4 p=texture2D(puffs,tc);
+     p.a*=1.-smoothstep(.58,.983,dot(rim,rim));
      float v=dot(p.rgb,lit.xyz+vec3(.12,.35,.12))/(.59+lit.x+lit.y+lit.z);
      float edge=1.-p.a;
      float glow=clamp((v-.12)*1.36+.05+fill.x*.17+fill.y*.115+.11*edge,0.,1.);
@@ -3558,7 +3800,7 @@ function makeClouds(T,scene,camera,puffs){
     const type=rand();
     if(type<.66)patch(x,375+rand()*29,z,.76+rand()*.66,0,.86+.14*rand());
     else if(type<.78)patch(x,highBand(x,z),z,.68+rand()*.53,1,.67);
-    else if(type<.89)patch(x,265+rand()*34,z,.46+rand()*.31,-1,.62);
+    else if(type<.89)patch(x,360+rand()*18,z,.46+rand()*.31,0,.67);
     else patch(x,372+rand()*28,z,1.2,2,.94)
    }
  }
@@ -3582,7 +3824,7 @@ function makeClouds(T,scene,camera,puffs){
     const dx=x-wx,dz=z-wz,r2=dx*dx+dz*dz;
     if(r2>far*far)continue;
     const wy=q.y+3*sin(q.phase+t*.12),dy=y-wy,b=sqrt(r2+dy*dy);
-    const opacity=q.layer===2?grey:q.layer===-1?.62+.32*grey:1;
+    const opacity=q.layer===2?grey:1;
     const w=opacity*q.a;
     if(!w)continue;
     // Optical immersion follows the same centres, radii, and weather as the
@@ -3598,12 +3840,16 @@ function makeClouds(T,scene,camera,puffs){
     q.d=b;q.w=strength;q.cx=wx;q.cy=wy;q.cz=wz;
     live.push(q)
    }
+   if(!home){
+     const view=st.mode==='watch'?.19:st.mode==='section'?.63:1;
+     fill=max(fill,view*beijingMist(x,y,z,weather,t,st.banks,live,aft,view))
+   }
    live.sort((a,b)=>b.d-a.d);
    let n=0;
    for(let i=max(0,live.length-cap);i<live.length;i++){
     const q=live[i];
     shapes.setXYZW(n,q.cx,q.cy,q.cz,q.r);
-    lights.setXYZW(n,q.h,q.w,q.i,q.layer===0?(q.cy-388)*.027:.18);
+    lights.setXYZW(n,q.h,q.w,q.i,q.layer===0?(q.cy-388)*.027:q.light??.18);
     n++
    }
    geo.instanceCount=n;shapes.needsUpdate=lights.needsUpdate=true;
@@ -4520,6 +4766,232 @@ function makeTether(engine,spots,landmarkBoxes){
 }
 
 </script><script>
+// Gold course markers, collection sparks and earned pilot ribbons.
+// Two fixed GPU batches. All depths are tested against the city and pilot.
+function makeFlightRings(T,scene,camera){
+ const {sin,cos,max,min,abs,hypot,exp}=Math;
+ const sat=x=>max(0,min(x,1)),smooth=x=>{x=sat(x);return x*x*(3-2*x)};
+ const V=()=>new T.Vector3(),maxGates=12,segments=112;
+ const shapes=new T.InstancedBufferGeometry(),xy=[],tri=[];
+ for(let i=0;i<segments;i++){
+  const a=i*6.2831853/segments,j=i*2,k=(j+2)%(segments*2);
+  for(const r of [.70,1.26])xy.push(r*cos(a),r*sin(a),0);
+  tri.push(j,j+1,k,k,j+1,k+1)
+ }
+ shapes.setAttribute('position',new T.Float32BufferAttribute(xy,3));
+ shapes.setIndex(tri);
+ function dynamic(g,name,len,width,instanced=false){
+  const Attr=instanced?T.InstancedBufferAttribute:T.BufferAttribute;
+  const a=new Attr(new Float32Array(len*width),width).setUsage(T.DynamicDrawUsage);
+  g.setAttribute(name,a);return a
+ }
+ const pose=dynamic(shapes,'pose',maxGates,4,true),beat=dynamic(shapes,'beat',maxGates,4,true);
+ const glTime={value:0};
+ function batch(g,props,order,name){
+  const m=new T.ShaderMaterial({transparent:true,depthTest:true,depthWrite:false,side:T.DoubleSide,toneMapped:false,...props});
+  m.forceSinglePass=true;
+  const o=new T.Mesh(g,m);o.name=name;o.visible=false;o.frustumCulled=false;o.renderOrder=order;scene.add(o);return o
+ }
+ const gate=batch(shapes,{
+  uniforms:{clockT:glTime},extensions:{derivatives:true},
+  vertexShader:`attribute vec4 pose,beat;
+   varying vec2 v;
+   varying vec2 power;
+   void main(){
+    vec3 world=pose.xyz+vec3(position.x*beat.x,position.y,position.x*beat.y)*pose.w;
+    v=position.xy;power=beat.zw;
+    gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+   }`,
+  fragmentShader:`varying vec2 v,power;
+   uniform float clockT;
+   float line(float d,float w,float aa){return 1.-smoothstep(max(.0,w-aa),w+aa,d);}
+   void main(){
+    float r=length(v),d=abs(r-1.);
+    float pixel=clamp(fwidth(r),.001,.23),aa=.59*pixel;
+    float w=.013+.007*power.y+.34*pixel;
+    float rim=line(d,w,aa);
+    float edge=line(d,w+.011+.62*pixel,aa);
+    vec2 a=abs(v);
+    float axis=min(a.x,a.y),height=max(a.x,a.y);
+    float t=clockT*.58;
+    float phase=dot(v,vec2(cos(t),sin(t)))/r;
+    float sparkle=smoothstep(.947,1.,abs(phase));
+    float gleam=1.-smoothstep(.0,.14+aa,d);
+    // Four inward-pointing gold fletchings with a small second barb.
+    float foot=1.-smoothstep(.079,.104+aa,axis);
+    float cut=height-.871-abs(axis)*.64-.018*sin(t*6.);
+    float fin=max(line(abs(cut),.022,aa),line(abs(cut+.067),.010,aa)*.85)*foot;
+    float part=smoothstep(.13,.145+aa,axis);
+    float arc=line(abs(r-1.083),.007+.3*pixel,aa)*part;
+    float fleck=abs(r-1.099)+abs(axis-.082)*.79;
+    float jewel=line(fleck,.026,aa);
+    float detail=clamp(1.28-pixel*9.,0.,1.);
+    float filigree=max(max(arc*.75,jewel),fin)*detail;
+    float halo=(.46+.16*power.y)*gleam*gleam+.24*gleam*sparkle;
+    vec3 deep=vec3(.95,.39,.048);
+    vec3 light=mix(vec3(1.,.742,.21),vec3(1.,1.,.855),
+      clamp(.19+.34*power.y+sparkle*.64+.42*(1.-smoothstep(0.,w,d)),.0,1.));
+    vec3 rgb=mix(vec3(1.,.66,.12),deep,edge);
+    rgb=mix(rgb,light,max(rim,filigree));
+    float alpha=max(max(halo,edge*.86),max(rim,filigree));
+    gl_FragColor=vec4(rgb,power.x*alpha);
+   }`
+ },24,'航线光环');
+ const samples=32,cap=300,particles=new T.BufferGeometry(),ix=[];
+ const pos=dynamic(particles,'position',cap*4,3),type=dynamic(particles,'kind',cap*4,4);
+ for(let i=0;i<cap*4;i+=4)ix.push(i,i+1,i+2,i+2,i+3,i);
+ particles.setIndex(ix);
+ const tint={value:new T.Vector3(1,.68,.089)};
+ const fx=batch(particles,{
+  uniforms:{tint},
+  vertexShader:`attribute vec4 kind;
+    varying vec4 v;
+    void main(){
+     gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
+     v=kind;
+     if(kind.z<.5)v.w*=smoothstep(.43,2.55,gl_Position.w);
+    }`,
+  fragmentShader:`varying vec4 v;uniform vec3 tint;
+   void main(){
+    vec3 light;
+    float alpha;
+    if(v.z<.5){
+      float a=abs(v.x);
+      float line=1.-smoothstep(.045,.29,a);
+      light=mix(tint,vec3(1.),line*.76);
+      alpha=.64*line+.26*(1.-smoothstep(.0,1.,a));
+    }else{
+      float r=length(v.xy);
+      float ray=abs(v.x)*abs(v.y)*26.+r*.96;
+      float flare=1.-smoothstep(.51,.97,ray);
+      float core=1.-smoothstep(.09,.35,r);
+      light=mix(vec3(1.,.665,.086),vec3(1.,1.,.91),max(core,flare*.73));
+      alpha=min(1.,.39*(1.-smoothstep(.0,.91,r))+.7*flare+.24*core);
+    }
+    gl_FragColor=vec4(light,alpha*v.w);
+   }`
+ },91,'拾光与飞行尾迹');
+ const right=V(),up=V(),fwd=V(),q=V(),tmp=V();
+ let n=0;
+ function star(point,size,alpha){
+  if(alpha<.015||n>=cap*4)return;
+  for(let i=0;i<4;i++){
+   const x=i===1||i===2?1:-1,y=i>1?1:-1;
+   tmp.copy(point).addScaledVector(right,x*size).addScaledVector(up,y*size*1.23);
+   pos.setXYZ(n,tmp.x,tmp.y,tmp.z);type.setXYZW(n++,x,y,1,alpha)
+  }
+ }
+ const history=Array.from({length:samples},()=>({t:-1,x:0,y:0,z:0,l:V(),r:V()}));
+ let clock=-1,lastSkin=0,age=0,reach=.648;
+ const look=V(),D=V(),p0=V(),p1=V(),norm=V(),old=V(),eye=V(),beam=V();
+ function strip(a,na,b,nb,fadeA,fadeB){
+  if(n>=cap*4)return;
+  for(let i=0;i<4;i++){
+   const side=i===1||i===2?1:-1;
+   tmp.copy(i<2?a:b).addScaledVector(i<2?na:nb,side);
+   pos.setXYZ(n,tmp.x,tmp.y,tmp.z);type.setXYZW(n++,side,0,0,i<2?fadeA:fadeB)
+  }
+ }
+ function ribbons(p,t,skin){
+  if(!p?.third||!p.inAir||!(skin>0)){
+   age=0;lastSkin=0;return
+  }
+  if(lastSkin!==skin||t-clock>.24||t<clock)age=0;
+  const last=history[0],dt=t-clock;
+  if(age&&hypot(last.x-p.x,last.y-p.y,last.z-p.z)>max(12,560*dt))age=0;
+  if(!age||dt>.015){
+    const s=history.pop();history.unshift(s);age=min(samples,age+1);
+    const c=cos(p.yaw),k=sin(p.yaw),r=p.roll*1.1;
+    const desired=p.action==='swing'?.29:.648;
+    reach=age<2?desired:reach+(desired-reach)*(1-exp(-dt*11));
+    s.t=t;s.x=p.x;s.y=p.y;s.z=p.z;
+    D.set(c*cos(r),sin(r),k*cos(r));
+    s.l.set(p.x-.058*k,p.y-.082,p.z+.058*c);s.r.copy(s.l);
+    s.l.addScaledVector(D,-reach);s.r.addScaledVector(D,reach);
+    clock=t;
+  }
+  lastSkin=skin;
+  if(skin===2)tint.value.set(.024,.974,1.);
+  else if(skin===3)tint.value.set(1.,.38,.897);
+  else tint.value.set(1.,.723,.054);
+  for(let side of ['l','r']){
+   let prev=0;
+   for(let i=0;i<age;i++){
+    const past=history[i],v=(t-past.t)/.45,fade=sat(1-v);
+    p1.copy(past[side]);
+    const before=history[max(0,i-1)][side],after=history[min(age-1,i+1)][side];
+    eye.subVectors(camera.position,p1);beam.subVectors(after,before);
+    norm.crossVectors(beam,eye);
+    if(norm.lengthSq()<1e-6)norm.copy(right);
+    norm.normalize().multiplyScalar(.072*(.14+.86*fade));
+    if(i>0){
+     if(norm.dot(old)<0)norm.negate();
+     strip(p0,old,p1,norm,prev,fade*.78)
+    }
+    old.copy(norm);p0.copy(p1);prev=fade*.78;
+    if(v>=1||eye.dot(fwd)>1.)break
+   }
+  }
+ }
+ return function update(st,t){
+  n=0;let count=0;
+  glTime.value=t%384;
+  const m=camera.matrixWorld;
+  right.setFromMatrixColumn(m,0);up.setFromMatrixColumn(m,1);fwd.setFromMatrixColumn(m,2).negate();
+  ribbons(st.pilot,t,st.trail);
+  // Keep the opening readable where several gates share one sight line.
+  const next=st.rings?.find(g=>g.next&&!g.passed&&!g.hit);
+  if(next)look.set(next.x-st.x,next.y-st.y,next.z-st.z).normalize();
+  if(st.rings)for(const o of st.rings){
+   if(o.hit){
+    const a=o.age/.61;
+    if(!(a>=0&&a<1))continue;
+    // A fan of sparkles lifting from both sides as the player clears the plane.
+    const focal=6*Math.tan(camera.fov*.0087266463);
+    for(let j=0;j<27;j++){
+     const r=j*2.399963+o.x*.01;
+     const u=(.19+.78*(1-(1-a)*(1-a)))*(.68+.46*sin(j*5.11));
+     q.copy(camera.position).addScaledVector(fwd,6).addScaledVector(right,cos(r)*u*focal*min(1,camera.aspect));
+     q.addScaledVector(up,(sin(r)*u*.75+a*.24-.08)*focal);
+     star(q,focal*(.011+.026*(1+cos(r*3.8))*.5),(.93-.42*sin(j))*(1-a*a))
+    }
+    continue
+   }
+   if(o.passed||count>=maxGates)continue;
+   const size=o.r||22,dx=o.x-st.x,dy=o.y-st.y,dz=o.z-st.z,dist=hypot(dx,dy,dz);
+   const range=o.next?1150:650;
+   if(dist>range||dx*fwd.x+dy*fwd.y+dz*fwd.z< -size*1.24)continue;
+   let c=cos(o.yaw),s=sin(o.yaw);
+   const near=abs(s*dx-c*dz);let strength=smooth((range-dist)/(range*.37))*smooth((near-1.2)/3.4)*(o.next?1:.46);
+   if(next&&!o.next&&strength>.01){
+    const along=dx*look.x+dy*look.y+dz*look.z;
+    if(along>0){
+     const lateral=Math.sqrt(max(0,dist*dist-along*along));
+     strength*=.28+.72*smooth((lateral/size-.51)*.65);
+    }
+   }
+   if(strength<.006)continue;
+   pose.setXYZW(count,o.x,o.y,o.z,size);
+   beat.setXYZW(count,c,s,strength,o.next?1:0);count++;
+   if(near<6||dist>425)continue;
+   const weight=smooth((425-dist)/167)*strength;if(weight<.16)continue;
+   for(let j=0;j<(o.next?16:6);j++){
+    const v=j*2.399963+t*.084+wobble(j)*.06;
+    const r=size*(1.013+.142*sin(j*27.1+t*.59));
+    q.set(o.x+cos(v)*r*c,o.y+sin(v)*r,o.z+cos(v)*r*s);
+    const glimmer=sat(.11+.89*sin(t*2.55+j*9.51));
+    star(q,(size*(.026+.035*glimmer)+dist*.005),weight*glimmer)
+   }
+  }
+  gate.visible=count>0;
+  if(count){shapes.instanceCount=count;pose.needsUpdate=beat.needsUpdate=true}
+  fx.visible=n>0;
+  if(n){particles.setDrawRange(0,n*1.5);pos.needsUpdate=type.needsUpdate=true}
+  function wobble(j){return cos(t*.56+3.88*j)}
+ }
+}
+
+</script><script>
 /* Geometry comes from the packed, metre-scale Blender collections. */
 async function loadBeijing() {
  const b=atob(window.cityData); window.cityData=null;
@@ -4906,7 +5378,7 @@ async function buildRenderer(canvas){
   geo.move(Object.entries(worldData.spots).filter(([k,p])=>p[0]!=layout[k][0]||p[1]!=layout[k][1]).map(a=>a[1]));
   shadowX=1e9
  }
- const clouds=makeClouds(T,scene,camera,puffs);const pilotStage=makePilotStage(T,scene,camera,renderer);const flock=makeFlock(scene);
+ const markers=makeFlightRings(T,scene,camera);const clouds=makeClouds(T,scene,camera,puffs);const pilotStage=makePilotStage(T,scene,camera,renderer);const flock=makeFlock(scene);
  const arms=window.makeArms?makeArms(camera):()=>{};
  function draw(st,t){
   const {x,y,z,yaw,pitch,roll,fov,night,weather}=st;
@@ -4929,7 +5401,7 @@ async function buildRenderer(canvas){
   }
   camera.position.set(x,y,z);camera.rotation.set(pitch,-yaw,roll,'YXZ');camera.fov=fov;camera.updateProjectionMatrix();sky.position.copy(camera.position);
   camera.updateMatrixWorld();
-  const inside=clouds(st,t);pilotStage.draw(st,t);flock(camera,t,weather,night,st.mode||'watch');
+  const inside=clouds(st,t);pilotStage.draw(st,t);markers(st,t);flock(camera,t,weather,night,st.mode||'watch');
   arms(st.arms,pitch,roll,st.boost||0,st.launch||0,t,st.profile?.suit||0,st.pilot?.anchor?st.pilot.side:0);renderer.render(scene,camera);return inside
  }
  function resize(w,h,ratio){camera.aspect=w/h;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);camera.updateProjectionMatrix()}
@@ -4992,11 +5464,616 @@ function makeStudio(onExit){
 }
 
 </script><script>
+window.flightPaths={"sanlitun":[[224,331.1,-124,0.743],[243.2,330.5,-144.9,0.744],[259.8,312.8,-162.9,0.742],[276.2,294.7,-180.8,0.742],[292.6,276.6,-198.7,0.744],[309.1,258.6,-216.6,0.744],[325.5,240.5,-234.5,0.742],[341.9,222.4,-252.4,0.743],[363.2,204.7,-262.8,1.521],[387.4,186.7,-261.6,1.66],[411.6,168.6,-259.3,1.667],[435.8,150.5,-257,1.668],[460.4,133.1,-254.5,1.67],[488,121.1,-251.8,1.669],[516.2,113.6,-255.7,0.983],[537.9,108.8,-276.2,0.742],[558,106.1,-298.7,0.729],[578.1,104.7,-321.2,0.727],[598.2,103.9,-343.9,0.725],[618.3,103.5,-366.5,0.726],[638.4,103.3,-389.1,0.728],[658.6,103.1,-411.8,0.727],[678.6,103.1,-434.4,0.725],[698.7,103,-457.1,0.726],[718.9,103,-479.7,0.728],[739,103,-502.3,0.726],[759.1,103,-524.9,0.725],[778.2,104.1,-548.2,0.448],[777,113.6,-576,-0.347],[765.7,122.1,-602.7,-0.424],[753.4,128.5,-629.6,-0.43],[740.9,133.4,-656.8,-0.428],[728.5,137,-684.2,-0.427],[716,139.8,-711.6,-0.429],[703.4,141.8,-739.1,-0.43],[690.8,143.4,-766.6,-0.428],[678.3,144.5,-794.1,-0.428],[665.7,145.4,-821.6,-0.429],[653.1,146.1,-849.1,-0.43],[640.5,146.5,-876.7,-0.428],[628,146.9,-904.2,-0.427],[615.4,147.2,-931.8,-0.429],[602.8,147.4,-959.3,-0.43],[590.2,147.5,-986.8,-0.428],[577.6,147.7,-1014.4,-0.428],[565.1,147.7,-1041.9,-0.429],[552.5,147.8,-1069.4,-0.429],[539.9,147.9,-1097,-0.427],[527.3,147.9,-1124.5,-0.428],[514.8,147.9,-1152.1,-0.43],[502.1,147.9,-1179.6,-0.429],[489.6,148,-1207.1,-0.427],[477,148,-1234.7,-0.428],[464.4,148,-1262.2,-0.43],[451.8,148,-1289.7,-0.429],[439.3,148,-1317.3,-0.427],[426.7,148,-1344.8,-0.428],[414.1,148,-1372.4,-0.43],[401.5,148,-1399.9,-0.429],[388.9,148,-1427.4,-0.427],[376.4,148,-1455,-0.428],[363.8,148,-1482.5,-0.43],[351.2,148,-1510,-0.429],[338.6,148,-1537.6,-0.427],[326.1,148,-1565.1,-0.428],[313.5,148,-1592.7,-0.43],[300.9,148,-1620.2,-0.428],[288.3,148,-1647.7,-0.427],[275.8,147.7,-1675.3,-0.429],[263.1,147,-1702.8,-0.43],[250.6,145.8,-1730.3,-0.428],[238,144.4,-1757.8,-0.427],[225.5,142.7,-1785.3,-0.429],[212.9,140.8,-1812.8,-0.43],[200.3,138.9,-1840.3,-0.428],[187.8,136.8,-1867.8,-0.427],[175.3,134.6,-1895.2,-0.429],[162.7,132.5,-1922.7,-0.43],[150.1,130.2,-1950.2,-0.428],[137.6,128,-1977.6,-0.427],[125.1,125.7,-2005.1,-0.429],[112.5,123.4,-2032.5,-0.43],[100,121.1,-2060,-0.428],[87.4,118.8,-2087.5,-0.427],[74.9,116.5,-2114.9,-0.429],[62.3,114.1,-2142.4,-0.429],[49.8,111.8,-2169.8,-0.427],[37.3,109.5,-2197.3,-0.428],[24.7,107.1,-2224.8,-0.43],[12.2,104.8,-2252.2,-0.429],[-0.4,102.4,-2279.7,-0.427],[-12.9,100.1,-2307.1,-0.428],[-25.4,97.8,-2334.6,-0.43],[-38,95.4,-2362,-0.429],[-50.5,93.1,-2389.5,-0.427],[-63.1,90.7,-2416.9,-0.428],[-75.6,88.4,-2444.4,-0.43],[-88.2,86,-2471.8,-0.429],[-100.7,83.7,-2499.3,-0.427],[-113.2,81.4,-2526.8,-0.428],[-125.8,79,-2554.2,-0.43]],"temple":[[224,331.1,-124,-2.255],[186.2,337.6,-93.2,-2.254],[148.4,328.3,-62.4,-2.256],[111.9,310.5,-32.6,-2.255],[75.3,292.4,-2.9,-2.253],[38.8,274.4,26.9,-2.256],[2.3,256.5,56.7,-2.255],[-34.2,238.5,86.4,-2.253],[-70.7,220.5,116.1,-2.255],[-107.2,202.5,145.9,-2.256],[-143.8,184.6,175.7,-2.254],[-181.3,170.5,206.2,-2.254],[-219.8,161.7,237.6,-2.256],[-258.6,156.3,269.3,-2.254],[-297.6,153,301,-2.254],[-336.7,151,332.9,-2.256],[-375.7,149.8,364.7,-2.255],[-414.8,149.1,396.5,-2.253],[-453.9,148.7,428.4,-2.255],[-493,148.4,460.3,-2.256],[-532.1,148.2,492.1,-2.254],[-571.2,148.2,523.9,-2.254],[-610.3,148.1,555.8,-2.256],[-649.3,148.1,587.7,-2.254],[-688.4,148,619.5,-2.254],[-727.5,148,651.4,-2.256],[-766.6,148,683.2,-2.255],[-805.7,148,715.1,-2.253],[-844.8,148,746.9,-2.255],[-883.8,148,778.8,-2.256],[-922.9,148,810.6,-2.253],[-962.1,148,842.5,-2.254],[-1001.1,148,874.3,-2.256],[-1040.2,148,906.2,-2.254],[-1079.3,148,938,-2.254],[-1118.4,148,969.9,-2.256],[-1157.4,148,1001.8,-2.254],[-1196.6,148,1033.6,-2.253],[-1235.7,148,1065.4,-2.255],[-1274.7,148,1097.3,-2.256],[-1313.8,148,1129.2,-2.253],[-1352.9,148,1161,-2.254],[-1392,148,1192.9,-2.256],[-1431.1,148,1224.7,-2.254],[-1470.2,148,1256.5,-2.254],[-1509.3,148,1288.4,-2.256],[-1548.3,148,1320.3,-2.254],[-1587.4,148,1352.1,-2.253],[-1626.5,148,1383.9,-2.255],[-1665.6,148,1415.8,-2.255],[-1704.7,148,1447.7,-2.253],[-1743.8,148,1479.5,-2.255],[-1782.9,148,1511.4,-2.256],[-1821.9,148,1543.2,-2.254],[-1861.1,148,1575.1,-2.254],[-1900.1,148,1606.9,-2.256],[-1939.2,148,1638.8,-2.254],[-1978.3,148,1670.6,-2.253],[-2017.4,148,1702.5,-2.256],[-2056.4,148,1734.4,-2.255],[-2095.5,148,1766.2,-2.253],[-2134.7,148,1798,-2.255],[-2173.7,148,1829.9,-2.256],[-2212.8,148,1861.8,-2.253],[-2251.9,148,1893.6,-2.254],[-2291,148,1925.5,-2.256],[-2330.1,148,1957.3,-2.254],[-2369.2,148,1989.1,-2.253],[-2408.3,148,2021,-2.256],[-2447.3,148,2052.9,-2.255],[-2486.4,148,2084.7,-2.253],[-2525.5,148,2116.5,-2.255],[-2564.6,148,2148.4,-2.255],[-2603.7,148,2180.3,-2.253],[-2642.8,148,2212.1,-2.255],[-2681.8,148,2244,-2.256],[-2720.9,148,2275.9,-2.254],[-2760,148,2307.7,-2.254],[-2799.1,148,2339.5,-2.256],[-2838.2,148,2371.4,-2.255],[-2877.3,148,2403.2,-2.253],[-2916.4,147.5,2435.1,-2.255],[-2955.4,145.4,2466.9,-2.255],[-2994.4,142.3,2498.7,-2.253],[-3033.4,138.6,2530.4,-2.255],[-3072.4,134.5,2562.2,-2.256],[-3111.3,130.2,2594,-2.254],[-3150.3,125.7,2625.6,-2.254],[-3189.2,121.2,2657.4,-2.256],[-3228.1,116.6,2689.1,-2.255],[-3267,111.9,2720.8,-2.253],[-3306,107.3,2752.5,-2.255],[-3344.8,102.6,2784.3,-2.255],[-3383.8,98,2816,-2.253],[-3422.7,93.3,2847.7,-2.255],[-3461.6,88.6,2879.4,-2.256],[-3500.5,83.9,2911.1,-2.253],[-3539.5,79.3,2942.8,-2.254],[-3578.4,74.6,2974.5,-2.256],[-3617.3,70.5,3006.3,-2.254],[-3656.4,67.9,3038.1,-2.254]],"bjfu":[[224,331.1,-124,-0.773],[132,301.7,-218.5,-0.773],[41.5,252.3,-311.2,-0.772],[-48.8,202.7,-404,-0.774],[-141.3,162.6,-498.7,-0.771],[-237.6,151.1,-597.7,-0.774],[-334.4,148.6,-696.9,-0.772],[-431.2,148.1,-796.3,-0.774],[-528,148,-895.5,-0.771],[-624.7,148,-994.9,-0.774],[-721.6,148,-1094.1,-0.771],[-818.3,148,-1193.5,-0.774],[-915.1,148,-1292.7,-0.772],[-1011.9,148,-1392.1,-0.774],[-1108.7,148,-1491.3,-0.771],[-1205.5,148,-1590.7,-0.774],[-1302.3,148,-1689.9,-0.772],[-1399.1,148,-1789.3,-0.774],[-1495.9,148,-1888.6,-0.771],[-1592.6,148,-1987.9,-0.774],[-1689.5,148,-2087.1,-0.772],[-1786.2,148,-2186.5,-0.774],[-1883,148,-2285.8,-0.771],[-1979.8,148,-2385.1,-0.774],[-2076.6,148,-2484.4,-0.771],[-2173.3,148,-2583.7,-0.774],[-2270.2,148,-2683,-0.772],[-2366.9,148,-2782.3,-0.774],[-2463.8,148,-2881.6,-0.771],[-2560.5,148,-2980.9,-0.774],[-2657.4,148,-3080.2,-0.772],[-2754.1,148,-3179.5,-0.773],[-2850.9,148,-3278.8,-0.771],[-2947.7,148,-3378.1,-0.774],[-3044.5,148,-3477.4,-0.771],[-3141.2,148,-3576.7,-0.774],[-3238.1,148,-3676,-0.772],[-3334.8,148,-3775.3,-0.774],[-3431.7,148,-3874.6,-0.771],[-3528.4,148,-3973.9,-0.774],[-3625.2,148,-4073.2,-0.771],[-3722,148,-4172.5,-0.774],[-3818.8,148,-4271.8,-0.771],[-3915.6,148,-4371.1,-0.774],[-4012.4,148,-4470.4,-0.771],[-4109.1,148,-4569.8,-0.774],[-4206,148,-4669,-0.772],[-4302.7,148,-4768.3,-0.774],[-4399.5,148,-4867.6,-0.771],[-4496.3,148,-4967,-0.774],[-4593.1,148,-5066.2,-0.772],[-4689.9,148,-5165.6,-0.774],[-4786.7,148,-5264.8,-0.771],[-4883.4,148,-5364.2,-0.774],[-4980.3,148,-5463.4,-0.771],[-5077,148,-5562.8,-0.774],[-5173.8,148,-5662.1,-0.772],[-5270.6,148,-5761.4,-0.774],[-5367.4,148,-5860.6,-0.771],[-5464.2,148,-5960,-0.774],[-5561,148,-6059.3,-0.772],[-5657.8,148,-6158.6,-0.774],[-5754.6,148,-6257.9,-0.771],[-5851.3,148,-6357.2,-0.774],[-5948.2,148,-6456.5,-0.771],[-6044.9,148,-6555.8,-0.774],[-6141.7,148,-6655.1,-0.771],[-6238.5,148,-6754.4,-0.774],[-6335.3,148,-6853.7,-0.771],[-6432.1,148,-6953,-0.774],[-6528.9,148,-7052.3,-0.771],[-6625.7,148,-7151.6,-0.774],[-6722.5,148,-7250.9,-0.771],[-6819.2,148,-7350.2,-0.774],[-6916,148,-7449.5,-0.771],[-7012.8,148,-7548.8,-0.774],[-7109.6,148,-7648.1,-0.771],[-7206.4,148,-7747.4,-0.774],[-7303.2,148,-7846.7,-0.771],[-7400,148,-7946,-0.774],[-7496.8,148,-8045.3,-0.771],[-7593.6,148,-8144.6,-0.774],[-7690.3,148,-8243.9,-0.771],[-7787.1,148,-8343.2,-0.774],[-7883.9,148,-8442.5,-0.771],[-7980.7,148,-8541.8,-0.774],[-8077.5,148,-8641.1,-0.771],[-8174.3,148,-8740.4,-0.774],[-8271.1,148,-8839.7,-0.771],[-8367.9,148,-8939,-0.774],[-8464.7,148,-9038.3,-0.771],[-8561.4,148,-9137.6,-0.774],[-8658.2,148,-9236.9,-0.771],[-8755,147.8,-9336.3,-0.774],[-8851.7,141.5,-9435.4,-0.771],[-8948.2,131,-9534.4,-0.774],[-9044.7,119.6,-9633.4,-0.771],[-9141.1,108,-9732.4,-0.774],[-9237.6,96.3,-9831.3,-0.771],[-9334,84.7,-9930.3,-0.774],[-9430.6,75.9,-10029.4,-0.771]],"drum3":[[224,331.1,-124,-2.298],[158.6,331.7,-65.9,-2.298],[95.8,300.5,-9.8,-2.299],[33.1,268.4,45.9,-2.297],[-29.5,236.3,101.7,-2.3],[-92.1,204.3,157.5,-2.297],[-155.3,174.1,213.7,-2.299],[-221.9,158.2,271.5,-2.084],[-309.9,151.9,284.6,-1.616],[-399.6,149.5,288.3,-1.612],[-489.3,148.6,292,-1.611],[-579,148.2,295.5,-1.611],[-668.8,148.1,299.2,-1.612],[-758.5,148,302.8,-1.61],[-848.2,148,306.4,-1.612],[-937.9,148,310.1,-1.611],[-1027.7,148,313.6,-1.61],[-1117.4,148,317.3,-1.612],[-1207.1,148,320.9,-1.61],[-1296.9,148,324.5,-1.612],[-1386.6,148,328.2,-1.611],[-1476.3,148,331.7,-1.61],[-1566,148,335.3,-1.613],[-1655.8,148,339,-1.61],[-1745.5,148,342.6,-1.611],[-1835.2,148,346.3,-1.612],[-1925,148,349.8,-1.61],[-2014.7,148,353.4,-1.613],[-2104.4,148,357.1,-1.61],[-2194.1,148,360.6,-1.611],[-2283.9,148,364.4,-1.612],[-2373.6,148,367,-1.582],[-2463.4,148,367.9,-1.581],[-2553.2,148,368.8,-1.58],[-2643,148,369.6,-1.58],[-2732.8,148,370.5,-1.582],[-2822.6,148,371.4,-1.579],[-2912.4,148,372.2,-1.581],[-3002.2,148,373.1,-1.581],[-3092,148,373.9,-1.58],[-3181.8,148,374.8,-1.582],[-3271.6,148,375.7,-1.579],[-3361.4,148,376.5,-1.581],[-3451.2,148,377.4,-1.581],[-3541,148,378.2,-1.579],[-3630.8,148,379.1,-1.581],[-3720.6,148,380,-1.58],[-3810.4,148,380.8,-1.58],[-3900.2,148,381.8,-1.581],[-3990,148,382.6,-1.579],[-4079.8,148,383.4,-1.582],[-4169.6,148,384.3,-1.58],[-4259.4,148,385.1,-1.58],[-4349.1,148,386,-1.581],[-4438.9,148,386.9,-1.579],[-4528.7,148,387.7,-1.582],[-4618.5,148,388.5,-1.555],[-4708.2,148,384,-1.511],[-4797.9,148,378.7,-1.512],[-4887.5,148,373.3,-1.51],[-4977.1,147.9,367.8,-1.473],[-5026.1,122.7,306.6,-0.117],[-5030.4,107.1,218.4,-0.029],[-5033,100.9,128.9,-0.03],[-5035.9,98.5,39.2,-0.034],[-5039,97.6,-50.6,-0.035],[-5042.3,97.2,-140.3,-0.036],[-5045.4,97.1,-230.1,-0.034],[-5048.6,97,-319.8,-0.037],[-5051.8,97,-409.5,-0.035],[-5054.9,97,-499.3,-0.035],[-5058.1,97,-589,-0.036],[-5061.1,97,-678.8,-0.031],[-5064,97,-768.5,-0.033],[-5067,97,-858.3,-0.032],[-5069.8,97,-948,-0.032],[-5072.8,97,-1037.8,-0.034],[-5075.7,97,-1127.6,-0.031],[-5078.6,97,-1217.3,-0.033],[-5081.5,97,-1307.1,-0.032],[-5084.4,97,-1396.8,-0.032],[-5087.3,97,-1486.6,-0.033],[-5090.2,97,-1576.3,-0.03],[-5092.9,97,-1666.1,-0.032],[-5095.8,97,-1755.8,-0.032],[-5098.5,97,-1845.6,-0.03],[-5101.4,97,-1935.4,-0.033],[-5104.2,97,-2025.1,-0.03],[-5106.9,97,-2114.9,-0.031],[-5109.8,97,-2204.6,-0.032],[-5112.6,97,-2294.4,-0.03],[-5115.4,97,-2384.1,-0.032],[-5118.2,97,-2473.9,-0.03],[-5120.9,97,-2563.7,-0.031],[-5124.2,97,-2653.4,-0.045],[-5128.3,97,-2743.1,-0.044],[-5132.3,96.4,-2832.8,-0.046],[-5136.5,92.2,-2922.4,-0.046],[-5140.5,85.9,-3011.9,-0.045],[-5144.7,79.3,-3101.4,-0.047],[-5148.7,76,-3191,-0.044]],"tiananmen":[[224,331.1,-124,-2.298],[185,338.1,-89.4,-2.298],[146.2,327.3,-54.8,-2.3],[108.7,308.2,-21.3,-2.298],[71.1,289,12.2,-2.297],[33.5,269.8,45.6,-2.3],[-4,250.6,79.1,-2.298],[-41.6,231.3,112.5,-2.297],[-79.2,212.1,146,-2.299],[-116.7,192.9,179.5,-2.299],[-154.7,175.4,213.3,-2.297],[-194.1,164.1,248.2,-2.299],[-237,157.4,278.9,-1.819],[-290.4,153.5,284.1,-1.617],[-344.1,151.2,286.3,-1.611],[-397.9,149.9,288.5,-1.612],[-451.7,149.1,290.7,-1.61],[-505.5,148.6,292.8,-1.61],[-559.3,148.4,295,-1.612],[-613.1,148.2,297.2,-1.611],[-666.9,148.1,299.3,-1.61],[-720.7,148.1,301.4,-1.612],[-774.5,148,303.7,-1.612],[-828.3,148,305.8,-1.61],[-882.1,148,307.9,-1.612],[-935.9,148,310.2,-1.612],[-989.7,148,312.3,-1.61],[-1043.5,148,314.4,-1.611],[-1097.3,148,316.6,-1.613],[-1151.1,148,318.8,-1.61],[-1204.9,148,320.9,-1.61],[-1258.7,148,323.1,-1.612],[-1312.5,148,325.3,-1.611],[-1366.3,148,327.4,-1.61],[-1420.1,148,329.6,-1.612],[-1473.9,148,331.8,-1.611],[-1527.7,148,333.9,-1.61],[-1581.5,148,336.1,-1.611],[-1635.3,148,338.3,-1.612],[-1689.1,148,340.4,-1.61],[-1742.9,148,342.6,-1.611],[-1796.7,148,344.8,-1.612],[-1850.5,148,346.9,-1.61],[-1904.3,148,349,-1.611],[-1958.1,148,351.2,-1.613],[-2011.9,148,353.4,-1.611],[-2065.7,148,355.5,-1.61],[-2119.5,148,357.7,-1.612],[-2173.3,148,359.9,-1.611],[-2227.1,148,362,-1.61],[-2280.9,148,364.2,-1.612],[-2334.7,148,366.4,-1.604],[-2388.6,148,367.2,-1.58],[-2442.4,148,367.7,-1.581],[-2496.3,148,368.3,-1.582],[-2550.1,148,368.8,-1.579],[-2603.9,148,369.2,-1.58],[-2657.8,148,369.8,-1.582],[-2711.6,148,370.3,-1.58],[-2765.5,148,370.8,-1.58],[-2819.3,148,371.3,-1.582],[-2873.2,148,371.9,-1.58],[-2927,148,372.3,-1.579],[-2980.8,148,372.8,-1.581],[-3034.7,148,373.4,-1.581],[-3088.5,148,373.9,-1.579],[-3142.4,148,374.4,-1.581],[-3196.2,148,374.9,-1.581],[-3250.1,148,375.4,-1.579],[-3303.9,148,375.9,-1.58],[-3357.7,148,376.5,-1.582],[-3411.6,148,377,-1.579],[-3465.4,148,377.4,-1.579],[-3519.3,148,378,-1.582],[-3573.1,148,378.5,-1.58],[-3627,148,379,-1.579],[-3680.8,148,379.5,-1.581],[-3734.6,148,380.1,-1.58],[-3788.5,148,380.5,-1.579],[-3842.3,148,381,-1.581],[-3896.2,148,381.6,-1.581],[-3950,148,382.1,-1.579],[-4003.9,147.6,382.5,-1.58],[-4057.7,145.5,383.1,-1.581],[-4111.4,142.2,383.6,-1.58],[-4165.1,138.2,384.1,-1.58],[-4218.8,133.9,384.6,-1.582],[-4272.4,129.3,385.2,-1.58],[-4326,124.6,385.6,-1.579],[-4379.7,119.8,386.1,-1.582],[-4433.3,114.9,386.7,-1.581],[-4486.9,110.1,387.2,-1.579],[-4540.5,105.2,387.6,-1.581],[-4594.2,100.4,388.2,-1.581],[-4647.7,95.5,387.7,-1.44],[-4700.1,90.7,376.3,-1.328],[-4752.1,85.8,363.3,-1.324],[-4804.1,80.9,350.1,-1.322],[-4856.1,75.9,336.9,-1.323],[-4908.1,71,323.8,-1.325],[-4960.2,67.3,310.7,-1.322]],"gongti":[[224,331.1,-124,-0.453],[214.8,332.7,-142.9,-0.452],[205.1,331.4,-162.8,-0.454],[196,323.4,-181.6,-0.454],[186.8,315.4,-200.3,-0.453],[177.7,307.5,-219.1,-0.452],[168.6,299.5,-237.9,-0.453],[159.4,291.5,-256.6,-0.455],[150.3,283.5,-275.4,-0.453],[141.1,275.6,-294.2,-0.452],[132,267.6,-313,-0.453],[122.9,259.6,-331.7,-0.455],[113.7,251.6,-350.5,-0.454],[104.6,243.6,-369.2,-0.452],[95.5,235.7,-388,-0.452],[86.3,227.7,-406.8,-0.454],[77.1,219.7,-425.5,-0.454],[68,211.7,-444.3,-0.452],[58.9,203.8,-463.1,-0.452],[49.8,195.8,-481.8,-0.454],[40.6,187.8,-500.6,-0.454],[31.3,180.5,-519.6,-0.452],[21.9,174.5,-538.9,-0.452],[12.4,169.5,-558.5,-0.453],[2.8,165.5,-578.3,-0.455],[-6.9,162.2,-598.1,-0.453],[-16.6,159.5,-618.1,-0.452],[-26.3,157.3,-638.1,-0.453],[-36.1,155.6,-658.1,-0.454],[-45.9,154.2,-678.1,-0.453],[-55.6,153,-698.2,-0.452],[-65.4,152.1,-718.3,-0.453],[-75.2,151.3,-738.4,-0.455],[-85,150.7,-758.4,-0.454],[-94.8,150.2,-778.5,-0.452],[-104.5,149.8,-798.6,-0.452],[-114.3,149.4,-818.7,-0.454],[-124.1,149.2,-838.8,-0.454],[-133.9,148.9,-858.9,-0.452],[-143.7,148.8,-879,-0.452],[-153.4,148.6,-899.1,-0.454],[-163.3,148.5,-919.1,-0.454],[-173,148.4,-939.2,-0.452],[-182.8,148.3,-959.3,-0.452],[-192.6,148.3,-979.4,-0.453],[-202.4,148.2,-999.5,-0.455],[-212.2,148.2,-1019.6,-0.453],[-221.9,148.1,-1039.7,-0.452],[-231.7,148.1,-1059.8,-0.453],[-241.5,148.1,-1079.9,-0.454],[-251.3,148.1,-1099.9,-0.453],[-261.1,148.1,-1120,-0.452],[-270.8,148.1,-1140.1,-0.453],[-280.6,148,-1160.2,-0.455],[-290.4,148,-1180.3,-0.454],[-300.2,148,-1200.4,-0.452],[-310,148,-1220.5,-0.452],[-319.8,147.7,-1240.6,-0.454],[-329.6,147.2,-1260.7,-0.454],[-339.4,146.5,-1280.7,-0.453],[-349.1,145.7,-1300.8,-0.452],[-358.9,144.8,-1320.9,-0.454],[-368.7,143.8,-1341,-0.454],[-378.5,142.7,-1361,-0.453],[-388.2,141.6,-1381.1,-0.452],[-398,140.4,-1401.2,-0.453],[-407.8,139.2,-1421.2,-0.455],[-417.5,137.9,-1441.3,-0.453],[-427.3,136.7,-1461.3,-0.452],[-437,135.4,-1481.4,-0.453],[-446.8,134.1,-1501.4,-0.454],[-456.6,132.7,-1521.5,-0.453],[-466.4,131.4,-1541.5,-0.452],[-476.1,130.1,-1561.6,-0.453],[-485.9,128.7,-1581.7,-0.455],[-495.7,127.3,-1601.7,-0.454],[-505.4,126,-1621.7,-0.452],[-515.2,124.6,-1641.8,-0.452],[-524.9,123.2,-1661.9,-0.454],[-534.7,121.9,-1681.9,-0.454],[-544.5,120.5,-1702,-0.453],[-554.2,119.1,-1722,-0.452],[-564,117.7,-1742.1,-0.454],[-573.8,116.3,-1762.1,-0.454],[-583.6,115,-1782.2,-0.453],[-593.3,113.6,-1802.2,-0.452],[-603.1,112.2,-1822.3,-0.453],[-612.8,110.8,-1842.3,-0.455],[-622.6,109.4,-1862.4,-0.453],[-632.4,108,-1882.4,-0.452],[-642.1,106.7,-1902.5,-0.453],[-651.9,105.3,-1922.5,-0.454],[-661.7,103.9,-1942.6,-0.454],[-671.4,102.5,-1962.6,-0.452],[-681.2,101.1,-1982.7,-0.453],[-691,99.7,-2002.7,-0.455],[-700.7,98.3,-2022.8,-0.454],[-710.5,97,-2042.8,-0.452],[-720.2,95.6,-2062.9,-0.452],[-730,94.2,-2082.9,-0.454],[-739.8,92.8,-2103,-0.455]],"cctv":[[224,331.1,-124,2.037],[236.9,332.7,-117.5,2.039],[250.9,332.7,-110.4,2.038],[264.1,328.3,-103.8,2.036],[277.2,322.7,-97.2,2.036],[290.3,317.2,-90.6,2.038],[303.6,312.1,-83.9,2.038],[317,307.7,-77.1,2.037],[330.6,303.9,-70.3,2.036],[344.3,300.5,-63.4,2.037],[358.1,297.7,-56.5,2.038],[371.9,295.2,-49.5,2.039],[385.8,293,-42.5,2.037],[399.7,291.1,-35.5,2.036],[413.6,289.5,-28.5,2.036],[427.6,288.1,-21.5,2.038],[441.5,286.8,-14.5,2.039],[455.5,285.8,-7.4,2.037],[469.5,284.9,-0.4,2.036],[483.5,284.1,6.6,2.036],[497.5,283.4,13.7,2.038],[511.5,282.8,20.8,2.038],[525.5,282.3,27.8,2.037],[539.5,281.8,34.8,2.036],[553.5,281.5,41.9,2.037],[567.5,281.1,48.9,2.038],[581.5,280.8,56,2.039],[595.5,280.6,63.1,2.037],[609.5,280.4,70.1,2.036],[623.5,280.2,77.1,2.036],[638.8,280,79.6,1.539],[654.4,279.9,78.4,1.47],[670,279.8,76.7,1.461],[685.6,279.7,75,1.459],[701.2,279.6,73.3,1.46],[716.8,279.5,71.5,1.461],[732.4,279.4,69.8,1.461],[748,279.4,68.1,1.46],[763.6,279.3,66.3,1.459],[779.1,279.3,64.6,1.46],[794.7,279.2,62.9,1.461],[810.3,279.2,61.2,1.462],[825.9,279.2,59.4,1.46],[841.5,279.2,57.7,1.459],[857.1,279.1,56,1.459],[872.7,279.1,54.2,1.461],[888.3,279.1,52.5,1.461],[903.9,279.1,50.8,1.46],[919.4,279.1,49,1.459],[935,279.1,47.3,1.46],[950.6,279.1,45.6,1.461],[966.2,279.1,43.9,1.461],[981.8,279,42.1,1.46],[997.4,279,40.4,1.459],[1013,279,38.6,1.46],[1028.5,279,36.9,1.462],[1042,279,29.9,0.665],[1046.8,279,15.2,0.113],[1047.8,279,-0.5,0.041],[1048.4,279,-16.2,0.034],[1048.9,279,-31.8,0.034],[1049.4,279,-47.5,0.034],[1049.9,279,-63.2,0.033],[1050.4,279,-78.9,0.032],[1051,279,-94.5,0.033],[1051.5,279,-110.2,0.034],[1052,279,-125.9,0.034],[1052.5,279,-141.6,0.033],[1053,279,-157.2,0.032],[1053.6,279,-172.9,0.033],[1054.1,279,-188.6,0.034],[1054.6,279,-204.3,0.034],[1055.1,279,-219.9,0.033],[1055.6,279,-235.6,0.032],[1056.2,279,-251.3,0.033],[1056.7,279,-267,0.034],[1057.2,279,-282.6,0.034],[1057.7,279,-298.3,0.032],[1058.2,279,-314,0.032],[1058.7,279,-329.7,0.033],[1059.3,279,-345.3,0.035],[1059.8,279,-361,0.034],[1055,276.9,-375.3,-0.755],[1041.3,273.8,-381.7,-1.361],[1026,271,-384,-1.445],[1010.7,268.6,-385.9,-1.453],[995.2,266.5,-387.7,-1.454],[979.7,265.3,-389.5,-1.455],[964.1,264.6,-391.3,-1.456],[948.6,264,-393.1,-1.455],[933,263.4,-394.9,-1.454],[917.4,263,-396.8,-1.454],[901.9,262.6,-398.6,-1.456],[886.3,262.2,-400.4,-1.456],[870.7,261.9,-402.2,-1.455],[855.1,261.7,-404,-1.454],[839.6,261.4,-405.8,-1.454],[824,261.2,-407.6,-1.456],[808.4,261.1,-409.4,-1.456],[792.8,260.9,-411.2,-1.455],[777.2,260.8,-413,-1.454]],"galaxy":[[224,331.1,-124,-1.179],[203.6,334.1,-132.4,-1.178],[182.3,338.1,-141.2,-1.18],[161.4,332.9,-149.8,-1.181],[141.2,324.6,-158.2,-1.179],[121,316.3,-166.5,-1.178],[100.8,307.9,-174.9,-1.18],[80.6,299.6,-183.2,-1.181],[60.3,291.2,-191.5,-1.179],[40.1,282.9,-199.9,-1.178],[19.9,274.5,-208.2,-1.179],[-0.3,266.1,-216.6,-1.181],[-20.5,257.8,-224.9,-1.18],[-40.7,249.4,-233.2,-1.178],[-60.9,241.1,-241.6,-1.179],[-81.1,232.7,-249.9,-1.18],[-101.3,224.4,-258.2,-1.18],[-121.5,216,-266.6,-1.179],[-141.7,207.7,-274.9,-1.179],[-161.9,199.3,-283.3,-1.181],[-182.1,191,-291.6,-1.18],[-202.4,182.9,-299.9,-1.178],[-223.1,176.1,-308.5,-1.178],[-244.2,170.6,-317.2,-1.18],[-265.4,166.2,-325.9,-1.181],[-286.8,162.6,-334.7,-1.179],[-308.2,159.8,-343.6,-1.178],[-329.8,157.4,-352.5,-1.18],[-351.3,155.6,-361.4,-1.181],[-372.9,154.1,-370.3,-1.179],[-394.5,152.9,-379.2,-1.178],[-416.1,151.9,-388.2,-1.18],[-437.8,151.2,-397.1,-1.181],[-459.4,150.5,-406,-1.18],[-481,150,-414.9,-1.178],[-502.6,149.6,-423.9,-1.179],[-524.3,149.3,-432.8,-1.181],[-545.9,149.1,-441.7,-1.18],[-567.5,148.8,-450.6,-1.178],[-589.2,148.7,-459.5,-1.179],[-610.8,148.5,-468.5,-1.181],[-632.4,148.4,-477.4,-1.18],[-654.1,148.4,-486.3,-1.178],[-675.7,148.3,-495.3,-1.179],[-697.3,148.2,-504.2,-1.181],[-719,148.2,-513.1,-1.181],[-740.6,148.1,-522,-1.179],[-762.2,148.1,-530.9,-1.178],[-783.9,148.1,-539.9,-1.18],[-805.5,148.1,-548.8,-1.18],[-827.1,148.1,-557.7,-1.179],[-848.7,148,-566.6,-1.179],[-870.4,148,-575.6,-1.18],[-892,148,-584.5,-1.181],[-913.7,148,-593.4,-1.179],[-935.3,148,-602.3,-1.178],[-956.9,148,-611.3,-1.18],[-978.5,148,-620.2,-1.181],[-1000.2,147.9,-629.1,-1.18],[-1021.8,147.6,-638,-1.178],[-1043.4,147.1,-647,-1.179],[-1065.1,146.4,-655.9,-1.181],[-1086.7,145.5,-664.8,-1.18],[-1108.3,144.6,-673.7,-1.178],[-1129.9,143.5,-682.7,-1.179],[-1151.5,142.3,-691.6,-1.181],[-1173.1,141.1,-700.4,-1.18],[-1194.7,139.9,-709.4,-1.178],[-1216.3,138.6,-718.3,-1.178],[-1237.9,137.3,-727.2,-1.18],[-1259.5,135.9,-736.1,-1.18],[-1281.1,134.6,-745,-1.179],[-1302.7,133.2,-753.9,-1.179],[-1324.3,131.8,-762.9,-1.18],[-1345.9,130.4,-771.7,-1.18],[-1367.5,128.9,-780.6,-1.179],[-1389.1,127.5,-789.6,-1.178],[-1410.6,126.1,-798.5,-1.18],[-1432.2,124.7,-807.4,-1.181],[-1453.8,123.2,-816.3,-1.179],[-1475.4,121.8,-825.2,-1.178],[-1497,120.3,-834.1,-1.179],[-1518.6,118.9,-843,-1.181],[-1540.2,117.5,-851.9,-1.179],[-1561.8,116,-860.8,-1.178],[-1583.4,114.6,-869.8,-1.18],[-1605,113.1,-878.7,-1.181],[-1626.6,111.7,-887.5,-1.18],[-1648.2,110.2,-896.5,-1.178],[-1669.7,108.8,-905.4,-1.179],[-1691.3,107.3,-914.3,-1.181],[-1712.9,105.9,-923.2,-1.18],[-1734.5,104.4,-932.1,-1.178],[-1756.1,103,-941,-1.179],[-1777.7,101.5,-949.9,-1.18],[-1799.3,100.1,-958.8,-1.18],[-1820.9,98.6,-967.7,-1.178],[-1842.5,97.2,-976.7,-1.179],[-1864.1,95.7,-985.6,-1.181],[-1885.7,94.2,-994.4,-1.181],[-1907.2,92.8,-1003.4,-1.178]],"beijingzhan":[[224,331.1,-124,-1.919],[198.6,334.7,-114.8,-1.917],[172.2,337.3,-105.3,-1.919],[146.5,330.8,-95.9,-1.92],[121.6,320.7,-86.9,-1.918],[96.6,310.6,-77.9,-1.918],[71.7,300.4,-68.8,-1.919],[46.7,290.3,-59.7,-1.919],[21.8,280.1,-50.7,-1.918],[-3.2,270,-41.7,-1.918],[-28.2,259.9,-32.6,-1.919],[-53.1,249.7,-23.6,-1.92],[-78,239.6,-14.5,-1.918],[-103,229.4,-5.5,-1.917],[-127.9,219.3,3.5,-1.919],[-152.9,209.2,12.6,-1.919],[-177.8,199,21.6,-1.918],[-202.8,188.9,30.7,-1.918],[-228,179.5,39.8,-1.92],[-253.8,172.2,49.2,-1.919],[-280,166.5,58.7,-1.917],[-306.4,162.2,68.2,-1.918],[-332.9,158.8,77.8,-1.92],[-359.5,156.3,87.5,-1.92],[-386.1,154.3,97.2,-1.918],[-412.8,152.8,106.8,-1.917],[-439.5,151.7,116.5,-1.919],[-466.2,150.8,126.2,-1.919],[-492.9,150.2,135.8,-1.918],[-519.6,149.6,145.5,-1.918],[-546.3,149.2,155.2,-1.92],[-573,149,164.9,-1.919],[-599.7,148.7,174.6,-1.917],[-626.4,148.6,184.2,-1.918],[-653.1,148.4,193.9,-1.92],[-679.8,148.3,203.6,-1.919],[-706.5,148.2,213.3,-1.918],[-733.3,148.2,222.9,-1.918],[-760,148.1,232.6,-1.919],[-786.7,148.1,242.3,-1.919],[-813.4,148.1,252,-1.917],[-840.1,148.1,261.7,-1.918],[-866.8,148,271.4,-1.92],[-893.5,148,281.1,-1.919],[-920.2,148,290.7,-1.917],[-946.9,148,300.4,-1.918],[-973.6,148,310.1,-1.92],[-1000.3,148,319.8,-1.919],[-1027.1,148,329.5,-1.917],[-1053.8,148,339.1,-1.918],[-1080.5,148,348.8,-1.92],[-1107.2,148,358.5,-1.919],[-1133.9,148,368.2,-1.917],[-1160.6,148,377.8,-1.918],[-1187.3,148,387.5,-1.92],[-1214,148,397.2,-1.919],[-1240.7,148,406.9,-1.917],[-1267.4,148,416.6,-1.918],[-1294.2,148,426.2,-1.92],[-1320.8,148,436,-1.919],[-1347.6,148,445.6,-1.917],[-1374.3,148,455.3,-1.918],[-1401,148,465,-1.92],[-1427.7,148,474.7,-1.919],[-1454.4,148,484.3,-1.917],[-1481.1,148,494,-1.918],[-1507.8,147.6,503.7,-1.92],[-1534.5,146.8,513.4,-1.919],[-1561.2,145.6,523.1,-1.917],[-1587.9,144.2,532.7,-1.918],[-1614.5,142.5,542.4,-1.92],[-1641.2,140.7,552.1,-1.919],[-1667.8,138.7,561.7,-1.917],[-1694.5,136.7,571.3,-1.918],[-1721.1,134.5,581,-1.92],[-1747.7,132.3,590.7,-1.918],[-1774.4,130.1,600.3,-1.917],[-1801,127.9,609.9,-1.918],[-1827.6,125.6,619.6,-1.92],[-1854.2,123.3,629.3,-1.919],[-1880.8,120.9,638.9,-1.917],[-1907.5,118.6,648.5,-1.918],[-1934.1,116.3,658.2,-1.92],[-1960.7,113.9,667.9,-1.918],[-1987.3,111.6,677.5,-1.917],[-2014,109.2,687.1,-1.919],[-2040.6,106.9,696.8,-1.92],[-2067.2,104.5,706.5,-1.918],[-2093.8,102.2,716.1,-1.917],[-2120.4,99.8,725.7,-1.919],[-2147,97.5,735.4,-1.92],[-2173.6,95.1,745.1,-1.919],[-2200.3,92.7,754.7,-1.917],[-2226.9,90.4,764.3,-1.919],[-2253.5,88,774,-1.92],[-2280.1,85.6,783.7,-1.918],[-2306.7,83.3,793.3,-1.917],[-2333.3,80.9,802.9,-1.919],[-2360,78.5,812.6,-1.92],[-2386.6,76.2,822.3,-1.918],[-2413.2,73.8,831.9,-1.917]],"lake":[[224,331.1,-124,-1.212],[164.2,332.1,-146.5,-1.212],[106.2,309.6,-168.2,-1.213],[48.7,286.1,-189.8,-1.211],[-8.9,262.6,-211.4,-1.212],[-66.5,239.1,-232.9,-1.213],[-124,215.6,-254.5,-1.211],[-181.6,192.2,-276.2,-1.212],[-240.1,171.7,-298.1,-1.213],[-300.8,160.2,-320.8,-1.211],[-362.1,154.2,-343.9,-1.212],[-423.7,151.2,-366.9,-1.213],[-485.3,149.6,-390,-1.211],[-546.9,148.8,-413.1,-1.212],[-608.6,148.4,-436.2,-1.213],[-670.2,148.2,-459.3,-1.211],[-731.8,148.1,-482.5,-1.212],[-793.4,148.1,-505.5,-1.213],[-855.1,148,-528.6,-1.211],[-916.7,148,-551.8,-1.212],[-978.3,148,-574.8,-1.213],[-1039.9,148,-598,-1.211],[-1101.5,148,-621.1,-1.213],[-1163.2,148,-644.2,-1.213],[-1224.8,148,-667.3,-1.211],[-1286.4,148,-690.5,-1.212],[-1348.1,148,-713.5,-1.213],[-1409.7,148,-736.6,-1.211],[-1466.1,148,-768.9,-0.799],[-1511.3,148,-816.7,-0.745],[-1555.8,148,-865.2,-0.742],[-1600.3,148,-913.7,-0.744],[-1644.9,148,-962.1,-0.744],[-1689.4,148,-1010.6,-0.742],[-1733.9,148,-1059.1,-0.744],[-1778.5,148,-1107.5,-0.744],[-1823,148,-1156,-0.742],[-1867.5,148,-1204.5,-0.744],[-1912.1,148,-1252.9,-0.744],[-1956.6,148,-1301.4,-0.742],[-2001.1,148,-1349.9,-0.744],[-2045.7,148,-1398.3,-0.744],[-2090.2,148,-1446.8,-0.742],[-2134.7,148,-1495.3,-0.744],[-2179.3,148,-1543.7,-0.743],[-2223.8,148,-1592.2,-0.742],[-2268.3,148,-1640.7,-0.744],[-2312.9,148,-1689.1,-0.743],[-2357.4,148,-1737.6,-0.742],[-2401.9,148,-1786.1,-0.744],[-2446.5,148,-1834.5,-0.743],[-2491,148,-1883,-0.742],[-2535.5,148,-1931.5,-0.744],[-2580.1,148,-1979.9,-0.743],[-2624.5,148,-2028.4,-0.742],[-2669.1,148,-2076.9,-0.744],[-2713.6,148,-2125.3,-0.743],[-2758.1,148,-2173.8,-0.742],[-2802.7,148,-2222.3,-0.744],[-2847.2,148,-2270.7,-0.743],[-2891.7,148,-2319.2,-0.742],[-2936.3,148,-2367.7,-0.744],[-2980.8,148,-2416.1,-0.743],[-3025.3,148,-2464.6,-0.742],[-3069.9,148,-2513.1,-0.744],[-3114.4,148,-2561.5,-0.743],[-3158.9,148,-2610,-0.742],[-3203.5,148,-2658.4,-0.745],[-3253.3,148,-2699.7,-1.256],[-3317.7,148,-2713.3,-1.396],[-3382.5,148,-2724.5,-1.402],[-3447.4,148,-2735.6,-1.4],[-3512.3,148,-2746.8,-1.4],[-3577.1,148,-2757.9,-1.402],[-3642,148,-2769,-1.4],[-3706.9,148,-2780.3,-1.4],[-3771.7,148,-2791.4,-1.402],[-3836.6,148,-2802.5,-1.4],[-3901.5,148,-2813.7,-1.4],[-3966.3,148,-2824.8,-1.402],[-4031.2,148,-2835.9,-1.4],[-4096.1,148,-2847.1,-1.4],[-4161,148,-2858.2,-1.402],[-4225.8,148,-2869.3,-1.4],[-4290.7,148,-2880.5,-1.4],[-4355.6,147.6,-2891.6,-1.402],[-4420.4,144.8,-2902.7,-1.4],[-4485,140,-2913.9,-1.4],[-4549.7,134.3,-2924.9,-1.402],[-4614.3,128.1,-2936,-1.4],[-4678.8,121.6,-2947.2,-1.401],[-4743.3,115,-2958.2,-1.402],[-4807.9,108.3,-2969.3,-1.4],[-4872.4,101.6,-2980.4,-1.4],[-4936.9,94.9,-2991.4,-1.402],[-5001.5,88.1,-3002.5,-1.4],[-5066,81.4,-3013.7,-1.401],[-5130.5,74.7,-3024.7,-1.402],[-5195.1,68,-3035.8,-1.399],[-5259.6,61.2,-3046.9,-1.401],[-5324.1,54.5,-3057.9,-1.402]],"nest":[[224,331.1,-124,-0.539],[173.8,312.3,-208.2,-0.539],[124.4,275.7,-290.6,-0.539],[75.2,238.9,-373.1,-0.538],[25.8,202.2,-455.5,-0.54],[-24.1,169.4,-539.1,-0.537],[-76.3,155.1,-626.5,-0.54],[-129.1,150.3,-714.6,-0.539],[-181.8,148.8,-802.9,-0.539],[-234.6,148.3,-891.2,-0.539],[-287.4,148.1,-979.5,-0.538],[-340.2,148,-1067.8,-0.54],[-393,148,-1156,-0.538],[-445.7,148,-1244.4,-0.539],[-498.5,148,-1332.6,-0.539],[-551.2,148,-1420.9,-0.538],[-604.1,148,-1509.2,-0.54],[-656.8,148,-1597.5,-0.537],[-709.6,148,-1685.8,-0.54],[-762.4,148,-1774,-0.538],[-815.1,148,-1862.4,-0.539],[-868,148,-1950.6,-0.539],[-920.7,148,-2038.9,-0.538],[-973.5,148,-2127.2,-0.54],[-1026.3,148,-2215.5,-0.538],[-1079,148,-2303.8,-0.54],[-1131.9,148,-2392,-0.539],[-1184.6,148,-2480.4,-0.538],[-1237.4,148,-2568.6,-0.54],[-1290.1,148,-2656.9,-0.537],[-1342.9,148,-2745.2,-0.54],[-1395.7,148,-2833.5,-0.538],[-1448.5,148,-2921.8,-0.539],[-1501.3,148,-3010,-0.539],[-1554,148,-3098.4,-0.538],[-1606.8,148,-3186.6,-0.54],[-1659.6,148,-3274.9,-0.538],[-1712.4,148,-3363.2,-0.54],[-1765.2,148,-3451.5,-0.538],[-1817.9,148,-3539.8,-0.539],[-1870.8,148,-3628,-0.54],[-1923.5,148,-3716.4,-0.537],[-1976.3,148,-3804.6,-0.54],[-2029.1,148,-3892.9,-0.538],[-2081.8,148,-3981.2,-0.539],[-2134.7,148,-4069.5,-0.539],[-2187.3,148,-4157.8,-0.538],[-2240.2,148,-4246.1,-0.54],[-2292.9,148,-4334.3,-0.538],[-2345.7,148,-4422.6,-0.54],[-2398.5,148,-4510.9,-0.538],[-2451.2,148,-4599.2,-0.539],[-2504.1,148,-4687.5,-0.54],[-2556.8,148,-4775.8,-0.538],[-2609.6,148,-4864.1,-0.54],[-2662.4,148,-4952.3,-0.538],[-2715.1,148,-5040.6,-0.54],[-2768,148,-5128.9,-0.539],[-2820.7,148,-5217.2,-0.538],[-2873.5,148,-5305.5,-0.54],[-2926.3,148,-5393.8,-0.538],[-2979,148,-5482.1,-0.54],[-3031.8,148,-5570.3,-0.538],[-3084.5,148,-5658.7,-0.539],[-3137.4,148,-5746.9,-0.539],[-3190.1,148,-5835.2,-0.538],[-3242.9,148,-5923.5,-0.54],[-3295.7,148,-6011.8,-0.538],[-3348.5,148,-6100.1,-0.54],[-3401.3,148,-6188.3,-0.538],[-3454,148,-6276.7,-0.538],[-3506.8,148,-6364.9,-0.54],[-3559.6,148,-6453.2,-0.538],[-3612.4,148,-6541.5,-0.54],[-3665.2,148,-6629.8,-0.537],[-3717.9,148,-6718.1,-0.539],[-3770.8,148,-6806.3,-0.539],[-3823.5,148,-6894.6,-0.538],[-3876.3,148,-6982.9,-0.54],[-3929,148,-7071.2,-0.537],[-3981.8,148,-7159.5,-0.54],[-4034.6,148,-7247.7,-0.538],[-4087.3,148,-7336.1,-0.539],[-4140.2,148,-7424.3,-0.539],[-4192.9,148,-7512.6,-0.538],[-4245.7,148,-7600.9,-0.54],[-4298.5,148,-7689.2,-0.537],[-4351.2,148,-7777.5,-0.54],[-4404.1,148,-7865.7,-0.539],[-4456.8,148,-7954.1,-0.538],[-4509.6,148,-8042.3,-0.54],[-4562.4,148,-8130.6,-0.537],[-4615.1,146.6,-8218.9,-0.54],[-4667.9,143.5,-8307.1,-0.538],[-4720.6,139.7,-8395.4,-0.539],[-4773.4,135.7,-8483.6,-0.539],[-4826.1,131.6,-8571.8,-0.538],[-4878.9,127.6,-8660,-0.54],[-4931.6,123.5,-8748.2,-0.537],[-4984.3,119.4,-8836.5,-0.54],[-5037.1,115.3,-8924.7,-0.538]],"palace3":[[224,331.1,-124,-2.298],[177.7,338.6,-82.8,-2.298],[132.4,320,-42.4,-2.3],[87.9,297.3,-2.8,-2.298],[43.4,274.5,36.7,-2.298],[-1,251.8,76.3,-2.3],[-45.4,229.1,115.9,-2.297],[-89.9,206.3,155.5,-2.298],[-134.3,183.7,195.1,-2.3],[-180.2,167,236,-2.297],[-228.9,158,275.6,-1.956],[-291.6,153.2,283.9,-1.621],[-355.2,150.7,286.7,-1.611],[-418.9,149.4,289.2,-1.611],[-482.6,148.7,291.8,-1.612],[-546.2,148.4,294.4,-1.61],[-609.9,148.2,296.9,-1.61],[-673.5,148.1,299.5,-1.613],[-737.2,148,302.1,-1.611],[-800.9,148,304.6,-1.61],[-864.5,148,307.1,-1.612],[-928.2,148,309.7,-1.61],[-991.8,148,312.2,-1.611],[-1055.5,148,314.9,-1.612],[-1119.2,148,317.5,-1.61],[-1182.8,148,319.9,-1.61],[-1246.5,148,322.5,-1.613],[-1310.1,148,325.1,-1.611],[-1373.8,148,327.6,-1.61],[-1437.5,148,330.2,-1.612],[-1501.1,148,332.8,-1.611],[-1564.8,148,335.3,-1.61],[-1628.4,148,337.9,-1.613],[-1692.1,148,340.5,-1.61],[-1755.8,148,343,-1.61],[-1819.4,148,345.6,-1.612],[-1883.1,148,348.2,-1.611],[-1946.7,148,350.7,-1.61],[-2010.4,148,353.3,-1.612],[-2074.1,148,355.9,-1.61],[-2137.7,148,358.4,-1.61],[-2201.4,148,361,-1.613],[-2265,148,363.6,-1.61],[-2328.7,148,366.1,-1.609],[-2392.4,148,367.2,-1.582],[-2456.1,148,367.9,-1.58],[-2519.8,148,368.4,-1.58],[-2583.5,148,369.1,-1.582],[-2647.2,148,369.7,-1.58],[-2711,148,370.3,-1.579],[-2774.7,148,370.9,-1.582],[-2838.4,148,371.6,-1.58],[-2902.1,148,372.1,-1.579],[-2965.8,148,372.7,-1.581],[-3029.5,148,373.4,-1.58],[-3093.2,148,373.9,-1.579],[-3156.9,148,374.6,-1.582],[-3220.6,148,375.2,-1.58],[-3284.3,148,375.8,-1.579],[-3348,148,376.4,-1.582],[-3411.8,148,377.1,-1.581],[-3475.5,148,377.6,-1.579],[-3539.2,148,378.2,-1.581],[-3602.9,148,378.9,-1.58],[-3666.6,148,379.4,-1.579],[-3730.3,148,380.1,-1.582],[-3794,148,380.7,-1.58],[-3857.7,148,381.3,-1.579],[-3921.4,148,381.9,-1.581],[-3985.1,148,382.6,-1.581],[-4048.9,148,383.1,-1.579],[-4112.6,148,383.7,-1.582],[-4176.3,148,384.4,-1.58],[-4240,148,384.9,-1.579],[-4303.7,148,385.6,-1.582],[-4367.4,148,386.2,-1.581],[-4431.1,148,386.8,-1.579],[-4494.8,148,387.4,-1.582],[-4558.5,148,388.1,-1.58],[-4622.2,148,388.5,-1.552],[-4685.9,148,385.4,-1.513],[-4749.5,148,381.6,-1.511],[-4813.1,148,377.8,-1.509],[-4876.7,147.5,373.9,-1.512],[-4940.3,146.7,370.2,-1.511],[-5002.1,145.9,359.5,-0.95],[-5024.4,144.3,302.1,-0.085],[-5027.8,141.4,238.6,-0.042],[-5030.3,137.7,175,-0.039],[-5032.8,133.5,111.5,-0.041],[-5035.3,129,48,-0.036],[-5037.5,124.5,-15.5,-0.034],[-5039.8,119.9,-79,-0.037],[-5042.1,115.2,-142.5,-0.036],[-5044.3,110.5,-206,-0.035],[-5046.6,105.9,-269.5,-0.037],[-5048.9,101.2,-333,-0.036],[-5051.2,96.5,-396.5,-0.034],[-5053.4,91.8,-460,-0.037],[-5055.8,87.1,-523.5,-0.036],[-5058,82.4,-587,-0.034]],"huanqiu":[[224,331.1,-124,-2.15],[175.3,336.9,-92.2,-2.15],[127.6,319.3,-60.9,-2.152],[80.9,298,-30.3,-2.15],[34.1,276.6,0.3,-2.15],[-12.7,255.3,30.9,-2.152],[-59.5,233.9,61.6,-2.15],[-106.3,212.5,92.2,-2.15],[-153,191.2,122.8,-2.152],[-200.5,172.5,154,-2.15],[-249.8,161.5,186.1,-2.149],[-299.6,155.4,218.7,-2.152],[-349.5,152,251.5,-2.151],[-399.6,150.2,284.3,-2.15],[-449.7,149.2,317,-2.151],[-499.7,148.7,349.9,-2.151],[-549.8,148.4,382.6,-2.149],[-599.9,148.2,415.4,-2.152],[-650,148.1,448.2,-2.151],[-700,148.1,481,-2.149],[-750.1,148,513.7,-2.151],[-800.2,148,546.6,-2.151],[-850.3,148,579.3,-2.149],[-900.4,148,612.1,-2.151],[-950.4,148,644.9,-2.151],[-1000.5,148,677.7,-2.149],[-1050.6,148,710.4,-2.151],[-1100.6,148,743.3,-2.152],[-1150.7,148,776.1,-2.149],[-1200.8,148,808.8,-2.15],[-1250.9,148,841.6,-2.152],[-1300.9,148,874.4,-2.15],[-1351,148,907.2,-2.15],[-1401.1,148,940,-2.152],[-1451.2,148,972.8,-2.149],[-1501.3,148,1005.5,-2.15],[-1551.3,148,1038.3,-2.152],[-1601.4,148,1071.1,-2.15],[-1651.5,148,1103.9,-2.15],[-1701.6,148,1136.7,-2.152],[-1751.6,148,1169.5,-2.15],[-1801.7,148,1202.2,-2.15],[-1851.8,148,1235,-2.152],[-1901.8,148,1267.9,-2.15],[-1951.9,148,1300.6,-2.149],[-2002,148,1333.4,-2.152],[-2052.1,148,1366.2,-2.151],[-2102.2,148,1399,-2.149],[-2152.2,148,1431.7,-2.151],[-2202.3,148,1464.6,-2.151],[-2252.4,148,1497.3,-2.149],[-2302.5,148,1530.1,-2.151],[-2352.5,148,1562.9,-2.151],[-2402.6,148,1595.7,-2.149],[-2452.7,148,1628.4,-2.151],[-2502.7,148,1661.3,-2.151],[-2552.8,148,1694,-2.149],[-2602.9,148,1726.8,-2.151],[-2653,148,1759.6,-2.151],[-2703.1,148,1792.4,-2.149],[-2753.2,148,1825.1,-2.151],[-2803.2,148,1858,-2.152],[-2853.3,148,1890.8,-2.149],[-2903.4,148,1923.5,-2.15],[-2953.4,148,1956.3,-2.152],[-3003.5,148,1989.1,-2.149],[-3053.6,148,2021.9,-2.15],[-3103.7,148,2054.7,-2.152],[-3153.7,148,2087.5,-2.15],[-3203.8,148,2120.2,-2.15],[-3253.9,148,2153,-2.152],[-3303.9,148,2185.8,-2.15],[-3354.1,148,2218.6,-2.15],[-3404.1,148,2251.4,-2.152],[-3454.2,148,2284.2,-2.15],[-3504.3,148,2316.9,-2.15],[-3548.2,142.1,2355,-2.656],[-3568.9,121.2,2407.1,-2.8],[-3587.7,101.4,2460.4,-2.804],[-3607,89.1,2515.6,-2.806],[-3626.6,82.3,2571.7,-2.805],[-3646.4,78.5,2628.1,-2.803],[-3666.2,76.5,2684.5,-2.806],[-3685.9,75.3,2741,-2.805],[-3705.8,74.7,2797.5,-2.81],[-3711,74.4,2856.9,-3.14],[-3710.5,74.2,2916.8,-3.151],[-3710,74.1,2976.6,-3.15],[-3709.4,74.1,3036.5,-3.156],[-3707.3,74,3096.3,-3.184],[-3704.8,74,3156.1,-3.182],[-3702.3,74,3215.9,-3.185],[-3699.7,74,3275.7,-3.185],[-3697.2,74,3335.5,-3.183],[-3694.8,74,3395.3,-3.181],[-3692.4,74,3455.1,-3.182],[-3690,73.7,3514.9,-3.18],[-3687.7,71.2,3574.6,-3.181],[-3685.4,67.2,3634.3,-3.175],[-3683.7,62.2,3693.9,-3.167],[-3682.2,56.7,3753.5,-3.168]],"lama":[[224,331.1,-124,-0.737],[189.7,331.3,-161.9,-0.737],[156.6,312.6,-198.3,-0.738],[123.5,293.8,-234.6,-0.737],[90.5,275,-271.1,-0.736],[57.4,256.2,-307.5,-0.739],[24.3,237.4,-343.8,-0.737],[-8.7,218.7,-380.3,-0.736],[-41.7,199.9,-416.7,-0.738],[-74.9,181.4,-453.1,-0.738],[-109.1,168,-490.8,-0.736],[-144,159.9,-529.3,-0.737],[-179.3,155,-568.1,-0.738],[-214.6,152.2,-607,-0.736],[-249.9,150.5,-645.9,-0.737],[-285.3,149.5,-684.9,-0.739],[-320.7,148.9,-723.8,-0.737],[-356.1,148.5,-762.8,-0.736],[-391.5,148.3,-801.8,-0.738],[-426.9,148.2,-840.7,-0.738],[-462.2,148.1,-879.7,-0.736],[-497.6,148.1,-918.7,-0.738],[-533,148,-957.6,-0.738],[-568.4,148,-996.6,-0.736],[-603.8,148,-1035.6,-0.737],[-639.2,148,-1074.5,-0.739],[-674.6,148,-1113.4,-0.737],[-709.9,148,-1152.4,-0.736],[-745.3,148,-1191.4,-0.738],[-780.7,148,-1230.3,-0.737],[-816.1,148,-1269.3,-0.736],[-851.5,148,-1308.3,-0.738],[-886.9,148,-1347.2,-0.738],[-922.3,148,-1386.2,-0.736],[-957.6,148,-1425.2,-0.738],[-993,148,-1464.1,-0.738],[-1028.4,148,-1503.1,-0.736],[-1063.8,148,-1542.1,-0.737],[-1099.2,148,-1581,-0.739],[-1134.6,148,-1620,-0.736],[-1169.9,148,-1659,-0.737],[-1205.3,148,-1697.9,-0.739],[-1240.8,148,-1736.8,-0.737],[-1276.1,148,-1775.8,-0.736],[-1311.5,148,-1814.8,-0.738],[-1346.9,148,-1853.7,-0.738],[-1382.3,148,-1892.7,-0.736],[-1417.6,148,-1931.7,-0.738],[-1453.1,148,-1970.6,-0.738],[-1488.4,148,-2009.6,-0.736],[-1523.8,148,-2048.6,-0.737],[-1559.2,148,-2087.5,-0.739],[-1594.6,148,-2126.5,-0.737],[-1629.9,148,-2165.5,-0.737],[-1665.3,148,-2204.4,-0.739],[-1700.8,148,-2243.4,-0.737],[-1736.1,148,-2282.4,-0.736],[-1771.5,148,-2321.3,-0.738],[-1806.9,148,-2360.2,-0.738],[-1842.3,148,-2399.2,-0.736],[-1877.6,148,-2438.2,-0.738],[-1913,148,-2477.1,-0.738],[-1948.4,148,-2516.1,-0.736],[-1983.8,148,-2555.1,-0.737],[-2019.2,148,-2594,-0.739],[-2054.6,148,-2633,-0.737],[-2089.9,148,-2672,-0.736],[-2125.3,148,-2710.9,-0.739],[-2160.8,148,-2749.9,-0.737],[-2196.1,148,-2788.9,-0.736],[-2231.5,148,-2827.8,-0.738],[-2266.9,148,-2866.8,-0.738],[-2302.3,148,-2905.7,-0.736],[-2337.6,148,-2944.7,-0.738],[-2373.1,148,-2983.7,-0.738],[-2408.4,148,-3022.6,-0.736],[-2443.8,148,-3061.6,-0.737],[-2479.2,148,-3100.6,-0.739],[-2514.6,148,-3139.5,-0.737],[-2549.9,148,-3178.5,-0.737],[-2585.3,148,-3217.4,-0.739],[-2620.8,148,-3256.4,-0.737],[-2656.1,147.1,-3295.4,-0.736],[-2691.4,144.7,-3334.3,-0.738],[-2726.8,141.2,-3373.1,-0.738],[-2762.1,137.2,-3412,-0.736],[-2797.3,132.8,-3450.9,-0.738],[-2832.6,128.2,-3489.6,-0.738],[-2867.8,123.5,-3528.5,-0.736],[-2903,118.7,-3567.3,-0.737],[-2938.3,113.9,-3606.1,-0.739],[-2973.5,109.1,-3644.8,-0.737],[-3008.7,104.2,-3683.7,-0.736],[-3044,99.3,-3722.5,-0.738],[-3079.2,94.5,-3761.2,-0.737],[-3114.4,89.6,-3800.1,-0.736],[-3149.7,84.7,-3838.8,-0.738],[-3184.9,79.8,-3877.6,-0.738],[-3220.1,74.9,-3916.4,-0.736],[-3255.3,70.1,-3955.3,-0.738],[-3290.6,65.2,-3994,-0.739]],"station":[[224,331.1,-124,-2.229],[158.3,331.3,-73.3,-2.229],[95.1,301.7,-24.4,-2.23],[32.2,271.3,24.3,-2.228],[-30.8,240.9,72.9,-2.23],[-93.8,210.5,121.6,-2.228],[-156.9,180.4,170.3,-2.228],[-222.5,161.5,221.1,-2.23],[-289.6,153.5,273,-2.228],[-357,150.3,325,-2.229],[-424.4,148.9,377.2,-2.229],[-491.8,148.4,429.3,-2.228],[-559.3,148.2,481.4,-2.23],[-626.7,148.1,533.5,-2.228],[-694.1,148,585.6,-2.228],[-761.5,148,637.7,-2.23],[-828.9,148,689.9,-2.228],[-896.4,148,741.9,-2.229],[-963.8,148,794.1,-2.229],[-1031.2,148,846.2,-2.228],[-1098.6,148,898.3,-2.23],[-1166,148,950.4,-2.228],[-1233.5,148,1002.5,-2.229],[-1300.9,148,1054.6,-2.23],[-1368.3,148,1106.7,-2.227],[-1435.8,148,1158.8,-2.229],[-1503.1,148,1211,-2.229],[-1570.6,148,1263,-2.228],[-1638,148,1315.2,-2.23],[-1705.4,148,1367.3,-2.228],[-1772.9,148,1419.4,-2.229],[-1840.2,148,1471.5,-2.23],[-1907.7,148,1523.6,-2.227],[-1975.1,148,1575.7,-2.23],[-2042.5,148,1627.9,-2.229],[-2110,148,1679.9,-2.228],[-2177.3,148,1732.1,-2.23],[-2244.8,148,1784.2,-2.228],[-2312.2,148,1836.3,-2.229],[-2379.6,148,1888.5,-2.23],[-2447,148,1940.5,-2.227],[-2514.5,148,1992.6,-2.23],[-2581.9,148,2044.8,-2.229],[-2649.3,148,2096.8,-2.228],[-2716.7,148,2149,-2.23],[-2784.1,148,2201.1,-2.228],[-2851.6,148,2253.2,-2.229],[-2918.9,148,2305.4,-2.229],[-2986.4,148,2357.4,-2.228],[-3053.8,148,2409.5,-2.23],[-3121.2,148,2461.7,-2.228],[-3188.7,148,2513.7,-2.229],[-3256.1,148,2565.9,-2.23],[-3323.5,148,2618,-2.227],[-3390.9,148,2670.1,-2.23],[-3458.3,148,2722.3,-2.229],[-3525.8,148,2774.3,-2.228],[-3593.2,148,2826.4,-2.23],[-3660.6,148,2878.6,-2.228],[-3728,148,2930.6,-2.229],[-3795.4,148,2982.8,-2.23],[-3862.9,148,3034.9,-2.227],[-3930.3,148,3087,-2.23],[-3997.7,148,3139.2,-2.229],[-4065.1,148,3191.2,-2.228],[-4132.5,148,3243.3,-2.23],[-4200,148,3295.5,-2.228],[-4267.4,148,3347.5,-2.229],[-4334.8,148,3399.7,-2.229],[-4402.2,148,3451.8,-2.228],[-4469.7,148,3503.9,-2.23],[-4537,148,3556.1,-2.228],[-4604.5,148,3608.1,-2.228],[-4671.9,148,3660.2,-2.23],[-4739.3,148,3712.4,-2.228],[-4806.8,148,3764.4,-2.229],[-4874.1,148,3816.6,-2.229],[-4941.6,148,3868.7,-2.228],[-5009,148,3920.8,-2.23],[-5076.4,148,3972.9,-2.228],[-5143.9,148,4025,-2.228],[-5211.3,148,4077.1,-2.23],[-5278.7,148,4129.2,-2.228],[-5346.1,148,4181.3,-2.23],[-5413.5,148,4233.5,-2.229],[-5481,148,4285.5,-2.228],[-5548.4,148,4337.7,-2.23],[-5615.8,148,4389.8,-2.228],[-5683.2,148,4441.9,-2.229],[-5750.6,148,4494.1,-2.23],[-5818,146.9,4546.1,-2.228],[-5885.4,143.7,4598.2,-2.23],[-5952.7,139.6,4650.3,-2.228],[-6020.1,135.1,4702.3,-2.228],[-6087.4,130.4,4754.3,-2.23],[-6154.7,125.7,4806.4,-2.228],[-6222.1,120.9,4858.4,-2.229],[-6289.3,116.1,4910.5,-2.229],[-6356.7,111.3,4962.4,-2.228],[-6424,106.5,5014.5,-2.23],[-6491.3,101.8,5066.6,-2.228]],"theatre":[[224,331.1,-124,-2.298],[179.8,338.8,-84.7,-2.298],[136.4,322.1,-46,-2.3],[93.9,300.4,-8.2,-2.298],[51.5,278.7,29.6,-2.298],[9,256.9,67.4,-2.3],[-33.4,235.2,105.2,-2.298],[-75.9,213.5,143,-2.298],[-118.3,191.8,180.8,-2.3],[-161.4,172.7,219.2,-2.298],[-206.1,161.4,258.9,-2.297],[-260.1,155.3,282.1,-1.665],[-320.7,151.9,285.4,-1.612],[-381.5,150.1,287.8,-1.61],[-442.3,149.1,290.3,-1.612],[-503.1,148.6,292.8,-1.611],[-563.9,148.3,295.2,-1.61],[-624.7,148.2,297.6,-1.612],[-685.5,148.1,300.1,-1.611],[-746.3,148,302.5,-1.61],[-807.1,148,304.9,-1.612],[-867.9,148,307.4,-1.611],[-928.7,148,309.8,-1.61],[-989.5,148,312.3,-1.612],[-1050.3,148,314.8,-1.611],[-1111.1,148,317.2,-1.609],[-1171.9,148,319.6,-1.612],[-1232.7,148,322.1,-1.612],[-1293.5,148,324.5,-1.61],[-1354.3,148,326.9,-1.611],[-1415.1,148,329.4,-1.612],[-1475.9,148,331.9,-1.61],[-1536.7,148,334.3,-1.611],[-1597.5,148,336.8,-1.612],[-1658.3,148,339.2,-1.61],[-1719.1,148,341.6,-1.611],[-1779.8,148,344.1,-1.612],[-1840.6,148,346.5,-1.61],[-1901.4,148,348.9,-1.611],[-1962.2,148,351.4,-1.612],[-2023,148,353.9,-1.61],[-2083.8,148,356.3,-1.611],[-2144.6,148,358.8,-1.612],[-2205.4,148,361.2,-1.61],[-2266.2,148,363.6,-1.611],[-2327,148,366.1,-1.612],[-2387.9,148,367.2,-1.581],[-2448.7,148,367.8,-1.58],[-2509.5,148,368.4,-1.582],[-2570.4,148,369,-1.58],[-2631.2,148,369.5,-1.579],[-2692.1,148,370.1,-1.582],[-2752.9,148,370.7,-1.58],[-2813.8,148,371.2,-1.579],[-2874.6,148,371.8,-1.581],[-2935.5,148,372.5,-1.58],[-2996.3,148,373,-1.579],[-3057.1,148,373.6,-1.582],[-3118,148,374.2,-1.58],[-3178.8,148,374.7,-1.579],[-3239.7,148,375.3,-1.581],[-3300.5,148,375.9,-1.581],[-3361.4,148,376.5,-1.579],[-3422.2,148,377,-1.581],[-3483.1,148,377.7,-1.581],[-3543.9,148,378.2,-1.579],[-3604.7,148,378.7,-1.581],[-3665.6,148,379.4,-1.581],[-3726.4,148,379.9,-1.579],[-3787.3,148,380.5,-1.581],[-3848.1,148,381.1,-1.581],[-3909,148,381.7,-1.579],[-3969.8,148,382.2,-1.581],[-4030.7,148,382.9,-1.581],[-4091.5,148,383.4,-1.579],[-4152.3,148,383.9,-1.581],[-4213.2,148,384.6,-1.582],[-4274,148,385.2,-1.579],[-4334.9,148,385.7,-1.58],[-4395.7,148,386.3,-1.581],[-4456.6,148,386.9,-1.579],[-4517.4,148,387.4,-1.58],[-4578.2,148,388.1,-1.581],[-4639.1,148,388.9,-1.669],[-4697.7,147.9,404.8,-1.891],[-4755.3,146.5,424.3,-1.899],[-4812.9,144.1,443.9,-1.897],[-4870.4,141,463.4,-1.897],[-4928,137.6,483,-1.899],[-4985.5,134.1,502.5,-1.897],[-5043,130.4,522,-1.898],[-5100.5,126.7,541.5,-1.899],[-5158,122.9,561.1,-1.897],[-5215.5,119.2,580.6,-1.897],[-5273,115.4,600.1,-1.9],[-5330.5,111.6,619.7,-1.898],[-5388,107.9,639.2,-1.897],[-5445.5,104.1,658.7,-1.899],[-5503,100.3,678.3,-1.898],[-5560.5,96.6,697.7,-1.897],[-5618,92.8,717.3,-1.9]],"cube":[[224,331.1,-124,-0.58],[168.5,311.4,-208.9,-0.58],[113.9,273.4,-292,-0.58],[59.5,235.4,-375.3,-0.579],[4.9,197.4,-458.4,-0.581],[-50.6,165.8,-543.3,-0.578],[-108.5,153.7,-631.8,-0.581],[-166.9,149.8,-720.7,-0.579],[-225.1,148.6,-809.8,-0.58],[-283.5,148.2,-898.8,-0.58],[-341.8,148.1,-987.9,-0.579],[-400.2,148,-1076.9,-0.581],[-458.5,148,-1166,-0.578],[-516.8,148,-1255.1,-0.581],[-575.2,148,-1344.1,-0.579],[-633.5,148,-1433.2,-0.58],[-691.9,148,-1522.2,-0.58],[-750.1,148,-1611.3,-0.579],[-808.5,148,-1700.3,-0.581],[-866.9,148,-1789.4,-0.579],[-925.2,148,-1878.5,-0.581],[-983.6,148,-1967.5,-0.579],[-1041.8,148,-2056.6,-0.58],[-1100.2,148,-2145.6,-0.58],[-1158.5,148,-2234.7,-0.579],[-1216.9,148,-2323.7,-0.581],[-1275.2,148,-2412.8,-0.579],[-1333.5,148,-2501.9,-0.581],[-1391.9,148,-2590.9,-0.579],[-1450.2,148,-2680,-0.58],[-1508.6,148,-2769,-0.58],[-1566.9,148,-2858.1,-0.579],[-1625.3,148,-2947.1,-0.581],[-1683.5,148,-3036.2,-0.578],[-1741.9,148,-3125.3,-0.581],[-1800.3,148,-3214.3,-0.579],[-1858.5,148,-3303.4,-0.58],[-1916.9,148,-3392.4,-0.58],[-1975.2,148,-3481.5,-0.579],[-2033.6,148,-3570.5,-0.581],[-2091.9,148,-3659.6,-0.578],[-2150.2,148,-3748.7,-0.581],[-2208.6,148,-3837.7,-0.579],[-2266.9,148,-3926.8,-0.58],[-2325.3,148,-4015.8,-0.58],[-2383.5,148,-4104.9,-0.579],[-2441.9,148,-4194,-0.581],[-2500.3,148,-4283,-0.579],[-2558.6,148,-4372.1,-0.581],[-2616.9,148,-4461.1,-0.579],[-2675.2,148,-4550.2,-0.581],[-2733.6,148,-4639.2,-0.58],[-2791.9,148,-4728.3,-0.579],[-2850.3,148,-4817.4,-0.581],[-2908.6,148,-4906.4,-0.579],[-2966.9,148,-4995.5,-0.581],[-3025.3,148,-5084.5,-0.579],[-3083.6,148,-5173.6,-0.58],[-3142,148,-5262.6,-0.58],[-3200.2,148,-5351.7,-0.579],[-3258.6,148,-5440.8,-0.581],[-3316.9,148,-5529.8,-0.578],[-3375.3,148,-5618.9,-0.581],[-3433.7,148,-5707.9,-0.579],[-3491.9,148,-5797,-0.58],[-3550.3,148,-5886,-0.58],[-3608.6,148,-5975.1,-0.579],[-3667,148,-6064.2,-0.581],[-3725.3,148,-6153.2,-0.578],[-3783.6,148,-6242.3,-0.581],[-3842,148,-6331.3,-0.579],[-3900.3,148,-6420.4,-0.58],[-3958.7,148,-6509.4,-0.58],[-4016.9,148,-6598.6,-0.579],[-4075.3,148,-6687.6,-0.581],[-4133.6,148,-6776.6,-0.579],[-4192,148,-6865.7,-0.581],[-4250.3,148,-6954.7,-0.579],[-4308.6,148,-7043.8,-0.581],[-4367,148,-7132.8,-0.58],[-4425.3,148,-7221.9,-0.579],[-4483.7,148,-7311,-0.581],[-4542,148,-7400,-0.579],[-4600.3,148,-7489.1,-0.581],[-4658.7,148,-7578.1,-0.579],[-4716.9,148,-7667.2,-0.58],[-4775.4,148,-7756.2,-0.58],[-4833.6,148,-7845.3,-0.579],[-4892,148,-7934.4,-0.581],[-4950.3,148,-8023.5,-0.578],[-5008.7,148,-8112.5,-0.581],[-5067,147.7,-8201.5,-0.579],[-5125.3,144.2,-8290.6,-0.58],[-5183.6,138.5,-8379.5,-0.58],[-5241.7,132.2,-8468.4,-0.579],[-5300.1,125.7,-8557.3,-0.581],[-5358.2,119.2,-8646.2,-0.578],[-5416.4,112.6,-8735.1,-0.581],[-5474.7,106,-8823.9,-0.579],[-5532.9,99.4,-8912.8,-0.581],[-5591.2,92.8,-9001.7,-0.579]],"langfang":[[224,331.1,-124,2.695],[434.5,279.1,315.3,2.695],[648.7,279,761.7,2.696],[862.7,279,1208.2,2.693],[1076.8,279,1654.6,2.696],[1290.8,279,2101,2.693],[1504.9,279,2547.5,2.696],[1718.9,279,2993.9,2.693],[1933,279,3440.3,2.696],[2147,279,3886.8,2.693],[2361,279,4333.2,2.696],[2575.2,279,4779.6,2.693],[2789.1,279,5226.1,2.696],[3003.3,279,5672.5,2.694],[3217.2,279,6119,2.696],[3431.5,279,6565.3,2.694],[3645.2,279,7011.9,2.696],[3859.6,279,7458.2,2.694],[4073.3,279,7904.8,2.695],[4287.7,279,8351,2.694],[4501.4,279,8797.6,2.695],[4715.8,279,9243.9,2.694],[4929.5,279,9690.5,2.695],[5143.9,279,10136.8,2.694],[5357.6,279,10583.4,2.695],[5572,279,11029.7,2.695],[5785.7,279,11476.3,2.694],[6000.2,279,11922.5,2.695],[6213.8,279,12369.2,2.694],[6428.3,279,12815.4,2.695],[6641.9,279,13262,2.694],[6856.4,279,13708.3,2.695],[7070.1,279,14154.9,2.694],[7284.4,279,14601.2,2.695],[7498.2,279,15047.7,2.694],[7712.5,279,15494,2.695],[7926.3,279,15940.6,2.693],[8140.6,279,16386.9,2.696],[8354.4,279,16833.5,2.693],[8568.7,279,17279.8,2.696],[8782.5,279,17726.3,2.693],[8996.8,279,18172.7,2.696],[9210.7,279,18619.2,2.693],[9424.9,279,19065.6,2.696],[9638.8,279,19512,2.693],[9852.9,279,19958.5,2.696],[10067,279,20404.9,2.693],[10281,279,20851.4,2.696],[10495.1,279,21297.7,2.693],[10709,279,21744.2,2.696],[10923.3,279,22190.6,2.693],[11137.1,279,22637.1,2.696],[11351.4,279,23083.5,2.693],[11565.2,279,23530,2.696],[11779.5,279,23976.3,2.693],[11993.3,279,24422.9,2.695],[12207.6,279,24869.2,2.694],[12421.4,279,25315.8,2.695],[12635.7,279,25762.1,2.694],[12849.5,279,26208.7,2.695],[13063.9,279,26654.9,2.694],[13277.5,279,27101.5,2.695],[13492,279,27547.8,2.694],[13705.6,279,27994.4,2.695],[13920.1,279,28440.7,2.694],[14133.8,279,28887.3,2.695],[14348.2,279,29333.5,2.695],[14561.9,279,29780.1,2.694],[14776.3,279,30226.4,2.695],[14990,279,30673,2.694],[15204.4,279,31119.3,2.695],[15418.1,279,31565.9,2.694],[15632.5,279,32012.2,2.695],[15846.2,279,32458.8,2.693],[16060.6,279,32905,2.696],[16274.3,279,33351.6,2.693],[16488.7,279,33797.9,2.696],[16702.5,279,34244.5,2.694],[16916.7,279,34690.8,2.696],[17130.6,279,35137.3,2.694],[17344.8,279,35583.7,2.696],[17558.8,279,36030.2,2.693],[17772.9,279,36476.6,2.696],[17986.9,279,36923,2.693],[18200.9,279,37369.5,2.696],[18415,279,37815.9,2.693],[18629,279,38262.4,2.696],[18843.2,279,38708.8,2.693],[19057.1,279,39155.2,2.696],[19271.3,279,39601.6,2.693],[19485.2,279,40048.1,2.696],[19699.4,279,40494.5,2.693],[19913.3,279,40941,2.695],[20127.6,279,41387.3,2.694],[20341.3,279,41833.9,2.695],[20555.7,279,42280.2,2.694],[20769.4,279,42726.8,2.695],[20983.8,279,43173.1,2.694],[21197.6,279,43619.6,2.694],[21409.9,219.7,44062.4,2.694],[21621.8,146.9,44504,2.694]]};
+
+</script><script>
+// Self-contained souvenir prints. The tiny paths and landmarks are drawn here,
+// independently of the metropolitan map and the player's camera orientation.
+const flightCard=(()=>{
+ let serial=0;
+ const paper='#fff4dc',gold='#ffd178',ash='#424061',dark='#252943',rose='#bb5143',copper='#78394b',milk='#ffe9bc',teal='#315d68';
+ const shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+ const pen=(d,c,w=2)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" fill="none"/>';
+ const box=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+ const oval=(x,y,a,b,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"/>';
+ const dot=(x,y,r,c)=>oval(x,y,r,r,c);
+ const g=(x,y,s,v)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+v+'</g>';
+ const fade=(n,v)=>'<g opacity="'+n+'">'+v+'</g>';
+ const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const family="Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif";
+ const words=(x,y,t,size,c,sp=0,align='start')=>'<text font-family="'+family+'" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" letter-spacing="'+sp+'" font-weight="bold" text-anchor="'+align+'">'+t+'</text>';
+ function roof(x,y,w,h,c=gold){
+  return g(x,y,1,shape('M'+(-w*.31)+' '+(-h)+'Q'+(-w*.43)+' 0 '+(-w*.53)+' -11L'+(-w*.49)+' 4 Q0 16 '+(.49*w)+' 4L'+(.53*w)+' -11Q'+(.43*w)+' 0 '+(.31*w)+' '+(-h)+'Z',c)+
+   pen('M'+(-.53*w)+' -11Q'+(-w*.4)+' 5 0 5T'+(.53*w)+' -11',c===gold?'#db742d':'#5b8891',4)+
+   pen('M'+(-.326*w)+' '+(-h-3)+'Q0 '+(-h+3)+' '+(.326*w)+' '+(-h-3),c,5)+
+   pen('M'+(-.48*w)+' 5Q0 15 '+(.48*w)+' 5',dark,6)+
+   times(15,i=>pen('M'+((i-7)*w*.043)+' '+(-h+4)+'L'+((i-7)*w*.063)+' 2',c===gold?'#e59135':'#4e7889',1.2)))
+ }
+ function hall(x,y,w,h,count=9){
+  return g(x,y,1,box(-w/2,-h,w,h,copper)+box(-w/2,-h+5,w,9,teal)+
+   times(count,i=>{
+    const u=-w/2+w*i/count,f=w/count;
+    return box(u,-h,f*.13,h,rose)+box(u+f*.19,-h+19,f*.68,Math.max(h-23,2),i%3===1?'#dd7651':dark)+
+    box(u+f*.19,-h+19,f*.68,4,gold)
+   })+box(-w/2-5,0,w+10,5,milk)+box(-w/2+1,-h,w,4,dark)+box(-w*.075,-h+4,w*.15,14,dark)+box(-w*.05,-h+10,w*.1,2,gold))
+ }
+ function steps(x,y,w,h,c=paper){
+  return g(x,y,1,shape('M'+(-w/2)+' 0h'+w+'l'+(.23*w)+' '+h+'h'+(-1.46*w)+'Z',c)+
+  times(7,i=>pen('M'+(-w*(.5+.031*i))+' '+(i*h/7+1)+'h'+w*(1+.062*i),'#b8918a',1.5)))
+ }
+ function grove(x,y,s,base=dark,leaf=teal){
+   return g(x,y,s,shape('M-5 6L-2 -47L-16 -66L1 -52L13 -72L3 -42L6 7Z',base)+
+   shape('M-17-38C-45-39-41-72-31-76Q-34-96-11-100C5-125 35-102 31-84C50-69 35-33 7-40Q-2-34-17-38Z',base)+
+   shape('M-35-60Q-41-74-28-79Q-29-94-12-97Q10-118 25-92Q-5-100-8-76Q-28-79-35-60Z',leaf))
+ }
+ const pine=(x,y,s)=>g(x,y,s,pen('M0 2L-4 -67L1 -91M-2-25l-26-23m25 12l29-24',dark,6)+
+    [[0,-88,21],[-19,-69,25],[15,-61,30],[-28,-44,28],[0,-47,11]].map(([a,b,w])=>oval(a,b,w,10,dark)+oval(a-4,b-4,w*.79,7,teal)).join(''));
+ function ripples(y,n,seed){
+   return times(n,i=>{
+    let x=17+((i*137+seed*11)%599),z=y+((i*53+seed*7)%Math.max(1,365-y));
+    return box(x,z,9+(i*i*7%50),1+i%2,i%3?ash:milk,1)
+   })
+ }
+ function deck(y,w,n=20){
+   return g(350,y,1,oval(0,9,w,26,'#a78282')+oval(0,2,w,22,milk)+
+   pen('M'+(-w)+' 1C'+(-w*.83)+' 32 '+(.83*w)+' 32 '+w+' 1',paper,4)+
+   times(n+1,i=>{const a=i*Math.PI/n,x=w*Math.cos(a),z=20*Math.sin(a);return box(x-2,z-9,4,18,paper)+dot(x,z-10,3,paper)})+
+   pen('M'+(-w)+' -6Q0 38 '+w+' -6',paper,3))
+ }
+ return function flightCard(id,title,index){
+  const idx=Math.max(1,Math.min(18,Math.floor(+index)||1)),num=String(idx).padStart(2,'0');
+  const name=String(title||'北京').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const tag='wpc'+(++serial)+'_';
+  const grad=(id,a,b,c,hor=false)=>'<linearGradient id="'+tag+id+'" x1="0" y1="0" x2="'+(hor?1:0)+'" y2="'+(hor?0:1)+'"><stop stop-color="'+a+'"/><stop offset=".54" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';
+  const url=k=>'url(#'+tag+k+')';
+  const pal=[
+    ['#dda6a1','#ffbf84','#ffe5ae','#99546b','#66416a'],
+    ['#99b3c8','#ffd396','#ffeab0','#ab6c68','#594e72'],
+    ['#c0a6c6','#ffb99c','#ffdd91','#a46875','#514970'],
+    ['#97c2c4','#ffcf91','#ffb981','#ac6e65','#475572'],
+    ['#f1b495','#ffbe8c','#ffebac','#ac6270','#714b61']
+  ][(idx+1)%5];
+  const [top,mid,low,lilac,far]=pal;
+  let defs=grad('sky',top,mid,low)+grad('glass','#91c3be','#688eaa','#37486a')+grad('metal',milk,'#d9a488','#8f6d7a',true)+grad('lagoon','#749ca6','#28647a',dark);
+  function cut(d,art){const a='cut'+defs.length;defs+='<clipPath id="'+tag+a+'"><path d="'+d+'"/></clipPath>';return '<g clip-path="'+url(a)+'">'+art+'</g>'}
+  const glass=url('glass'),metal=url('metal'),water=url('lagoon');
+  let seed=idx*4370+375;
+  const rnd=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const sunX=idx%4===0?211:466+(idx%3)*24,sunY=155+(idx%5)*11;
+  let sky=box(0,0,700,405,url('sky'))+fade(.21,dot(sunX,sunY,111,paper))+fade(.25,dot(sunX,sunY,89,paper))+dot(sunX,sunY,63,'#fff5cb');
+  sky+=times(7,i=>g(i%2===0?-88+rnd()*223:420+rnd()*223,100+i*19,rnd()*.7+.6,fade(i%2?.51:.32,shape('M-6 0Q42 -3 55 -11Q77-21 92-10Q118-29 140-12Q169-14 178-8L263 0Q159 7-6 0Z',i%2?paper:'#e59486'))));
+  sky+=fade(.46,shape('M0 231L60 183L93 197L133 183L162 203L198 171L232 193L287 159L364 204L451 190L500 206L563 172L592 182L641 157L685 179L730 194V350H0Z',lilac));
+  sky+=fade(.6,shape('M-30 210Q49 170 139 218L265 193L390 224L475 206L539 220L626 185L710 208V358H0Z',lilac));
+  let skyline=fade(.76,times(43,i=>{
+    const y=198+Math.floor(rnd()*46);
+    return box(i*17-10,y,19+i%9,115,far)+box(i*17-9,y-8,i%4===0?11:2,11,far)
+  }));
+  const air=fade(.89,g(458,84,.91,pen('M0-4Q9-5 14 1Q17-6 23-7M29-18Q34-18 39-13Q42-18 48-17M8 15Q13 12 18 18Q21 13 26 14',dark,2.4)));
+  let trees=times(24,i=>grove(i*31,312,.45+rnd()*.42,i%2?far:ash,i%2?ash:teal));
+  let place='',front='',base=box(0,281,700,122,ash),nature=0;
+  const add=v=>{place+=v};
+  switch(id){
+   case 'sanlitun':{
+    const panels=['#be4051','#e56a31','#eb9582','#fbaf3a','#389ca0','#3a617f','#87578c'];
+    add(shape('M80 168L270 126L378 160L365 301H84Z',dark)+shape('M84 171L266 132V291H84Z',glass));
+    add(g(92,177,1,times(8,i=>times(5,j=>box(i*22,j*20-i*4,19,17,(i+j)%3?teal:milk)))));
+    add(shape('M265 156L535 119L610 151V289L265 319Z',copper)+shape('M272 160L533 126V274L273 298Z',dark));
+    add('<g transform="translate(278,166) skewY(-7.5)">'+times(8,i=>times(4,j=>box(i*32,j*24,30,22,panels[(i*i+j*3+j*i)%7])))+times(8,i=>box(i*32,104,29,39,i%3?teal:gold))+'</g>');
+    add(shape('M537 128L605 154V287L537 274Z',rose)+times(5,i=>pen('M541 '+(139+i*23)+'l60 20',copper,4))+words(377,249,'三里屯',22,paper,3));
+    add(box(141,260,117,44,ash)+box(147,266,106,32,milk)+times(5,i=>box(149+i*21,266,4,33,teal)));
+    base=shape('M0 273L700 281V400H0Z',lilac)+shape('M0 347L562 291L702 315V400H0Z',far);
+    front=grove(81,318,.91)+grove(648,298,.98)+times(5,i=>pen('M'+(241+51*i)+' 316l-48 45',ash,2));
+    break
+   }
+   case 'temple':{
+    nature=1;
+    add(deck(296,218,30)+deck(275,180,25)+deck(257,136,20)+steps(350,278,56,53));
+    add(hall(350,258,177,53,11));
+    const cone=(y,w,h)=>g(350,y,1,shape('M'+(-w)+' -3Q'+(-w*.53)+' -8 0 '+(-h)+'Q'+(w*.53)+' -8 '+w+' -3Q0 24 '+(-w)+' -3Z',dark)+
+      times(15,i=>pen('M0 '+(-h+2)+'Q'+((i-7)*w*.06)+' -9 '+((i-7)*w*.128)+' 1','#465679',1.3))+
+      pen('M'+(-w)+' -3Q0 19 '+w+' -3','#56778b',5)+pen('M'+(-w)+' 2Q0 24 '+w+' 2',copper,4));
+    add(cone(208,120,70)+hall(350,185,135,35,11)+cone(166,101,66)+hall(350,147,108,32,9)+cone(129,86,54));
+    add(pen('M350 79V62',ash,4)+dot(350,71,7,'#e49331')+dot(350,68,4,gold)+dot(350,60,3,milk)+box(337,143,26,29,dark)+words(350,163,'祈',16,gold,0,'middle'));
+    base=box(0,268,700,128,'#d09a80')+shape('M305 316H398L559 395H141Z',milk);
+    break
+   }
+   case 'bjfu':{
+    add(box(164,126,372,162,milk)+box(175,137,350,145,copper));
+    add(times(22,i=>box(173+i*16,131,4,155,milk)+times(7,j=>box(179+i*16,139+j*19,8,13,(i+j)%8?ash:gold))));
+    add(box(331,128,38,159,paper)+box(346,137,8,102,rose)+pen('M351 223V161',dark,2)+shape('M352 162l25 4v15l-25-4Z',rose));
+    add(grove(144,283,1.19,teal,'#b2ac4f')+grove(579,284,1.4,teal,'#97a54e')+grove(226,276,.76,teal,'#ad9f4a')+grove(485,273,.9,teal,'#d68b4f'));
+    add(box(83,246,534,46,'#b68a6a')+box(81,243,539,11,paper)+box(104,254,93,37,teal)+box(502,254,95,37,teal)+box(227,253,246,51,dark)+words(350,288,'北京林业大学',25,gold,6,'middle'));
+    base=box(0,286,700,120,far)+times(9,i=>shape('M'+(130+52*i)+' 345l24-26h25l-18 26Z',milk));
+    front=grove(54,317,1.7)+grove(644,317,1.48);
+    break
+   }
+   case 'drum3':{
+    nature=1;
+    add(shape('M188 225H512L531 308H169Z',copper)+shape('M192 232H495L506 300H180Z',rose)+box(174,223,350,7,paper));
+    add(times(3,i=>g(258+i*92,303,1,shape('M-20 0V-34a20 20 0 0 1 40 0V0Z',dark))));
+    add(hall(350,217,282,58,11)+roof(350,165,353,37)+hall(350,151,213,42,7)+roof(350,116,301,33,teal));
+    add(box(329,170,42,25,dark)+words(350,189,'鼓楼',16,gold,1,'middle')+times(7,i=>dot(238+i*37,213,4,'#e78338')));
+    front=shape('M-30 323L134 270L252 322L175 320L82 370H0ZM728 326L574 272L479 323L642 366H718Z',dark)+roof(119,305,200,24,teal)+roof(585,305,197,25,teal);
+    base=box(0,292,700,95,far)+shape('M311 303H389L565 400H135Z',lilac);
+    break
+   }
+   case 'tiananmen':{
+    add(box(56,219,588,85,copper)+box(67,227,552,74,rose)+box(46,212,608,9,milk));
+    add(times(5,i=>g(208+i*71,303,i===2?1.18:1,shape('M-15 0V-23a15 15 0 0 1 30 0V0Z',dark))));
+    add(hall(350,208,380,48,13)+roof(350,163,439,34)+hall(350,145,306,36,11)+roof(350,117,389,39));
+    add(box(332,224,36,43,gold)+box(336,228,28,35,copper)+dot(350,240,6,milk)+shape('M340 259 Q350 239 360 259Z',teal));
+    add(times(2,i=>box(126+i*280,232,168,23,copper)+times(8,j=>box(136+i*280+j*19,240,11,6,milk))));
+    front=times(2,i=>times(4,j=>g(76+430*i+37*j,212,1,pen('M0 0V-41',dark)+shape('M1-41q14-6 27-2v18q-12-4-27 2Z',rose))));
+    base=box(0,289,700,104,'#d78c68')+shape('M324 304H376L501 393H199Z',milk);
+    break
+   }
+   case 'gongti':{
+    add(oval(350,262,258,60,dark)+box(92,181,516,82,rose)+oval(350,263,258,55,rose)+oval(350,181,258,56,milk)+oval(350,176,218,34,dark)+oval(350,189,181,19,teal));
+    add(times(45,i=>{let a=i*Math.PI/44,x=350+255*Math.cos(a),y=178+57*Math.sin(a);return box(x-2,y,Math.sin(a)*5+2,78,copper)}));
+    add(pen('M92 209C134 284 567 284 608 209',gold,5)+pen('M92 253C145 322 544 322 608 253',dark,6)+box(274,251,152,27,copper)+words(350,272,'工人体育场',18,paper,3,'middle'));
+    front=times(2,i=>g(117+i*463,320,.91,pen('M0 0V-208',dark,5)+box(-23,-218,46,21,ash)+times(5,j=>dot(j*9-18,-207,3,paper))));
+    break
+   }
+   case 'cctv':{
+    add(g(137,152,1,shape('M-32 152Q-19 52-27 0L33-2Q26 54 40 152Z',glass)+times(7,i=>pen('M'+(-25+i*9)+' 0l5 149',ash,1.5))));
+    const frame='M218 319L193 87L379 119L514 172L469 321L387 312L409 202L300 168L318 315Z';
+    add(shape(frame,glass)+cut(frame,times(22,i=>pen('M'+(-143+i*29)+' 316l209-241M'+(70+i*29)+' 78l218 252','#f4d6a5',1.3))));
+    add(shape('M193 87L256 60L403 93L514 172L380 120Z',milk)+shape('M218 318L193 87L258 105L284 320Z',dark)+shape('M514 172L470 321L441 314L476 181Z',teal));
+    add(pen('M218 316L193 87L379 119L514 172L469 319M317 314L300 168L409 202L387 312',dark,5)+times(8,i=>pen('M'+(200+3*i)+' '+(109+26*i)+'l59 16',ash,2)));
+    front=shape('M147 330L175 288L393 305L465 286L539 309L556 330Z',dark)+box(238,314,152,4,gold);
+    break
+   }
+   case 'galaxy':{
+    const pod=(x,y,w,h)=>{
+      let d='M'+(-w)+' 3Q'+(-w*1.11)+' '+(-h*.37)+' '+(-w*.69)+' '+(-h*.84)+'Q0 '+(-h*1.24)+' '+(w*.69)+' '+(-h*.84)+'Q'+(w*1.11)+' '+(-h*.4)+' '+w+' 3Q0 38 '+(-w)+' 3Z';
+      return g(x,y,1,shape(d,glass)+cut(d,times(12,i=>pen('M'+(-w-3)+' '+(3-(i+1)*h/11)+'q'+w+' '+(33-i)+' '+(2*w+8)+' -1',i<10?paper:milk,7)))+oval(0,-h*.887,w*.63,h*.068,ash)+pen('M'+(-w*.63)+' '+(-h*.89)+'q'+(w*.6)+' 27 '+(w*1.28)+' 0',paper,7))
+    };
+    add(pod(266,256,123,158)+pod(430,258,125,144));
+    add(g(337,239,1,pen('M-96 -50Q0 -21 114-58M-96 -18Q0 2 107-46M-96 22Q0-8 105 0',teal,25)+pen('M-96-55Q0-20 114-65M-96-14Q0 4 107-40M-96 13Q0 -13 105-6',paper,11)));
+    add(pod(165,295,105,151)+pod(492,287,156,194));
+    break
+   }
+   case 'beijingzhan':{
+    add(box(71,208,558,97,'#cc8564')+box(66,206,568,10,milk)+times(27,i=>box(79+i*20,228,13,68,copper)+box(80+i*20,230,8,39,ash)));
+    add(times(2,i=>g(157+i*386,298,1,box(-44,-136,88,136,'#df9362')+box(-47,-142,94,12,milk)+roof(0,-146,116,22)+dot(0,-95,30,copper)+dot(0,-95,25,paper)+pen('M-15-111L0-95V-117',dark,4))));
+    add(box(199,176,302,123,milk)+box(205,193,290,103,'#c5805c')+times(8,i=>box(210+i*36,201,27,94,ash)+box(211+i*36,205,24,37,teal)+box(215+i*36,270,17,23,gold))+box(212,164,276,21,copper)+roof(350,167,324,30,teal));
+    add(words(350,135,'北京站',32,rose,8,'middle')+box(180,261,341,12,milk));
+    front=shape('M0 361L73 308H626L700 361Z',far)+times(6,i=>box(111+i*83,323,40,3,milk));
+    break
+   }
+   case 'lake':{
+    nature=1;
+    add(times(4,i=>g(90+i*165,246,.86+(.26*i%1),hall(0,0,125,36,7)+roof(0,-35,166,21,teal))));
+    add(g(493,173,.8,shape('M-34 45Q-18 27-22 0C-26-26-12-36-7-38L-2-76L3-76L8-38C19-31 27-14 21 2Q16 27 36 45Z',paper)+box(-29,21,60,9,milk)+times(6,i=>box(-9,-72+i*5,19,2,ash))+dot(0,-80,5,gold)));
+    add(times(12,i=>grove(i*61,245,.43+rnd()*.4,teal,'#8e9257')));
+    base=box(0,235,700,158,water)+fade(.45,ripples(248,70,idx));
+    add(g(344,286,1,shape('M-230 0V-30Q0-133 230-30V0H84Q0-98-84 0Z',milk)+pen('M-229-51Q0-158 229-51',paper,6)+pen('M-228-27Q0-130 228-27','#af8680',5)+times(19,i=>box(-227+i*25,(-104+52*(i-9)*(i-9)/81),5,26,paper))));
+    front=g(424,331,1,shape('M-73 -10L97 -16L64 3H-46Z',dark)+box(-39,-36,82,27,copper)+box(-34,-32,71,19,gold)+box(-6,-32,5,19,dark)+roof(0,-36,107,10,teal))+fade(.6,box(390,343,52,4,gold));
+    break
+   }
+   case 'nest':{
+    const nest='M86 151Q230 120 345 150Q497 106 613 149Q628 254 535 304Q366 341 169 304Q80 260 86 151Z';
+    add(shape(nest,dark)+oval(352,161,225,45,copper)+oval(351,165,192,28,rose)+oval(353,158,167,16,dark));
+    add(cut(nest,times(31,i=>pen('M'+(i*27-150)+' '+(136+17*(i%3))+'Q'+(i*27-51)+' '+(220+i%7*6)+' '+(i*27+23)+' 340',ash,11)+pen('M'+(i*27+44)+' 130Q'+(i*27-66)+' '+(199+i%7*9)+' '+(i*27-84)+' 334',i%3?'#cf9181':milk,6))));
+    add(cut(nest,times(20,i=>pen('M'+(i*43-143)+' '+(169+31*Math.sin(i))+'L'+(i*42+32)+' 331',i%2?milk:'#d7a98c',6))+pen('M71 191Q289 276 654 202M67 224Q300 303 644 240M39 265Q292 339 612 271',milk,5)));
+    add(pen('M86 151Q222 114 345 150Q497 106 613 149Q355 222 86 151Z',gold,6));
+    break
+   }
+   case 'palace3':{
+    nature=1;
+    add(times(2,i=>g(106+i*488,289,1,hall(0,0,196,45,7)+roof(0,-49,236,27))));
+    add(box(179,222,342,77,'#c08677')+box(141,259,418,43,'#dbb198')+box(110,289,480,20,'#a16a6d')+times(3,i=>box(163-i*32,241+i*28,374+i*64,7,milk)));
+    add(times(3,i=>steps(242+i*108,236,42,81)));
+    add(hall(350,232,329,64,11)+roof(350,174,408,37)+hall(350,154,260,37,9)+roof(350,128,366,48));
+    add(times(18,i=>box(173+i*20,226,4,20,paper)+dot(175+i*20,225,3,paper))+box(166,232,368,4,paper));
+    base=box(0,297,700,96,'#ad6862')+shape('M314 313H386L469 390H231Z',milk);
+    front=times(2,i=>g(75+i*550,325,1.5,roof(0,0,165,38,gold)+box(-49,11,98,18,rose)));
+    break
+   }
+   case 'huanqiu':{
+    nature=1;
+    add(g(350,193,.71,box(-53,-29,106,43,rose)+shape('M-84 -32Q-25-40 0-109Q28-40 84-32Q0-12-84-32Z',teal)+dot(0,-110,7,gold)));
+    add(times(17,i=>pine(i*43,208,.42+rnd()*.38)));
+    add(box(0,200,700,14,rose)+box(0,194,700,7,teal));
+    add(deck(299,258,37)+deck(261,209,30)+deck(223,159,25)+steps(350,244,42,95)+steps(182,228,26,87)+steps(518,228,26,87));
+    add(oval(350,221,128,15,'#d7ba9f')+oval(350,221,91,12,milk)+oval(350,221,55,7,'#dfb8a2')+oval(350,221,17,3,paper));
+    base=box(0,213,700,143,'#c88876');
+    front=times(2,i=>g(103+i*494,312,1,box(-12,-62,24,62,copper)+box(-9,-57,18,28,rose)+roof(0,-66,48,11,teal)));
+    break
+   }
+   case 'lama':{
+    nature=1;
+    add(times(2,i=>g(143+i*413,294,.88,hall(0,0,194,56,9)+roof(0,-56,260,33)+hall(0,-79,113,46,5)+roof(0,-123,155,32))));
+    add(hall(350,288,212,78,9)+roof(350,215,289,44)+hall(350,190,171,62,7)+roof(350,139,223,31)+hall(350,118,120,34,5)+roof(350,94,181,31));
+    add(steps(350,293,87,29)+times(2,i=>g(211+i*278,320,1,box(-6,-148,12,148,rose)+box(-10,-134,20,18,teal)+dot(0,-149,10,gold)+pen('M0-168V-146',dark,3))));
+    front=pine(122,332,1.47)+pine(578,332,1.34);
+    break
+   }
+   case 'station':{
+    add(box(133,209,429,73,ash)+oval(352,193,270,68,milk)+oval(352,200,250,57,teal));
+    add(cut('M110 199Q342 76 587 198Q391 298 110 199Z',times(24,i=>pen('M'+i*29+' 116l-113 169',ash,5))+times(8,i=>pen('M71 '+(121+i*16)+'L627 '+(133+i*16),'#93c7c5',3))));
+    add(pen('M95 202Q365 321 614 191',milk,12)+words(350,240,'北京南站',23,paper,6,'middle'));
+    base=box(0,266,700,115,ash)+times(8,i=>pen('M'+(211+i*41)+' 270L'+(-148+i*140)+' 380',dark,9));
+    front=shape('M49 337Q117 284 219 281L557 272Q579 271 597 286L682 326L162 352Z',paper)+shape('M94 320Q146 290 219 289L556 281Q578 281 585 293L169 318Z',dark)+
+    pen('M78 334L615 307',rose,7)+times(15,i=>pen('M'+(211+25*i)+' 288l-7 24',milk,4));
+    break
+   }
+   case 'theatre':{
+    base=box(0,268,700,132,water)+fade(.45,ripples(276,102,idx));
+    const arch='M98 264C142 71 546 60 602 264Q352 307 98 264Z';
+    add(fade(.32,shape('M108 271Q338 412 589 272Z',paper)));
+    add(shape(arch,metal)+cut(arch,times(28,i=>pen('M'+(318+4*i)+' 98L'+(-33+i*31)+' 288',milk,1.4))));
+    add(shape('M192 275C268 228 366 181 420 121C455 193 502 225 553 272Q370 293 192 275Z',glass)+pen('M192 275C268 228 366 181 420 121C455 193 502 225 553 272',dark,4));
+    add(cut('M192 275C268 228 366 181 420 121C455 193 502 225 553 272Q370 293 192 275Z',times(13,i=>pen('M419 99L'+(167+i*35)+' 295',milk,2))+times(5,i=>pen('M149 '+(168+i*22)+'Q340 '+(187+i*22)+' 582 '+(160+i*22),ash,2))));
+    add(pen('M97 263Q351 310 603 263',paper,4));
+    break
+   }
+   case 'cube':{
+    const wall='M126 155L501 118V285L126 315Z';
+    add(shape(wall,glass)+shape('M501 118L592 161V301L501 285Z',teal));
+    let soap='';
+    for(let j=0;j<6;j++)for(let i=0;i<11;i++){
+     const x=123+38*i+j%2*19,y=116+34*j-3*i;
+     soap+=g(x,y,1,shape('M-20-8L-8-20L8-20L20-6L17 11L0 21L-19 10Z',['#3c7898','#76bcbf','#8eacae','#699cb4'][(i*i+i*j+j)%4])+
+       pen('M-20-8L-8-20L8-20L20-6L17 11L0 21L-19 10Z','#bfebce',3))
+    }
+    add(cut(wall,soap)+pen(wall,milk,4)+times(4,j=>pen('M503 '+(149+j*35)+'l25-3 18 27 25-8 17 23','#79b7c3',3)));
+    add(shape('M126 155L210 109L496 91L592 161L501 118Z',milk));
+    base=box(0,270,700,108,water)+fade(.42,ripples(311,77,idx));
+    break
+   }
+   case 'langfang':
+   default:{
+    skyline+=times(13,i=>{
+      let h=40+rnd()*111,x=39+i*49;
+      return box(x,280-h,41,h,ash)+box(x,280-h,9,h,copper)+times(5,j=>box(x+14,290-h+j*9,21,4,(j+i)%3?teal:gold))
+    });
+    base=box(0,270,700,108,teal)+shape('M0 287L667 320L32 361Z','#cd9348');
+    add(shape('M0 348Q231 315 307 280Q417 241 628 274L688 305Q412 252 373 300Q344 344 187 370H0Z',ash)+pen('M-10 365Q266 319 345 287Q414 253 595 277',milk,3));
+    add(times(3,i=>g(211+i*127,261,1-i*.14,pen('M0 0V-68',dark,4)+dot(0,-68,6,paper)+times(3,j=>'<g transform="translate(0 -68) rotate('+(j*120+27+i*28)+')">'+shape('M-3 0L-5-20L1-64L3-8Z',paper)+'</g>'))));
+    add(times(4,i=>g(133+52*i,335-i*13,.98-i*.09,box(0,0,22,11,rose,4)+box(3,-3,14,8,teal,3)+dot(5,9,3,dark)+dot(18,9,3,dark))));
+    break
+   }
+  }
+  const mark=g(623,73,1,'<g transform="rotate(12)">'+dot(0,0,41,paper)+dot(0,0,38,rose)+dot(0,0,35,paper)+dot(0,0,29,rose)+dot(0,0,28,paper)+shape('M-23 1L21-17L9 15L0 6L14-11L-5 3Z',rose)+words(0,21,'AIR',9,rose,1,'middle')+'</g>');
+  const stamp=fade(.85,times(3,i=>pen('M527 '+(55+i*9)+'q20 -8 35 0t32 0',rose,2))+mark);
+  const frame=shape('M0 328Q39 294 98 333Q140 324 186 349Q239 349 276 361H455Q484 328 535 335Q595 296 629 324Q675 314 700 293V400H0Z',dark)+box(0,345,700,55,dark)+
+   words(42,372,'翼装北京',18,paper,4)+pen('M160 365H494',ash,1)+words(659,372,'NO. '+num+'  /  18',18,gold,2,'end');
+  const trim=nature?pine(49,359,1.55)+pine(640,358,1.26):grove(39,355,1.01)+grove(668,351,1.11);
+  const size=id==='cctv'?35:id==='galaxy'?37:name.length>4?41:46;
+  const header=box(39,27,116,22,dark,4)+words(51,43,'BEIJING',15,paper,2.6)+dot(137,38,3.5,gold)+words(39,id==='galaxy'||id==='cctv'?94:102,name,size,dark,id==='cctv'?1:2);
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img" aria-label="'+name+'飞行纪念明信片"><defs>'+defs+'</defs>'+sky+(nature?'':skyline)+trees+base+place+front+trim+frame+air+header+stamp+'<rect x="6" y="6" width="688" height="388" fill="none" stroke="'+paper+'" stroke-width="16"/></svg>'
+ }
+})();
+
+</script><script>
+// Local flight log. A destination has three independent stamps. A replay can add
+// a missed stamp but never takes one away. Saving is only triggered on arrival.
+const LOG_KEY='wing_bj_journal_1';
+const trailNames=['无尾迹','流金','薄荷','霞光'];
+const costs=[0,3,9,18];
+let journal={cards:{},trail:0},memoryOnly=false,mission=null,bookReturn='',backToCard='',albumScroll=0;
+const earned=m=>(m&1)+((m>>1)&1)+((m>>2)&1);
+function starsTotal(){return routes.reduce((n,k)=>n+earned(journal.cards[k]?.mask||0),0)}
+function reached(){return routes.filter(k=>journal.cards[k]?.mask&1).length}
+function owned(k){return journal.cards[k]?.mask||0}
+function loadJournal(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(LOG_KEY)||'{}');
+  for(let k of routes){
+   const a=saved?.cards?.[k];if(!a||!(a.mask&1))continue;
+   journal.cards[k]={mask:a.mask&7,skill:Object.hasOwn(assignments,a.skill)?a.skill:special(k),n:clamp(a.n|0,1,99999),time:clamp(a.time|0,1,43200),hoops:clamp(a.hoops|0,0,6)}
+  }
+  if(costs[saved?.trail|0]<=starsTotal())journal.trail=saved?.trail|0
+ }catch{memoryOnly=true}
+}
+function saveJournal(){
+ try{localStorage.setItem(LOG_KEY,JSON.stringify(journal));memoryOnly=false}catch{memoryOnly=true}
+}
+const starStrip=mask=>'<span class="starStrip" aria-label="'+earned(mask)+' 颗星">'+[1,2,4].map(n=>'<i class="'+(mask&n?'lit':'')+'">'+icon('goldStar')+'</i>').join('')+'</span>';
+const formTime=v=>Math.floor(v/60)+'′'+String(v%60).padStart(2,'0')+'″';
+const cardArt=k=>flightCard(k,titles[k],routes.indexOf(k)+1);
+function special(k,silk=config.silk){
+ if(['temple','nest','palace3','huanqiu','station'].includes(k))return 'shot';
+ if(['bjfu','lake','theatre','cube','lama','langfang'].includes(k))return 'mist';
+ if(silk&&['cctv','sanlitun','galaxy','gongti'].includes(k))return 'swing';
+ return 'speed'
+}
+const assignments={
+ swing:['挂楼后松手滑翔','按住吐丝，看到白线挂住楼体后松手。保持腾空半秒。'],
+ mist:['在云中加速','遇到云带，按住加速或双击画面冲进去。'],
+ speed:['连续加速 3 秒','按住加速键或 Shift 保持 3 秒。'],
+ shot:['终点前 1 公里取景','距目的地 1 公里内点相机进入取景模式，返回后继续飞。']
+};
+function suggested(after){
+ const todo=routes.filter(k=>k!==after&&!owned(k));
+ if(!todo.length)return routes.filter(k=>k!==after).sort((a,b)=>earned(owned(a))-earned(owned(b)))[0];
+ const order=['sanlitun','cctv','gongti','galaxy','beijingzhan','temple','huanqiu','station','theatre','tiananmen','palace3','drum3','lake','lama','nest','cube','bjfu','langfang'];
+ return order.find(k=>todo.includes(k))
+}
+function refreshJournal(){
+ $('albumCount').textContent=reached()+'/18';
+ $('homeTask').textContent=routes.includes(dest)?(owned(dest)===7?'三星已点亮':owned(dest)&2?assignments[special(dest)][0]:'穿过 3 道金环'):'沿途观光';
+ $('goalBtn').hidden=!routes.includes(dest);
+ $('launchNote').textContent=routes.includes(dest)?(owned(dest)?'再飞一次 · '+earned(owned(dest))+'/3 星':'抵达收明信片'):'自由观光'
+}
+// Primary journeys use a measured track in the real gameplay world. Connecting
+// legs use the current waypoints, so no markers follow the camera around.
+function coursePoint(u){
+ const list=start==='home'&&!Object.keys(config.locations).length&&window.flightPaths?.[dest];
+ if(list){
+  let j=Math.min(99,Math.floor(100*u)),v=u*100-j,[x,y,z,w]=list[j],b=list[j+1];
+  return [mix(x,b[0],v),mix(y,b[1],v),mix(z,b[2],v),w+angle(b[3]-w)*v]
+ }
+ let left=leg.d*u;
+ for(let n=1;n<leg.way.length;n++){
+  let q=leg.way[n-1],b=leg.way[n],d=dist(q,b);
+  if(left<=d||n===leg.way.length-1){
+   let a=sat(left/(d||1)),x=mix(q[0],b[0],a),z=mix(q[1],b[1],a);
+   let y=mix(84,leg.d>18000?279:148,sat(((1-u)*leg.d-40)/1030));
+   if(dest==='cctv')y=265;
+   y=clamp(y,p.y-u*leg.d*.31,p.y+u*leg.d*.38);
+   return [x,y,z,atan2(b[0]-q[0],q[1]-b[1])]
+  }
+  left-=d
+ }
+ return [p.x,p.y,p.z,p.yaw]
+}
+function ringFloor(x,z){
+ let h=0;
+ scan(x,z,(a,b,w,d,y,min,poly)=>{if(Math.abs(a-x)<w+2&&Math.abs(b-z)<d+2&&withinFootprint(poly,x,z,1.6))h=Math.max(h,y)});
+ return h
+}
+function beginMission(){
+ if(!routes.includes(dest)){mission=null;return}
+ let banks=[],rings=[],large=leg.d>18000,short=leg.d<1600;
+ const rate=cruise(leg.d);
+ let radius=clamp(.48*rate+10,17,43);
+ const first=Math.min(.055,Math.max(.006,7.5*rate/leg.d));
+ const fractions=[first,.208,.374,.535,.719,.878];
+ const turn=routes.indexOf(dest)%2?-1:1;
+ for(let i=0;i<fractions.length;i++){
+  let u=fractions[i],[x,y,z,yaw]=coursePoint(u);
+  let r=Math.min(radius,Math.max(10,leg.d*.045));
+  const shift=turn*[0,1.25,-1.23,0,-1.26,1.21][i]*r;
+  let lift=[0,0,0,0,.22,.22][i]*r;
+  let tx=x+cos(yaw)*shift,tz=z+sin(yaw)*shift;
+  if(shift&&ringFloor(tx,tz)>y-r*.55){tx=x-cos(yaw)*shift;tz=z-sin(yaw)*shift}
+  let safe=ringFloor(tx,tz)+r+1;
+  if(safe>y+2*r&&shift){tx=x;tz=z;lift=1.24*r;safe=ringFloor(x,z)+r}
+  rings.push({x:tx,y:Math.min(596,Math.max(y+lift,safe)),z:tz,u,yaw,r,hit:false,passed:false,age:0,next:!i})
+ }
+ const early=large?.02:leg.d>13000?.046:leg.d>9000?.064:.108;
+ // Soft eddies rise up beside the towers. They meet the taller trajectory
+ // of a web release as well as the ordinary descending cruise path.
+ if(start==='home'){
+  if(['galaxy','beijingzhan'].includes(dest))banks.push({x:157,y:312,z:-276,r:71,h:42});
+  else if(dest==='sanlitun'||dest==='cctv')banks.push({x:386,y:311,z:-227,r:64,h:36});
+ }
+ let fs=large?[early,.093,.157,.273,.322,.452,.58,.661,.823,.935]:short?[.125,.47,.81]:[early,.292,.63,.811];
+ for(let f of fs){
+  const [x,y,z]=coursePoint(f);
+  banks.push({x,y:Math.max(79,y+2.8),z,r:clamp(leg.d*.021,55,large?156:110),h:large?52:34})
+ }
+ mission={id:dest,origin:start,banks,rings,skill:special(dest),count:0,done:false,progress:0,chain:0,
+    snapLeft:dist(here(),pos(dest)),announced:false,closed:false,inside:false,clouds:0,fast:0,cast:false,soar:0,cloudBoost:false,
+    previous:{...p},notice:'',until:0,next:rings[0],stamp:false,practice:false,timer:0};
+}
+function notice(s,d=1.9){if(!mission)return;mission.notice=s;mission.until=simTime+d;dirty=1}
+function winSkill(){
+ let m=mission;if(!m||m.done||m.closed)return;
+ m.done=true;audio.cue('stamp');notice('★ '+assignments[m.skill][0]+' · 完成',2.2)
+}
+function stampRing(m,q){
+ q.hit=true;q.age=0;q.next=false;m.count++;
+ audio.cue(m.count===3?'stamp':'ring');
+ notice(m.count===3?'★ 金环挑战完成':m.count>3?'金环 '+m.count+' / 6':'穿过金环  '+m.count+' / 3',1.6)
+}
+function missionTick(dt){
+ const m=mission;if(!m||m.closed||free)return;
+ const a=m.previous;
+ m.progress=Math.max(m.progress,sat(1-leg.nearest/Math.max(1,leg.d)));
+ m.snapLeft=dist(here(),pos(dest));
+ if(!m.done&&m.skill==='swing'){
+  if(webHeld&&tether.state.anchor&&tether.state.age>.1)m.cast=true;
+  if(!webHeld&&m.cast&&tether.state.coasting){
+   m.soar+=dt;if(m.soar>=.48)winSkill()
+  }else{m.soar=0;if(!tether.state.anchor&&!tether.state.coasting)m.cast=false}
+ }
+ if(!m.done&&m.skill==='speed'){
+   m.fast=speedKey>0?m.fast+dt:0;if(m.fast>=2.99)winSkill()
+ }
+ if(m.skill==='shot'&&m.snapLeft<=1000&&!m.done&&!m.announced){
+  m.announced=true;notice('已进入取景区 · 点右上角相机',3.4)
+ }
+ // Count one cloud crossing only when the body enters and exits a volume.
+ m.timer-=dt;
+ if(m.timer<=0){
+  m.timer=.072;
+  const fog=flightMist(p.x,p.y,p.z,weather,time,m.banks);
+  if(!m.inside&&fog>.36){
+   m.inside=true;
+   if(m.skill==='mist'&&!m.done)notice('进入云中 · 按住加速',1.35)
+  }
+  if(m.inside&&fog>.22&&speedKey>0&&m.skill==='mist')winSkill();
+  if(m.inside&&fog<.12){m.clouds++;m.inside=false}
+ }
+ let next=null;
+ for(let q of m.rings){
+   if(q.hit){q.age+=dt;continue}
+   let dx=p.x-q.x,dz=p.z-q.z;
+   const f=sin(q.yaw),g=-cos(q.yaw),side=dx*f+dz*g;
+   if(Math.abs(side)<13){
+    const old=(a.x-q.x)*f+(a.z-q.z)*g;
+    if((old<=0&&side>=0||old>=0&&side<=0)&&old!==side){
+      const t=old/(old-side);
+      let rx=mix(a.x,p.x,t)-q.x,rz=mix(a.z,p.z,t)-q.z,ry=mix(a.y,p.y,t)-q.y;
+      if((rx*g-rz*f)**2+ry*ry<=q.r*q.r)stampRing(m,q)
+    }
+   }
+   if(q.hit)continue;
+   const range=hypot(dx,dz);
+   if(!m.practice&&q.passed&&range<q.r*2.7&&side<-.2)q.passed=false;
+   if(side>q.r*.3&&range<Math.max(q.r*5,125)||m.progress>q.u+.086&&range>q.r*4)q.passed=true;
+   q.next=!q.passed&&!next;if(q.next)next=q
+ }
+ m.next=next;a.x=p.x;a.y=p.y;a.z=p.z
+}
+function missionHUD(){
+ let m=mission,el=$('questHUD');
+ el.hidden=!m||m.closed||free||!!groundState;
+ if(el.hidden)return;
+ let second=m.done?'挑战完成':assignments[m.skill][0];
+ if(m.skill==='shot'&&m.snapLeft<1000&&!m.done)second='点相机取景';
+ if(m.skill==='speed'&&m.fast>0&&!m.done)second='持续加速 '+m.fast.toFixed(1)+' s';
+ let first=m.count>=3?'金环 '+m.count+'/6':'金环 '+m.count+'/3';
+ if(m.count===6)first='金环全收集';
+ if(m.next){
+  const q=m.next,d=hypot(q.x-p.x,q.z-p.z);
+  if(d<360&&d>17){
+   const aim=angle(heading([q.x,q.z])-p.yaw);
+   const hint=Math.abs(aim)>.075&&Math.abs(aim)<1.58?(aim<0?'↖':'↗'):'';
+   if(hint)first+='　'+hint+' '+Math.round(d/5)*5+' m'
+  }
+ }
+ let html='<span class="'+(m.count>=3?'complete':'')+'">'+icon('halo')+first+'</span><span class="'+(m.done?'complete':'')+'">'+icon(m.done?'goldStar':m.skill==='swing'?'web':m.skill==='shot'?'camera':'fast')+second+'</span>';
+ if(m.html!==html){el.innerHTML=html;m.html=html}
+}
+function checkIn(){
+ const m=mission;if(!m||m.closed)return;
+ m.closed=true;
+ if(m.practice)return;
+ let k=m.id,old=journal.cards[k],mask=1+(m.count>=3?2:0)+(m.done?4:0);
+ let n=starsTotal();m.first=!old;m.add=mask&~(old?.mask||0);m.mask=mask;
+ journal.cards[k]={mask:mask|(old?.mask||0),skill:m.done?m.skill:old?.skill||m.skill,n:(old?.n||0)+1,time:Math.min(old?.time||1e6,Math.max(1,Math.round(elapsed))),hoops:Math.max(old?.hoops||0,m.count)};
+ let unlock=costs.findIndex(c=>c>n&&c<=starsTotal());
+ if(unlock>0){journal.trail=unlock;m.unlocked=trailNames[unlock]}
+ saveJournal()
+}
+function targetPointer(){
+ let m=mission,el=$('nextRing'),q=m?.next;
+ if(!m||free||m.closed||groundState||mode!=='fly'||!q){el.hidden=true;return}
+ const d=hypot(q.x-p.x,q.y-p.y,q.z-p.z);
+ if(d<q.r*1.55||d>1100){el.hidden=true;return}
+ const v=new THREE.Vector3(q.x,q.y+q.r*1.23,q.z).project(engine.camera);
+ if(v.z>1||v.z<0||Math.abs(v.x)>.89||v.y>.67||v.y<-.37){el.hidden=true;return}
+ const py=.5-.5*v.y,px=.5+.5*v.x;
+ if((px<.48||px>.80)&&py*innerHeight<236||py*innerHeight<128||Math.abs(px-.5)<.12&&py>.434){el.hidden=true;return}
+ el.hidden=false;el.style.left=clamp(innerWidth*px,38,innerWidth-43)+'px';el.style.top=innerHeight*py+'px';
+ el.textContent=Math.round(d)+' m'
+}
+function taskList(k,m=null,compact=false){
+ const kind=m?.skill||(compact&&journal.cards[k]?.skill)||special(k),inAir=m&&!m.closed;
+ let names=['抵达'+titles[k],'穿过 3 道金环',assignments[kind][0]];
+ let bits=m?(m.closed?1:0)+(m.count>=3?2:0)+(m.done?4:0):owned(k);
+ const hints=['飞到目的地上空，收下专属明信片。','6 道金环中任选 3 道。轻拖微调，漏掉也能继续飞。',assignments[kind][1]];
+ return '<div class="tasks '+(compact?'brief':'')+'">'+names.map((n,i)=>'<div class="'+(bits&1<<i?'earned':'')+'">'+icon('goldStar')+'<div><b>'+n+'</b>'+(compact?'':'<small>'+hints[i]+'</small>')+'</div><em>'+(bits&1<<i?(inAir?'完成':m?'达成':'已点亮'):i===1&&m?m.count+'/3':inAir?'进行中':m?'未达成':'')+'</em></div>').join('')+'</div>'
+}
+function showGoals(){
+ if(mode==='fly'&&(!mission||mission.closed||free||page))return;
+ let flying=mode==='fly',k=dest;
+ let html='<div class="bookStat"><b>'+titles[k]+'</b>'+starStrip(owned(k))+'</div>'+taskList(k,flying?mission:null);
+ html+='<div class="hint">'+(mission?.practice&&flying?'沿途试飞仅供练习。完整飞抵一站才会收录明信片。':'每项 1 星，抵达后记入手账。可以分几次补齐同一站的星星。')+'</div>';
+ dialog('goals','本程目标',html+btn(flying?'resume':'depart',flying?'继续飞行':'起飞',true)+btn('album','查看飞行手账'))
+}
+function bookTrail(){
+ const n=starsTotal(),need=costs.find(c=>c>n);
+ return '<div class="bookStat"><b>飞行尾迹</b><small>'+(need?'再得 '+(need-n)+' 星解锁「'+trailNames[costs.indexOf(need)]+'」':'已全部解锁')+'</small></div><div class="trailGrid">'+costs.map((c,i)=>'<button data-do="trail-'+i+'" aria-pressed="'+(i===journal.trail)+'" '+(c>n?'disabled':'')+'><i></i>'+trailNames[i]+(c>n?'<small>'+c+' 星</small>':'')+'</button>').join('')+'</div>'
+}
+function showBook(keep=false){
+ if(!keep){bookReturn=page;albumScroll=0}
+ const body='<div class="bookStat"><b>明信片 '+reached()+' / 18</b><span class="totalStars">'+icon('goldStar')+starsTotal()+' / 54</span></div>'+
+ '<div class="progressRail"><i style="width:'+reached()/18*100+'%"></i></div>'+
+ bookTrail()+'<p class="hint">'+(memoryOnly?'浏览器未开放存储，本次进度仅在当前页面保留。':'点击明信片查看或选为目的地。进度保存在当前浏览器。')+'</p><div class="collection">'+
+ routes.map((k,i)=>'<button class="print '+(owned(k)?'got':'pending')+'" data-do="post-'+k+'"><span>'+cardArt(k)+(owned(k)?'':'<span class="seal">'+icon('lock')+'</span>')+'</span><b>'+titles[k]+'</b>'+starStrip(owned(k))+'</button>').join('')+'</div>';
+ dialog('album','飞行手账',body+btn('back','返回'));$('panel').scrollTop=albumScroll
+}
+function openCard(k){
+ backToCard=k;if(page==='album')albumScroll=$('panel').scrollTop;
+ let a=journal.cards[k],choice=mode==='home'||bookReturn==='arrived';
+ let body=a?'<div class="bigPrint">'+cardArt(k)+'</div><div class="bookStat"><span>已抵达 '+a.n+' 次</span>'+starStrip(a.mask)+'</div><p class="hint">最快 '+formTime(a.time)+'　最多穿过 '+a.hoops+' 道金环</p>':'<div class="blankCard">'+icon('stamp')+'<b>抵达'+titles[k]+'即可收藏</b></div>';
+ body+=taskList(k,null,true);
+ if(choice)body+=btn('to-'+k,(k===start?'从国贸再飞一次':'飞往'+titles[k]),true);
+ else body+='<div class="hint">完成当前航程后，可选择下一站。</div>';
+ if(a)body+=btn('saveCard','保存明信片');
+ dialog('print',titles[k],body+btn('albumBack','返回手账'))
+}
+let printFrom='';
+function downloadPrint(k){
+ if(!owned(k))return;
+ printFrom=page;
+ const filename='翼装北京-'+titles[k];
+ dialog('download','保存明信片','<div class="photoPanel"><img id="exportPicture" alt="'+titles[k]+'飞行明信片"><p class="hint">手机可长按上方图片保存，也可以使用下方下载按钮。</p><a class="primary" id="getPrint" hidden>下载图片</a></div>'+btn('back','返回'));
+ const picture=$('exportPicture'),link=$('getPrint');
+ const img=new Image(),u='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardArt(k));
+ const ready=(src,type)=>{
+  picture.src=src;link.href=src;link.download=filename+'.'+type;link.textContent='下载 '+type.toUpperCase()+' 图片';link.hidden=false
+ };
+ img.onload=()=>{
+  try{
+    const pic=document.createElement('canvas');pic.width=1400;pic.height=800;
+    pic.getContext('2d').drawImage(img,0,0,pic.width,pic.height);ready(pic.toDataURL('image/png'),'png')
+  }catch{ready(u,'svg')}
+ };
+ img.onerror=()=>ready(u,'svg');img.src=u
+}
+function arrivalPanel(){
+ let m=mission,k=dest,next=suggested(k);
+ let collected=m&&m.closed&&!m.practice;
+ let body='';
+ if(collected){
+  const record=journal.cards[k];
+  let line=m.unlocked?'新尾迹「'+m.unlocked+'」已装备':m.first?'新明信片已收录':m.add?'本次新点亮 '+earned(m.add)+' 颗星':'第 '+record.n+' 次抵达';
+  body='<button class="bigPrint" data-do="saveArrival" aria-label="保存明信片">'+cardArt(k)+'<span>'+icon('savePic')+'保存</span></button><div class="bookStat"><b>'+line+'</b>'+starStrip(m.mask)+'</div>'+
+    '<div class="travelFacts">'+km(trip)+'　·　'+formTime(Math.round(elapsed))+'　·　穿云 '+m.clouds+' 次</div>'+taskList(k,m,true);
+  if(memoryOnly)body+='<p class="hint">浏览器未开放存储，本次进度仅在当前页面保留。</p>'
+ }else{
+  body='<div class="summary">'+km(trip)+'</div><div class="hint">'+(m?.practice?'沿途试飞结束。从国贸完整飞抵可收明信片。':'观光用时 '+formTime(Math.round(elapsed)))+'</div>'
+ }
+ let actions=btn(m?.practice?'retry':'to-'+next,m?.practice?'从国贸出发':'下一站 · '+titles[next],true);
+ actions+='<div class="arrivalOps">'+[['album','手账 '+reached()+'/18'],['retry','再飞一次'],['next','选择下一站'],['watch','近看地标'],['arriveGround','在这里降落'],['free','自由飞行']].map(([a,t])=>btn(a,t)).join('')+'</div>'+btn('home','回国贸重新出发');
+ dialog('arrived','抵达'+titles[k],body+actions)
+}
+function leaveBook(){
+ if(page==='download'){if(printFrom==='arrived')arrivalPanel();else openCard(backToCard);return true}
+ if(page==='print'){showBook(true);return true}
+ if(page!=='album')return false;
+ if(bookReturn==='arrived')arrivalPanel();
+ else if(bookReturn==='pause')pauseMenu();
+ else if(bookReturn==='goals'){closePanel();showGoals()}
+ else closePanel();
+ return true
+}
+function journalClick(act){
+ if(!act)return false;
+ if(act==='album'){showBook();return true}
+ if(act==='albumBack'){showBook(true);return true}
+ if(act==='depart'){launch();return true}
+ if(act==='saveCard'||act==='saveArrival'){downloadPrint(act==='saveCard'?backToCard:dest);return true}
+ if(act.startsWith('post-')){openCard(act.slice(5));return true}
+ if(act.startsWith('trail-')){
+  let j=+act.slice(6);if(costs[j]<=starsTotal()){journal.trail=j;saveJournal();albumScroll=$('panel').scrollTop;showBook(true)}
+  return true
+ }
+ if(act.startsWith('to-')||act==='retry'){
+  let k=act==='retry'?dest:act.slice(3);
+  if(act==='retry'||start===k)goHome();else{closePanel();state('home')}
+  dest=k;refresh();launch();return true
+ }
+ return false
+}
+
+</script><script>
 'use strict';
 const $=id=>document.getElementById(id), PI=Math.PI, {cos,sin,atan2,hypot}=Math;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),sat=x=>clamp(x,0,1),mix=(a,b,t)=>a+(b-a)*t,angle=x=>atan2(sin(x),cos(x));
 const icons={
- cloudLift:'<path d="M6 17a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.6 3.6 0 0 1 0 7M12 21V10m-4 4 4-4 4 4"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>',
+ goldStar:'<path fill="currentColor" stroke="none" d="M12 1.3l3.14 6.6 7.28 1-5.32 5.14 1.37 7.46L12 18.03l-6.47 3.47 1.37-7.46L1.58 8.9l7.28-1Z"/>',
+ halo:'<circle cx="11.5" cy="12.4" r="8.6"/><path d="M12 18.4a6 6 0 0 0 6-6M6 12.5a6 6 0 0 1 5.6-6M18.6 1v5.1m-2.5-2.55h5"/>',
+ nextSign:'<path d="m9 6 6 6-6 6"/>',
+ stamp:'<rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 16l5-5 4.6 4.7 3-3.2L22 19"/><circle cx="15.8" cy="8.9" r="1.7"/>',
+ savePic:'<path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/>',
  eye:'<path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.4"/>',
  pilot:'<circle cx="12" cy="7" r="4"/><path d="M3 21a9 8 0 0 1 18 0M9 16l3 3 3-3"/>',
  web:'<path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4M12 3 6 6 3 12l3 6 6 3 6-3 3-6-3-6zM12 7 8.5 8.5 7 12l1.5 3.5L12 17l3.5-1.5L17 12l-1.5-3.5z" stroke-width="1.45"/>',
@@ -5126,6 +6203,7 @@ function dialog(id,head,body){
  resetHands();page=id;$('veil').hidden=false;$('heading').textContent=head;$('content').innerHTML=body;$('panel').scrollTop=0;$('close').hidden=id=='arrived';dirty=1;
 }
 function back(){
+ if(leaveBook())return;
  if(page==='arrived')return;
  if(page==='credits'||page==='editor'||page==='ui')settings();else if(page==='settings'&&mode==='fly')pauseMenu();else closePanel()
 }
@@ -5133,13 +6211,13 @@ $('close').onclick=back;$('veil').onclick=e=>{if(e.target===$('veil'))back()};
 const option=(act,label,ic,desc='',active=false)=>'<button class="option '+(active?'active':'')+'" data-do="'+act+'">'+icon(ic)+label+(desc?'<small>'+desc+'</small>':'')+'</button>';
 const btn=(act,t,primary=false)=>'<button class="'+(primary?'primary':'secondary')+'" data-do="'+act+'">'+t+'</button>';
 function picker(){
- dialog('route','选择目的地','<div class="map">'+mapSVG(dest)+'</div>'+routes.filter(k=>k!=start).map(k=>option('route-'+k,(k==='drum3'?'鼓楼 · 中轴线':titles[k]),'pin',info(k),k==dest)).join('')+'<div class="hint">按天气和翼装巡航速度估算，摆荡和手动操作会改变用时。'+(start=='home'?'飞往鼓楼会经过天安门、故宫和景山。去圜丘坛会沿天坛中轴飞行。':'从当前地点继续飞行。')+'</div>'+(start!='home'?btn('home','回国贸重新出发'):''));
+ dialog('route','选择目的地','<div class="map">'+mapSVG(dest)+'</div>'+routes.filter(k=>k!=start).map(k=>option('route-'+k,(k==='drum3'?'鼓楼 · 中轴线':titles[k]),'pin',info(k)+(owned(k)?' · '+earned(owned(k))+'星':''),k==dest)).join('')+'<div class="hint">按天气和翼装巡航速度估算，摆荡和手动操作会改变用时。'+(start=='home'?'飞往鼓楼会经过天安门、故宫和景山。去圜丘坛会沿天坛中轴飞行。':'从当前地点继续飞行。')+'</div>'+(start!='home'?btn('home','回国贸重新出发'):''));
 }
 $('route').onclick=picker;
 $('weather').onclick=weatherMenu;function weatherMenu(){dialog('weather','飞行天气','<div class="grid">'+Object.entries(weathers).map(([k,[s,i]])=>option('weather-'+k,s,i,'',k==chosen)).join('')+'</div><div class="hint">多云有侧风，雾天蛛丝可及距离缩短。小雨中风向更不稳定，抓附时间变短。雪天翼装和摆荡阻力都会变大。</div>')}
 $('gear').onclick=settings;
 function settings(){
- dialog('settings','飞行设置','<label class="pair">游戏声音<input id="soundOn" type="checkbox" '+(!config.mute?'checked':'')+'></label><label class="pair">松手自动导航<input id="help" type="checkbox" '+(config.help?'checked':'')+'></label><label class="pair">第一人称显示双手<input id="gloves" type="checkbox" '+(config.gloves?'checked':'')+'></label><label class="pair">画面精度<select id="quality"><option value=".45">流畅</option><option value="1">均衡</option><option value="2">精细</option></select></label>'+option('ui','界面布局','edit')+option('credits','地图数据与说明','pin')+(mode=='home'?option('editor','地标与街区编辑','pin'):'')+'<p class="hint">拖动屏幕控制方向，高度过低会自动拉起。双击画面短暂加速。按住吐丝向上滑动再松手，也能直接穿云。按住加速、减速或吐丝也能拖动转向。</p><p class="hint">V 切换视角，M 切换翼装与蛛丝，按住 E 或鼠标右键吐丝，松手后带着惯性飞行。连续长按可自动换楼。F 穿云、平飞或俯冲，L 降落或用喷射靴起飞。方向键或 WASD 控制，Shift 加速，Ctrl 减速，空格暂停，P 拍照。</p>'+btn('back','完成',true));
+ dialog('settings','飞行设置','<label class="pair">游戏声音<input id="soundOn" type="checkbox" '+(!config.mute?'checked':'')+'></label><label class="pair">松手自动导航<input id="help" type="checkbox" '+(config.help?'checked':'')+'></label><label class="pair">第一人称显示双手<input id="gloves" type="checkbox" '+(config.gloves?'checked':'')+'></label><label class="pair">画面精度<select id="quality"><option value=".45">流畅</option><option value="1">均衡</option><option value="2">精细</option></select></label>'+option('ui','界面布局','edit')+option('credits','地图数据与说明','pin')+(mode=='home'?option('editor','地标与街区编辑','pin'):'')+'<p class="hint">拖动屏幕控制方向，高度过低会自动拉起。双击画面短暂加速。云朵分布在航线中，直接飞入就能穿过。按住加速、减速或吐丝也能拖动转向。</p><p class="hint">V 切换视角，M 切换翼装与蛛丝，按住 E 或鼠标右键吐丝，松手后带着惯性飞行。连续长按可自动换楼。L 降落或用喷射靴起飞。方向键或 WASD 控制，Shift 加速，Ctrl 减速，空格暂停，P 拍照。</p>'+btn('back','完成',true));
  $('soundOn').onchange=()=>{config.mute=!$('soundOn').checked;wake();setAudio();storeConfig()};
  $('quality').value=config.quality;
  for(const k of ['gloves','help','quality'])$(k).onchange=e=>{config[k]=k=='quality'?+e.target.value:e.target.checked;resize();storeConfig()};
@@ -5200,15 +6278,15 @@ function locationMap(){
  return '<div class="map here">'+svg+'</div><div class="coord"><span>'+lat+'°N · '+lon+'°E</span><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=17/'+lat+'/'+lon+'">对照地图 ↗</a></div>'
 }
 function pauseMenu(){
- dialog('pause','暂停飞行','<div class="hint">'+(free?'自由飞行':titles[start]+'　至　'+titles[dest])+'　·　'+formatTime()+'</div>'+locationMap()+btn('resume',groundState?'返回现场':'继续飞行',true)+btn('wardrobe','角色与战衣')+btn('weather','更换天气')+btn('settings','飞行设置')+btn('home','回国贸重新出发'));
+ dialog('pause','暂停飞行','<div class="hint">'+(free?'自由飞行':titles[start]+'　至　'+titles[dest])+'　·　'+formatTime()+'</div>'+locationMap()+(mission&&!free?taskList(dest,mission,true):'')+btn('resume',groundState?'返回现场':'继续飞行',true)+btn('album','飞行手账')+btn('wardrobe','角色与战衣')+btn('weather','更换天气')+btn('settings','飞行设置')+btn('home','回国贸重新出发'));
 }
 $('pause').onclick=pauseMenu;
 function arrived(){
- audio.chime();tether.reset();start=dest;
- dialog('arrived','抵达'+titles[start],'<div class="summary">'+km(trip)+'</div><div class="hint">飞行用时 '+Math.floor(elapsed/60)+' 分 '+Math.floor(elapsed%60)+' 秒　·　当地时间 '+formatTime()+'</div>'+btn('watch','近看'+titles[dest],true)+btn('next','选择下一站')+btn('arriveGround','在这里降落')+btn('free','自由飞行')+btn('home','回国贸重新出发'));
+ if(!mission?.closed)audio.chime();checkIn();tether.reset();start=dest;arrivalPanel()
 }
 $('content').onclick=e=>{
  let act=e.target.closest('[data-do]')?.dataset.do;if(!act)return;
+ if(journalClick(act))return;
  if(act.startsWith('look-')){watch(act.slice(5));return}
  if(act.startsWith('route-')){dest=act.slice(6);refresh();closePanel();return}
  if(act.startsWith('weather-')){chosen=act.slice(8);if(chosen!='random')weather=chosen;else if(mode==='fly')weather=Object.keys(weathers)[Math.floor(Math.random()*5)];if(mode==='home')refresh();else{tether.reset();nextAim=0}closePanel();return}
@@ -5220,99 +6298,29 @@ $('content').onclick=e=>{
  case 'resetUI':config.hud=1;config.offset=0;config.sensitivity=1;storeConfig();uiScale();uiMenu();break;
  case 'resetMap':config.locations={};for(let k in spots)spots[k]=original[k].slice();{engine.move();zoneGrid=null;}storeConfig();refresh();editor();break;
  case 'home':goHome();break;
- case 'next':state('home');dest=routes.find(k=>k!=start);refresh();picker();break;
+ case 'next':state('home');dest=suggested(start);refresh();picker();break;
  case 'free':free=true;closePanel();$('bearing').hidden=true;break;
  }
 };
 let tether=null,placeLabel=null,groundState=null,pads=null,returnPage='',studio,webHeld=false,thrustUntil=-1,lastRing=-3,prevGrapple=null,nextAim=0;
-let skyRun=null,cloudMix=0,swingMix=0,launchCloud=false,webLatch=-1,dashUntil=-1,lastTap=null;
-let introEnabled=false,intro=false;
-function canRide(){return introEnabled&&config.silk&&start==='home'&&dest==='sanlitun'}
-function labelLaunch(){$('launch').querySelector('span').textContent=start==='home'?(canRide()?'荡起穿云':launchCloud?'穿云起飞':'起飞'):'续飞'}
-function cancelIntro(){
- if(!intro)return;
- intro=false;webHeld=false;guideEnd=-1;
- if(skyRun)endCloud()
+let cloudMix=0,swingMix=0,webLatch=-1,dashUntil=-1,lastTap=null;
+function labelLaunch(){
+ $('launch').querySelector('b').textContent=start==='home'?'起飞':'续飞';
+ refreshJournal()
 }
-// Drive the actual web and boot inputs. Manual flight always takes precedence.
-function introTick(){
- if(!intro)return;
- webHeld=simTime<4.55||simTime>6.34&&simTime<9.4;
- if(intro===1&&simTime>10.68){
-   intro=2;startCloud(true)
- }else if(intro===2&&skyRun?.step==='coast'&&skyRun.age>2.83){
-   intro=3;startCloud(true)
- }else if(intro===3&&!skyRun){intro=false;instructions()}
-}
+$('albumBtn').onclick=()=>showBook();$('goalBtn').onclick=showGoals;$('questHUD').onclick=showGoals;
 function pop(v){v=sat(v);return v*v*(3-2*v)}
 function jetPower(){
  const g=groundState;
  if(g?.phase==='charge')return .55*pop(g.age/.64);
  if(g?.phase==='rise')return 1-.91*pop((g.age/g.end-.75)/.25);
- if(skyRun?.step==='up')return pop(skyRun.age/.34)*(1-pop((p.y-448)/78));
  return 0
-}
-function updateCloudLabel(){
- let action=skyRun?.step==='down'?'平飞':skyRun?.step==='up'&&p.y<452?'平飞':p.y>=452?'俯冲':'穿云',el=$('cloudBtn');
- if(el.dataset.action!==action){
-  el.dataset.action=action;el.innerHTML=icon(action==='穿云'?'cloudLift':action==='平飞'?'fly':'slow')+action;el.setAttribute('aria-label',action)
- }
- el.dataset.lit=+!!skyRun
-}
-function endCloud(){
- skyRun=null;nextAim=0;lastTouch=simTime;dirty=1;updateCloudLabel()
-}
-function startCloud(automated=false){
- if(automated!==true)intro=false;
- if(groundState||mode!=='fly'||page)return;
- if(leapAge>=0){leapAge=-1;p.y=Math.max(p.y,332.9)}
- if(skyRun&&(skyRun.step==='down'||p.y<452)){endCloud();return}
- let down=p.y>=452;
- skyRun={step:down?'down':'up',age:0,v:sin(p.pitch)*p.speed,hs:clamp(p.speed*cos(p.pitch),11,62)};
- resetHands();tether.reset();prevGrapple=null;leg.roof=false;thrustUntil=-1;
- guideEnd=0;wake();audio.cue(down?'dive':'ignite');setControls()
-}
-$('cloudBtn').onclick=startCloud;
-function cloudStep(dt){
- const r=skyRun;
- if(webHeld||Math.abs(steering.y)>.36){endCloud();return false}
- r.age+=dt;lastTouch=simTime;
- const up=r.step==='up',down=r.step==='down';
- const wind=({clear:.005,cloud:.045,fog:.032,rain:.095,snow:.071})[weather],k=1-Math.exp(-dt*4.1);
- const turn=steering.x*config.sensitivity*1.08+wind*sin(simTime*2.12);
- p.yaw+=turn*dt;
- let target=up?clamp((535-p.y)*1.28,12,76-wind*139):down?-66+wind*114:-1.8;
- if(down){
-  // Anticipate the denser towers before pitching down into a street.
-  let top=192;
-  if(dest==='sanlitun'&&leg.index<=3&&dist(here(),pos('cctv'))<480&&p.y>252)top=291;
-  for(let i=0;i<=8;i++)top=Math.max(top,floorAt(p.x+sin(p.yaw)*i*10,p.z-cos(p.yaw)*i*10)+24);
-  target=Math.max(target,Math.min(25,(top-p.y)*1.3));
-  if(p.y<top+24||r.age>6){endCloud();if(!free&&config.help)lastTouch-=2.41;return false}
- }
- r.v=mix(r.v,target,1-Math.exp(-dt*(up?3.1:2.15)));
- let aim=(up?24:down?42:34)*(speedKey>0?1.45:speedKey<0?.42:1);
- r.hs=mix(r.hs,aim,k*.49);
- let y=clamp(p.y+r.v*dt,18,615),run=r.hs*dt;
- if(up&&floorAt(p.x+sin(p.yaw)*(run+6),p.z-cos(p.yaw)*(run+6))>y-6)run=0;
- p.x+=sin(p.yaw)*run;p.z-=cos(p.yaw)*run;
- const dd=hypot(y-p.y,run);p.y=y;trip+=dd;
- p.speed=dd/dt;p.pitch=mix(p.pitch,clamp(atan2(r.v,r.hs),-.79,.82),k);
- p.roll=mix(p.roll,clamp(-turn*.275,-.38,.38),k);
- p.boost=mix(p.boost,sat((p.speed-43)/44),k);
- if(up&&p.y>525){r.step='coast';r.age=0}
- if(r.step==='coast'&&r.age>3.65){endCloud();lastTouch=simTime-2.1}
- return true
 }
 function flightMessage(){
  const g=groundState;
- if(intro===1)return tether.state.coasting?'松丝滑翔 · 拖动接管':'自动摆荡 · 拖动接管';
  if(g)return ({ground:(g.key==='roof'?'已停在楼顶':'已落地')+' · 拖动环顾四周',down:'正在降落',charge:'喷射靴蓄力',rise:'喷射靴推进中'})[g.phase]||'';
- if(skyRun?.step==='up'&&p.y<350)return '喷射靴推进中';
- if(cloudMix>.38)return '穿越云层';
- if(skyRun?.step==='down')return '俯冲中';
- if(intro===2&&p.y>460)return '飞出云层 · 拖动接管';
- if(p.y>460&&skyRun)return '飞出云层 · 点俯冲返回';
+ if(mission&&!mission.closed&&mission.until>simTime)return mission.notice;
+ if(cloudMix>.58)return '穿越云层';
  if(config.silk&&tether.state.coasting&&tether.state.flightAge<1.5)return webHeld?'腾空 · 寻找下一栋楼':'滑翔 · 可再次吐丝';
  return ''
 }
@@ -5327,23 +6335,23 @@ function setControls(){
  $('changeMethod').setAttribute('aria-label',silk?'切换翼装':'切换蛛丝');
  $('webShot').hidden=!silk||!!land;
  $('groundBtn').innerHTML=icon(land?'fly':'touch')+(land==='ground'?'喷射起飞':land==='charge'?'喷射靴蓄力':land==='rise'?'起飞中':land==='down'?'降落中':'降落');
- $('groundBtn').disabled=land==='down'||land==='rise'||land==='charge';updateCloudLabel();
+ $('groundBtn').disabled=land==='down'||land==='rise'||land==='charge';
  $('anchorMark').hidden=true
 }
 function resetMotion(){
- intro=false;skyRun=lastTap=null;webLatch=dashUntil=leapAge=-1;cloudMix=swingMix=0;
+ mission=lastTap=null;webLatch=dashUntil=leapAge=-1;cloudMix=swingMix=0;
  groundState=pads=prevGrapple=null;thrustUntil=-1;nextAim=0;tether?.reset();webHeld=false;setControls()
 }
 function switchMethod(value){
  if(groundState)return;
- cancelIntro();config.silk=value;tether?.reset();swingMix=0;resetHands();thrustUntil=-1;nextAim=0;prevGrapple=null;
+ config.silk=value;tether?.reset();swingMix=0;resetHands();thrustUntil=-1;nextAim=0;prevGrapple=null;
  storeConfig();setControls();labelLaunch();dirty=1;
  if(mode==='fly'){lastTouch=simTime-2.6;instructions();hud()}
 }
 let guideEnd=0;
 function instructions(){
  guideEnd=simTime+5.5;
- $('tutorial').textContent=config.silk?(coarse||innerWidth<720?'按住吐丝，松手飞行 · 点穿云看云海':'按住 E 吐丝，松手飞行 · F 穿云 · V 切视角'):(coarse||innerWidth<720?(config.help?'拖动转向升降，松手自动导航':'拖动转向升降，点右侧切换蛛丝'):'WASD 转向升降 · V 切视角 · M 切蛛丝 · F 穿云 · L 降落')
+ $('tutorial').textContent=config.silk?(coarse||innerWidth<720?'按住吐丝，挂住后松手滑翔':'按住 E 吐丝，松手滑翔 · V 切视角'):(coarse||innerWidth<720?'拖动升降转向 · 按住加速冲刺':'WASD 控制 · Shift 加速 · V 切视角')
 }
 let cameraTimer;
 function switchCamera(){
@@ -5376,8 +6384,8 @@ function landingOptions(){
 }
 $('groundBtn').onclick=landingOptions;
 function descend(key){
- let a=pads?.[key];if(!a)return;cancelIntro();
- closePanel();skyRun=null;leapAge=-1;tether.reset();prevGrapple=null;thrustUntil=-1;
+ let a=pads?.[key];if(!a)return;
+ closePanel();leapAge=-1;tether.reset();prevGrapple=null;thrustUntil=-1;
  const v=dist(here(),[a.x,a.z]),dz=Math.max(0,a.apex-p.y);
  groundState={phase:'down',key,pad:a,start:{...p},age:0,climb:dz>.6?.42+dz/112:0,shift:v>.3?.52+v/47:0,fall:1.8+Math.sqrt(Math.max(0,a.apex-a.floor))*.23};
  p.roll=p.boost=0;setControls();dirty=1
@@ -5426,7 +6434,7 @@ function leapTick(dt){
  p.speed=u*9.8;
  if(u<1)return true;
  leapAge=-1;
- if(launchCloud&&!intro&&!webHeld){startCloud()}
+
  return false
 }
 function resetPilot(){tether=makeTether(engine,spots,landmarkBoxes)}
@@ -5451,7 +6459,7 @@ function swingStep(dt){
 }
 function showAnchor(){
  let el=$('anchorMark'),t=tether?.state,o=t?.anchor||t?.candidate;
- if(!o||!config.silk||groundState||skyRun||mode!=='fly'){el.hidden=true;return}
+ if(!o||!config.silk||groundState||mode!=='fly'){el.hidden=true;return}
  let q=new THREE.Vector3(o.x,o.y,o.z).project(engine.camera);
  let edge=q.z<0||q.z>1||Math.abs(q.x)>.78||Math.abs(q.y)>.66||q.x>.32&&q.y>.03||config.third&&Math.abs(q.x)<.30&&Math.abs(q.y+.11)<.23;
  if(edge&&!t.anchor){el.hidden=true;return}
@@ -5492,7 +6500,7 @@ for(const [el,key] of [[c,0],[$('brake'),-1],[$('boost'),1],[$('webShot'),2]]){
   keyClick(e,key)
  };
  function keyClick(e,key){
-  cancelIntro();
+  
   if(key===0&&!groundState){
    if(lastTap&&simTime-lastTap.t<.32&&hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<32){
     dashUntil=simTime+1.32;audio.cue('dive');lastTap=null
@@ -5507,17 +6515,14 @@ for(const [el,key] of [[c,0],[$('brake'),-1],[$('boost'),1],[$('webShot'),2]]){
   updateInput()
  };
  el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
-  const touch=touches.get(e.pointerId),sendUp=e.type==='pointerup'&&touch?.key===2&&touch.dy>.79&&config.silk&&p.y<445;
   touches.delete(e.pointerId);updateInput();
-  if(sendUp)startCloud()
+
  };
 }
 window.addEventListener('keydown',e=>{
  if(e.repeat)return;
  if(mode==='wardrobe'){if(e.code==='Escape')studio.exit(false);return}
  if(mode==='fly'&&!page){
-  if(/^(Key[EWASD]|Arrow.*|Shift.*|Control.*)$/.test(e.code))cancelIntro();
-  if(e.code==='KeyF'){startCloud();return}
   if(e.code==='KeyV'){switchCamera();return}
   if(e.code==='KeyM'){switchMethod(!config.silk);return}
   if(e.code==='KeyL'){landingOptions();return}
@@ -5543,8 +6548,8 @@ function launch(silent=false){
  weather=chosen=='random'?Object.keys(weathers)[Math.floor(Math.random()*5)]:chosen;
  leg=itinerary(dest);nightStart=night;elapsed=0;trip=0;hitTime=-3;avoidUntil=-1;lastTouch=-5;simTime=0;
  p.speed=fromRoof?2:20;p.boost=0;leg.roof=fromRoof;
- if(fromRoof){p.yaw=heading(leg.way[1]);p.pitch=-.04;if(silent!==true){intro=canRide()?1:false;leapAge=0;p.y=331.12;p.speed=0}}if(!fromRoof){p.yaw=heading(leg.way[1]);p.pitch=-.074;p.roll=0}
- state('fly');$('bearing').hidden=false;$('tutorial').hidden=false;instructions();
+ if(fromRoof){p.yaw=heading(leg.way[1]);p.pitch=-.04;if(silent!==true){leapAge=0;p.y=331.12;p.speed=0}}if(!fromRoof){p.yaw=heading(leg.way[1]);p.pitch=-.074;p.roll=0}
+ beginMission();state('fly');$('bearing').hidden=false;$('tutorial').hidden=false;instructions();
 }
 $('launch').onclick=launch;
 const heading=q=>atan2(q[0]-p.x,p.z-q[1]);
@@ -5604,9 +6609,9 @@ function collide(){
  if(hit&&simTime-hitTime>.7){p.speed*=.77;hitTime=simTime;avoidUntil=simTime+1.6}
 }
 function tick(dt){
- simTime+=dt;if(groundState){landTick(dt);return}
+ simTime+=dt;if(groundState){landTick(dt);if(mission){let v=mission.previous;v.x=p.x;v.y=p.y;v.z=p.z;mission.fast=mission.soar=0;mission.cast=false}return}
  if(leapAge>=0&&leapTick(dt))return;
- introTick();
+
  if(dashUntil>0){if(simTime<dashUntil){if(speedKey>=0)speedKey=1}else{dashUntil=-1;updateInput()}}
  swingMix=mix(swingMix,Number(!!tether.state.anchor),1-Math.exp(-dt*6.8));elapsed+=dt;
  let {way}=leg,q=way[leg.index],d=dist(here(),q);
@@ -5631,7 +6636,7 @@ function tick(dt){
  let prog=sat(1-leg.nearest/Math.max(1,leg.d-109));
  if(free)night=sat(night+dt/330);
  else night=Math.max(night,Math.min(1,nightStart+prog*Math.min(1,.235+leg.d/17800)));
- if(!(skyRun&&cloudStep(dt))&&!swingStep(dt)){
+ if(!swingStep(dt)){
  let lift=leg.roof?sat(simTime/2.45):1;
  let response=1-Math.exp(-dt*3.1);
  let v=free?22:cruise(leg.d);
@@ -5691,22 +6696,24 @@ function tick(dt){
   if(r-3190<wide){p.x=ax+(p.x-ax)*3189/r;p.z=az+(p.z-az)*3189/r;p.yaw=heading([ax,az])}
   else {p.x=cx;p.z=cz;p.yaw=heading([-3520,-1800])}
  }
+ missionTick(dt)
 }
 function nearName(){return placeLabel?.(p.x,p.z,p.y)||''}
 function locate(){
  let lab=nearName();if($('localName').textContent!==lab)$('localName').textContent=lab
 }
 function hud(){
- updateCloudLabel();
+ missionHUD();
+ 
  let shot=$('webShot'),hint=shot.querySelector('b');
- let msg=intro?'手动吐丝':webHeld?(tether.state.anchor?'松手飞行':'找挂点'):'按住吐丝';
+ let msg=webHeld?(tether.state.anchor?'松手飞行':'找挂点'):'按住吐丝';
  if(hint.textContent!==msg)hint.textContent=msg;
  shot.dataset.air=+!!tether.state.coasting;
  let iconName=weather=='clear'&&night>.66?'moon':weathers[weather][1];
  $('clock').innerHTML=icon(iconName)+formatTime()+'<em style="font:inherit;font-size:14px">'+weathers[weather][0]+'</em>';
  $('meters').innerHTML=Math.round(p.y)+'<small>m</small>';
  $('speed').innerHTML=Math.round(p.speed*3.6)+'<small>km/h</small>';
- $('tutorial').hidden=simTime>guideEnd||intro||webHeld||!!groundState||!!skyRun||tether.state.coasting||Math.abs(steering.x)+Math.abs(steering.y)>.1;
+ $('tutorial').hidden=simTime>guideEnd||webHeld||!!groundState||!!mission&&mission.until>simTime||tether.state.coasting||Math.abs(steering.x)+Math.abs(steering.y)>.1;
  let diff=angle(heading(leg.way[leg.index])-p.yaw),b=$('bearing');
  $('target').innerHTML=titles[dest]+'<small>'+km(leg.remain||leg.d)+'</small>';
  let margin=Math.min(innerWidth*.49,b.offsetWidth/2+20);
@@ -5722,7 +6729,7 @@ function effects(t){
    let veil=ctx.createRadialGradient(0,0,.08,0,0,.72);
    let nightTone=night>.64?'97,118,170':weather==='rain'||weather==='snow'?'192,205,230':'255,228,219';
    veil.addColorStop(0,'rgba('+nightTone+',.38)');veil.addColorStop(.6,'rgba('+nightTone+',.76)');veil.addColorStop(1,'rgba('+nightTone+',.97)');
-   ctx.globalAlpha=cloudMix;ctx.fillStyle=veil;ctx.fillRect(-.5,-.5,1,1);ctx.restore()
+   ctx.globalAlpha=cloudMix*.83;ctx.fillStyle=veil;ctx.fillRect(-.5,-.5,1,1);ctx.restore()
  }
  if(mode==='fly'&&jetPower()>.02){
    ctx.save();ctx.globalAlpha=jetPower()*(config.third?.27:.55);
@@ -5757,6 +6764,7 @@ function openSection(percent=50){
  let oldWeather=weather,isHere=mode==='section';
  launch(true);if(isHere)weather=oldWeather;
  Object.assign(p,{x,z,y:h,yaw,pitch,roll:0,speed,boost:0});
+ if(mission){mission.practice=true;mission.previous={...p};for(let a of mission.rings)if(a.u<progress)a.passed=true}
  leg.index=index;leg.skipped=progress*leg.d;leg.remain=leg.nearest=leg.d*(1-progress);night=sat(progress*(.235+leg.d/17800));
  simTime=7;trip=0;elapsed=0;lastTouch=-10;avoidUntil=-1;
  state('section');
@@ -5778,15 +6786,15 @@ function framePilot(view,home,portrait){
  let third=home||config.third,swing=!!tethered?.anchor;
  let landed=g?.phase==='ground',idle=landed||home;
  let short=innerHeight<545&&!portrait;
- const launching=leapAge>=0&&playing,climbing=skyRun?.step==='up'&&p.y<488;
- const action=idle?'idle':g?(g.phase==='rise'?'rise':g.phase==='charge'?'crouch':'land'):launching?(leapAge<.36?'crouch':'jump'):climbing?(skyRun.age<.23?'jump':'rise'):swing?'swing':'glide';
+ const launching=leapAge>=0&&playing;
+ const action=idle?'idle':g?(g.phase==='rise'?'rise':g.phase==='charge'?'crouch':'land'):launching?(leapAge<.36?'crouch':'jump'):swing?'swing':'glide';
  let progress=launching?pop(leapAge/.36):g?.phase==='charge'?pop(g.age/.55):g?.phase==='rise'?g.age/g.end:0;
- let a=view.pilot={x:p.x,y:p.y,z:p.z,yaw:p.yaw,roll:p.roll,pitch:p.pitch,third,action,progress,jet:jetPower(),silk:config.silk,inAir:!g&&!home&&!launching&&!climbing,side:tethered?.side||-1,anchor:tethered?.anchor,tension:tethered?.tension||0,age:tethered?.age||0,floor:g?.pad.floor??(launching?330.13:undefined)};
+ let a=view.pilot={x:p.x,y:p.y,z:p.z,yaw:p.yaw,roll:p.roll,pitch:p.pitch,third,action,progress,jet:jetPower(),silk:config.silk,inAir:!g&&!home&&!launching,side:tethered?.side||-1,anchor:tethered?.anchor,tension:tethered?.tension||0,age:tethered?.age||0,floor:g?.pad.floor??(launching?330.13:undefined)};
  view.arms=playing&&!g&&!third&&config.gloves&&mode!=='photo';
  view.profile=config.pilot;
  if(!third){
    if(g||launching){view.pitch=p.pitch;view.y=p.y+.62-(action==='crouch'?.28*progress:0)}
-   else if(skyRun)view.pitch=p.pitch*.7-.09;
+
    else view.pitch=mix(view.pitch,p.pitch*.62+.035,swingMix);
    return
  }
@@ -5816,17 +6824,7 @@ function framePilot(view,home,portrait){
   let leap=launching?pop((leapAge-.25)/.68):1;
   offset=mix(.065,short?.082:portrait?.121:.155,leap);
   view.pitch=mix(-.136,mix(clamp(view.pitch-.058,-1.13,.62),p.pitch*.42-.125,swingMix),leap);
-  if(skyRun){
-   let tilt=skyRun.step==='up'?.45:.69;
-   view.pitch=p.pitch*tilt-.168+steering.y*.05;
-   offset=.123;
-  }
-  view.roll*=.48;
   h=mix(4.48,Math.max(7.22+swingMix*1.44,(4.79+swingMix*.35)/asp),leap);
- }
- if(!home&&playing&&!g&&a.inAir&&skyRun?.step==='coast'){
-   let u=pop(skyRun.age/.85)*(1-pop((skyRun.age-2.12)/.72));
-   view.yaw+=u*clamp(angle(-1.84-view.yaw),-.22,.22);view.pitch-=u*.055;
  }
  let d=h/(2*Math.tan(view.fov*Math.PI/360)),up=offset*h*.5,side=sidelook*h*.5*asp;
  let yaw=view.yaw,hor=cos(view.pitch)*d+sin(view.pitch)*up;
@@ -5852,7 +6850,11 @@ function render(){
  let view={...p,y:y+sin(time*1.52)*.12,pitch:p.pitch+(!home?-.169:0)+sin(time*.78)*.0018-(!home&&!free&&leg&&config.help&&simTime-lastTouch>2.35?sat(1-dist(here(),pos(dest))/450)*.28:0),roll:p.roll,weather,night,arms:config.gloves&&mode=='fly',launch:leg?.roof?sat(simTime/2.6):1,fov:home?(portrait?79:Math.max(62,Math.min(72,91/Math.max(1,innerWidth/innerHeight)))):(portrait?82:65)+p.boost*8};
  if(mode==='section'){view.pitch=p.pitch*.34-(dest=='sanlitun'&&sectionPos===15?.08:dest=='drum3'&&sectionPos>=70?.39:.31);view.fov=portrait?79:60;view.arms=false}
  view.mode=mode;framePilot(view,home,portrait);
- cloudMix=engine.draw(view,time)||0;effects(time);showAnchor();dirty=0
+ if(['fly','photo','section'].includes(mode)){
+  view.banks=mission?.banks||[];view.rings=mode!=='photo'&&!free&&!mission?.closed?mission?.rings:null;
+  view.trail=mode==='fly'?journal.trail:0
+ }
+ cloudMix=engine.draw(view,time)||0;effects(time);showAnchor();targetPointer();dirty=0
 }
 // A postcard pose and a wider reverse view for each destination, rendered from the same 3D scene.
 const views={
@@ -5907,7 +6909,7 @@ $('nextView').onclick=()=>{
 };
 $('visit').onclick=()=>{
  $('scenic').hidden=true;
- if(watchAfter==='arrived'){state('home');dest=routes.find(o=>o!=start);refresh();picker()}
+ if(watchAfter==='arrived'){state('home');dest=suggested(start);refresh();picker()}
  else{dest=watched;state('home');refresh();launch()}
 };
 let viewDrag;
@@ -5924,13 +6926,13 @@ c.addEventListener('pointerup',()=>viewDrag=null);
 c.addEventListener('wheel',e=>{if(mode==='watch'){zoom=clamp(zoom+e.deltaY*.00071,-.54,.77);dirty=1}});
 function credits(){
  let meta=engine.atlas.meta;
- dialog('credits','地图数据与说明','<div class="readme"><p>北京城区与通往廊坊的沿线共 '+meta.counts[0].toLocaleString('zh-CN')+' 条初始建筑轮廓记录，另按 OpenStreetMap 细化 9,801 处建筑轮廓，补充楼体分层和 5,211 块地表细节。手工建模的地标另计。长途会自动提高巡航速度。</p><p>采用 WGS84 坐标，地图数据来自不同年份。'+meta.sources[1].toLocaleString('zh-CN')+' 处采用地图标注楼高或单独校正，'+meta.sources[2].toLocaleString('zh-CN')+' 处按层数换算。其他高度来自数据集估计或按建筑类型补足，胡同中的小院按低层建筑校正。立面、屋顶、绿化和车流为模拟效果，不能用于实际导航。</p><p>道路、水域、绿地及部分楼宇来自 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>，通过 Geofabrik 获取。地理数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> 提供。</p><p>建筑轮廓与估计高度据 Yue Zheng 等 <a href="https://doi.org/10.5281/zenodo.18595960" target="_blank" rel="noopener">CBMF v2</a>（2026），高度源自 Che 等 <a href="https://doi.org/10.5281/zenodo.11397014" target="_blank" rel="noopener">3D-GloBFP</a>。已裁剪、简化、合并并三维化，原数据按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授权。</p><p>地表使用 2024 年 9 月 23 日 Sentinel-2B 影像。Contains modified Copernicus Sentinel data 2024.</p><p>建筑外墙参考地图用途、材质、楼层及 CBMF 用途预测，部分大型屋面依照遥感影像取色。游戏中地标单独建模，其他建筑按数据生成。暂停页浅色为轮廓、橙色为地标范围示意。</p><p>山脊轮廓经九个观察点采样。Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA, all rights reserved. The organisations in charge of the Copernicus programme by law or under delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.</p><p>建筑与道路纹理来自 Poly Haven，CC0，作者包括 Charlotte Baglioni、Rob Tuytel、Dimitrios Savva。天空素材为 Poly Haven 的 <a href="https://polyhaven.com/a/industrial_sunset_puresky" target="_blank" rel="noopener">Industrial Sunset (Pure Sky)</a>，Sergej Majboroda 和 Jarod Guest，CC0。</p></div>'+btn('export','导出地图数据 · GZIP')+btn('urban','导出补充地图数据')+btn('places','导出地名与道路 · JSON')+btn('back','返回设置',true));
+ dialog('credits','地图数据与说明','<div class="readme"><p>道路、水面和楼体轮廓以真实地图为基础。45 组地标单独建模，普通楼宇的外观由程序模拟，无法逐栋匹配实景。初始记录中约 95.6% 的楼高由估算或规则补足。</p><p>北京城区与通往廊坊的沿线共 '+meta.counts[0].toLocaleString('zh-CN')+' 条初始建筑轮廓记录，另按 OpenStreetMap 细化 9,801 处建筑轮廓，补充楼体分层和 5,211 块地表细节。手工建模的地标另计。长途会自动提高巡航速度。</p><p>采用 WGS84 坐标，地图数据来自不同年份。'+meta.sources[1].toLocaleString('zh-CN')+' 处采用地图标注楼高或单独校正，'+meta.sources[2].toLocaleString('zh-CN')+' 处按层数换算。其他高度来自数据集估计或按建筑类型补足，胡同中的小院按低层建筑校正。立面、屋顶、绿化和车流为模拟效果，不能用于实际导航。</p><p>道路、水域、绿地及部分楼宇来自 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>，通过 Geofabrik 获取。地理数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> 提供。</p><p>建筑轮廓与估计高度据 Yue Zheng 等 <a href="https://doi.org/10.5281/zenodo.18595960" target="_blank" rel="noopener">CBMF v2</a>（2026），高度源自 Che 等 <a href="https://doi.org/10.5281/zenodo.11397014" target="_blank" rel="noopener">3D-GloBFP</a>。已裁剪、简化、合并并三维化，原数据按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授权。</p><p>地表使用 2024 年 9 月 23 日 Sentinel-2B 影像。Contains modified Copernicus Sentinel data 2024.</p><p>建筑外墙参考地图用途、材质、楼层及 CBMF 用途预测，部分大型屋面依照遥感影像取色。游戏中地标单独建模，其他建筑按数据生成。暂停页浅色为轮廓、橙色为地标范围示意。</p><p>山脊轮廓经九个观察点采样。Produced using Copernicus WorldDEM™-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA, all rights reserved. The organisations in charge of the Copernicus programme by law or under delegation do not incur any liability for any use of the Copernicus WorldDEM™-90.</p><p>建筑与道路纹理来自 Poly Haven，CC0，作者包括 Charlotte Baglioni、Rob Tuytel、Dimitrios Savva。天空素材为 Poly Haven 的 <a href="https://polyhaven.com/a/industrial_sunset_puresky" target="_blank" rel="noopener">Industrial Sunset (Pure Sky)</a>，Sergej Majboroda 和 Jarod Guest，CC0。</p></div>'+btn('export','导出地图数据 · GZIP')+btn('urban','导出补充地图数据')+btn('places','导出地名与道路 · JSON')+btn('back','返回设置',true));
 }
 function exportGeo(){
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([engine.atlas.compressed],{type:'application/gzip'}));link.download='beijing-odbl.bin.gz';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 
-function photo(){resetHands();state('photo');render()}
+function photo(){if(!page&&!free&&mission?.skill==='shot'&&mission.snapLeft<=1000)winSkill();resetHands();state('photo');render()}
 function endPhoto(){state('fly')}
 $('photo').onclick=photo;$('return').onclick=endPhoto;$('savePhoto').onclick=()=>{
  let tmp=document.createElement('canvas');tmp.width=c.width;tmp.height=c.height;let x=tmp.getContext('2d');x.drawImage(c,0,0);x.drawImage(fx,0,0,tmp.width,tmp.height);
@@ -5957,7 +6959,7 @@ function frame(stamp){
  engine=await buildRenderer(c);spots=engine.spots;spots.home=spots.guomao;addTours(engine.extra);Object.assign(landmarkBoxes,engine.boxes);original=JSON.parse(JSON.stringify(spots));placeLabel=makePlaceResolver(engine,spots,titles,landmarkBoxes);resetPilot();
  for(let [key,xy] of Object.entries(config.locations))if(spots[key]&&Array.isArray(xy))spots[key].splice(0,2,...xy);
  if(Object.keys(config.locations).length){engine.move();zoneGrid=null;}
- eco=engine.lowPower;window.addEventListener('resize',resize);resize();setAudio();goHome();let query=new URLSearchParams(location.search);launchCloud=query.get('cloud')==='1';introEnabled=query.get('ride')==='1';if(launchCloud||introEnabled)refresh();if(query.get('mode')==='silk'){config.silk=true;setControls()}
+ eco=engine.lowPower;window.addEventListener('resize',resize);resize();setAudio();loadJournal();dest=suggested('home');goHome();let query=new URLSearchParams(location.search);if(query.get('mode')==='silk'){config.silk=true;setControls()}
  if(query.get('camera')==='first'||query.get('camera')==='third'){config.third=query.get('camera')==='third';setControls()}
  labelLaunch();if(routes.includes(query.get('route'))){dest=query.get('route');refresh()}if(Object.hasOwn(views,query.get('view'))){dest=query.get('view');refresh();watch(dest)}else if(query.has('at'))openSection(+query.get('at'));else if(query.has('dress'))openStudio();render();
  $('launch').disabled=false;$('loader').hidden=true;requestAnimationFrame(frame);
