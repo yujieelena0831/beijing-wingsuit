@@ -7041,7 +7041,7 @@ function makePlanner(){
  const el=$('commute'),board=$('board'),ctx=board.getContext('2d',{alpha:false,willReadFrequently:true}),fields=[$('fromText'),$('toText')],labels=fields.map(f=>f.closest('label'));
  const places=[null,null],key=i=>i^(+morning),get=i=>places[key(i)],who=i=>key(i)?'家':'公司',point=a=>[a.x,a.z];
  const center={x:-3570,z:-3360,scale:.05};
- let db,atlas,roads,loading,active=-1,pin=-1,editing=null,zoomAnim=0,needsDraw=false,results=[],overview=true,screenDots=[],dpr=1,held=false;
+ let db,atlas,roads,loading,coarseLayer,animating=false,active=-1,pin=-1,editing=null,zoomAnim=0,needsDraw=false,results=[],overview=true,screenDots=[],dpr=1,held=false;
  const names=[['国贸',202,-108],['三里屯',-154,-2616],['故宫',-5060,-655],['天坛',-3709,3081],['鸟巢',-5106,-9040],['什刹海',-5371,-3066],['望京',1671,-9854],['中关村',-12473,-8030],['北京南站',-6598,5149],['雍和宫',-3336,-4044],['西单',-7120,50],['清华大学',-11078,-10268],['五道口',-9964,-8728],['工人体育场',-769,-2164],['北京站',-2477,855],['中国尊',875,-167],['廊坊',21651,44565]];
  const sug=[['国贸三期','爱奇艺青春中心','望京SOHO','中国尊','三里屯太古里','中关村SOHO'],['望京西园三区','五道口嘉园','三里屯太古里','什刹海','望京西园四区','西单大悦城']];
  function load(){
@@ -7058,14 +7058,30 @@ function makePlanner(){
  function hint(t){$('mapHint').textContent=t}
  const size=()=>[board.clientWidth,board.clientHeight];
  function redraw(){if(needsDraw||el.hidden)return;needsDraw=true;requestAnimationFrame(()=>{needsDraw=false;if(!el.hidden)paint()})}
+ function streetLayer(ctx,tiles,kx){
+  ctx.lineJoin='round';ctx.lineCap='round';
+  const paints=['#225f78','#345952','#405869','#536c7c','#8299a3'];
+  for(let k of [1,0,2,3,4]){
+   ctx.fillStyle=ctx.strokeStyle=paints[k];ctx.lineWidth=Math.max([0,0,.6,.95,1.42][k],kx*[0,0,6,10,15][k])/kx;
+   for(let t of tiles)if(k<2)ctx.fill(t.paths[k],'evenodd');else ctx.stroke(t.paths[k])
+  }
+ }
+ function streetPreview(){
+  if(coarseLayer)return coarseLayer;
+  const cache=document.createElement('canvas');cache.width=2120;cache.height=3160;
+  const g=cache.getContext('2d',{willReadFrequently:true});
+  g.setTransform(.05,0,0,.05,725,790);
+  streetLayer(g,[...roads.values()],.05);
+  coarseLayer=cache;return cache
+ }
  function move(x,z,scale,animate=true){
   if(animate&&window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)animate=false;
   let token=++zoomAnim,old={...center},beg=performance.now();overview=false;
   function step(now){
-   if(token!==zoomAnim||el.hidden)return;
+   if(token!==zoomAnim||el.hidden){animating=false;return}
    const u=animate?pop((now-beg)/880):1,zoom=Math.pow(scale/old.scale,u);
    center.x=mix(old.x,x,u);center.z=mix(old.z,z,u);center.scale=old.scale*zoom;
-   redraw();if(u<1)requestAnimationFrame(step)
+   animating=u<1;redraw();if(u<1)requestAnimationFrame(step)
   }step(beg)
  }
  function fit(animate=true){
@@ -7081,7 +7097,7 @@ function makePlanner(){
  }
  function paint(){
   const [w,h]=size();if(!w||!h)return;
-  dpr=Math.min(2,devicePixelRatio||1);
+  dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(1740000/(w*h)));
   if(board.width!==Math.round(w*dpr)||board.height!==Math.round(h*dpr)){board.width=Math.round(w*dpr);board.height=Math.round(h*dpr)}
   const g=ctx,s=center.scale,cx=center.x,cz=center.z,X=x=>w/2+(x-cx)*s,Z=z=>h/2+(z-cz)*s;
   g.setTransform(dpr,0,0,dpr,0,0);g.lineCap='round';g.lineJoin='round';
@@ -7091,18 +7107,17 @@ function makePlanner(){
   g.fillStyle='#304455';g.fillRect(minX,minZ,maxX-minX,maxZ-minZ);
   g.strokeStyle='#304455';g.lineWidth=6280;g.beginPath();g.moveTo(202,-108);g.lineTo(21651,44565);g.stroke();
   let shown=roads?[...roads.values()].filter(t=>Math.abs(t.x+700-cx)<w*.5/s+2650&&Math.abs(t.z+700-cz)<h*.5/s+2650):[];
-  let types=[1,0,2,3,4],paints=['#225f78','#345952','#405869','#536c7c','#8299a3'];
-  for(let k of types){
-    if(k===2&&s<.015)continue;g.fillStyle=g.strokeStyle=paints[k];g.lineWidth=Math.max([0,0,.6,.95,1.42][k],s*[0,0,6,10,15][k])/s;
-    for(let t of shown)if(k<2)g.fill(t.paths[k],'evenodd');else g.stroke(t.paths[k])
+  if(roads){
+   if(s<=.11||animating&&s<.26)g.drawImage(streetPreview(),-14500,-15800,42400,63200);
+   else streetLayer(g,shown,s)
   }
   let nearby=[];
-  if(atlas&&s>.087){
-   const buildings=new Path2D(),minor=new Path2D(),shadows=new Path2D();
+  if(!animating&&atlas&&s>Math.max(.115,Math.sqrt(w*h)/3350)){
    const line=(p,a,dx=0,dz=0)=>{p.moveTo(a[0]+dx,a[1]+dz);for(let j=2;j<a.length;j+=2)p.lineTo(a[j]+dx,a[j+1]+dz)};
    atlas.each(cx,cz,Math.max(w,h)*.5/s+450,t=>{
     if(X(t.x)>w+240||X(t.x+720)<-240||Z(t.z)>h+200||Z(t.z+720)<-200)return;
     atlas.read(t);
+    const buildings=new Path2D(),minor=new Path2D(),shadows=new Path2D();
     for(let [width,flags,a] of t.roads)if(width<6.5&&!(flags&44))line(minor,a);
     for(let [x,z,rx,rz,hei,,polys] of t.bld){
       if(Math.abs(x-cx)>w*.5/s+rx||Math.abs(z-cz)>h*.5/s+rz)continue;
@@ -7110,15 +7125,15 @@ function makePlanner(){
       for(let a of polys){line(buildings,a);buildings.closePath();line(shadows,a,dx,-dx);shadows.closePath()}
     }
     for(let [x,z,height,name] of t.names||[])if(name&&name.length<13&&Math.abs(x-cx)<w*.5/s&&Math.abs(z-cz)<h*.5/s)nearby.push([name,x,z])
-   });
    g.strokeStyle='#577183';g.lineWidth=Math.max(2,.59/s);g.stroke(minor);
    g.fillStyle='#1d3042';g.fill(shadows,'evenodd');g.fillStyle='#536571';g.fill(buildings,'evenodd');g.strokeStyle='#677987';g.lineWidth=.55/s;g.stroke(buildings)
+   });
   }
   g.restore();
   let a=get(0),b=get(1),fitted=[];
   const chosenList=[a,b].filter(Boolean);if(pin>=0)chosenList.push({x:cx,z:cz});
   screenDots=[];g.textAlign='center';g.textBaseline='middle';
-  const candidate=[...names];if(s>.08&&db)candidate.push(...db.near(cx,cz,15).map(o=>[o.name,o.x,o.z]),...nearby);
+  const candidate=[...names];if(!animating&&s>.08&&db)candidate.push(...db.near(cx,cz,15).map(o=>[o.name,o.x,o.z]),...nearby);
   for(let [name,x,z] of candidate){
     let u=X(x),v=Z(z),small=s>.08||w<550;
     if(u<35||u>w-40||v<65||v>h-60||v>h-163&&u>w-83)continue;
@@ -7232,7 +7247,7 @@ function makePlanner(){
   if(!db)return;
   leaveSearch();pin=i;
   $('formal').hidden=true;$('pinSheet').hidden=false;$('pinTitle').textContent='选择'+who(i)+'的位置';
-  ++zoomAnim;overview=false;
+  ++zoomAnim;animating=false;overview=false;
   let pt=x!=null?{x,z}:get(i);
   if(pt)Object.assign(center,pt,{scale:Math.max(.24,center.scale)});
   hint('移动白点到目标位置 · 可点地图或拖动');describe();redraw();
@@ -7313,7 +7328,7 @@ function makePlanner(){
  }
  board.onpointerdown=e=>{
   if(!db)return;board.setPointerCapture(e.pointerId);touch.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  zoomAnim++;overview=false;dragged=touch.size>1;basis=gesture()
+  zoomAnim++;animating=false;overview=false;dragged=touch.size>1;basis=gesture()
  };
  board.onpointermove=e=>{
   if(!touch.has(e.pointerId)||!basis)return;
