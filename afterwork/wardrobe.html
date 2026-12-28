@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#302a28">
+<title>下班我先飞 · 我的衣橱</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-synthesis:weight;color:#272421;background:#1f1c1c}
+body{margin:0;display:flex;justify-content:center;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;background:radial-gradient(ellipse at 50% 36%,#4a4038,#262321 62%,#1e1a19)}
+button{color:inherit;font:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;padding:0;display:flex;flex-shrink:0;align-items:center;justify-content:center;transition:transform .13s ease,background .18s,opacity .15s;white-space:nowrap}
+button:active:not(:disabled){transform:scale(.952)}
+button:focus-visible{outline:2px solid #91a94c;outline-offset:-2px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.glyph{width:1.28em;height:1.28em}
+#room{width:min(100vw,max(385px,52dvh));position:relative;height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 95px #0005;container-type:size;background:#322d2a}
+#back{position:relative;min-height:0;flex:1 1 auto;display:flex;overflow:hidden;flex-direction:column;padding-top:env(safe-area-inset-top);color:#fffaf3;background:radial-gradient(85% 83% at 47% 38%,#43393388,transparent 99%),linear-gradient(#302a27,#332d2b 78%,#292423)}
+#back:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#fff1da0a 1px,transparent 1px),linear-gradient(to bottom,#fff1da09 1px,transparent 1px);background-size:5.8cqw 5.8cqw;background-position:1.35cqw 1.7cqw;pointer-events:none}
+#viewarea{flex:1;min-height:0;position:relative;container-type:size;isolation:isolate;overflow:hidden}
+#mark{position:absolute;left:4.35cqw;top:3.15cqh;display:grid;align-items:start;gap:1.22cqw;z-index:6;pointer-events:none;text-shadow:0 1px 3px #251a1960;transition:opacity .18s}
+#mark span{font:600 2.34cqw/1 Arial,sans-serif;letter-spacing:.36em}
+#mark b{font-size:3.94cqw;line-height:1.13;letter-spacing:.075em}
+#expand{position:absolute;right:1.7cqw;top:1.12cqh;height:10cqw;width:10cqw;z-index:7}
+#expand svg{width:5.3cqw;height:5.3cqw;stroke-width:2.2;filter:drop-shadow(0 1px 3px #251a1970)}
+#art{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;stroke:#ede2d4;transition:opacity .18s}
+#base{position:absolute;bottom:.3%;height:min(11.5cqw,9.7cqh);width:min(65cqw,56cqh);left:50%;transform:translateX(-50%);background:linear-gradient(94deg,#63524b,#2f2723 4%,#221d1b 29%,#211b18 76%,#2e2825 97%,#413732);border-radius:50% / 38%;box-shadow:0 .8cqw 2.3cqw #160f0d66;transition:opacity .15s}
+#base:before,#base:after{content:"";position:absolute;border-radius:50%}
+#base:before{inset:0 0 24%;background:radial-gradient(ellipse at 48% 50%,#312925 10%,#554a45 70%);border:1px solid #dfcdb733;border-bottom:1px solid #e0cdbc66}
+#base:after{inset:16% 10% 30%;background:radial-gradient(ellipse at 50% 52%,#140c09d9,transparent 67%);filter:blur(2px)}
+#doll{position:absolute;z-index:1;height:min(98.05cqh,183cqw);width:auto;aspect-ratio:6/7;bottom:1.95%;left:50%;transform:translateX(-50%);transform-origin:50% 0;transition:transform .36s cubic-bezier(.2,.74,.16,1),opacity .25s;pointer-events:none;filter:drop-shadow(0 .8cqw 1.6cqw #1d120d30)}
+#viewarea{--lift:max(0px,calc(42cqh - 78.4cqw))}
+#viewarea #base{bottom:calc(.3% + var(--lift))}
+#viewarea #doll{bottom:calc(1.95% + var(--lift))}
+#viewarea:not([data-mode="0"]) #doll{top:0;bottom:auto}
+#viewarea:not([data-mode="0"]) #base,#viewarea[data-mode="2"] #mark{opacity:0}
+#viewarea[data-mode="1"] #doll{transform:translateX(-50%) scale(var(--half,1.69))}
+#viewarea[data-mode="2"] #doll{transform:translateX(-50%) scale(var(--face,2.8))}
+#viewarea[data-mode="2"] #art{opacity:.38}
+#viewarea[data-mode="1"] #mark{opacity:.65}
+#toolbar{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:3.45cqw;padding:.6cqw 0 2.4cqw;flex-shrink:0}
+#toolbar button,#modebar{border-radius:99px}
+#modebar,.disk{border:1.4px solid #e4d9c436;background:#16100d59;height:9.35cqw;min-height:33px;max-height:5.55cqh}
+.disk{width:9.35cqw;min-width:33px;font-size:4.2cqw}
+.disk svg{width:4.7cqw;height:4.7cqw}
+#modebar{padding:.8cqw 1cqw;display:flex;align-items:center;justify-content:space-between;width:49.5cqw;gap:1.4cqw}
+#modebar button{flex:1;height:100%;font-weight:500;font-size:3.5cqw}
+#modebar button[aria-pressed=true]{background:#fcf7ee;color:#262321;font-weight:750;box-shadow:0 1px 5px #1b0c0d45}
+#undo:disabled svg{opacity:.52}
+#drawer{z-index:7;background:linear-gradient(150deg,#fbf7ef,#f7f2e8);border-radius:4.9cqw 4.9cqw 0 0;margin-top:-.3cqw;padding:1.9cqw 0 calc(3.3cqw + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #1b15131c;border-top:1px solid #fff9;display:flex;flex-direction:column;flex-shrink:0;--up: min(1cqw,.484cqh)}
+#dhead{display:flex;align-items:center;gap:1.5cqw;padding:0 3.6cqw;height:calc(var(--up) * 10);min-height:33px}
+#dhead h1{display:flex;align-items:center;gap:1.6cqw;margin:0 auto 0 0;font-size:5.02cqw;line-height:1;font-weight:800;letter-spacing:.016em}
+#dhead h1 svg{width:6.9cqw;height:auto;stroke-width:1.9}
+#dhead button{border:1px solid #ded8cf;border-radius:50%;height:8cqw;width:8cqw;min-width:29px;min-height:29px;color:#554f48}
+#dhead button svg{width:4.3cqw;height:4.3cqw}
+#tabs,#sub,#cards{display:flex;align-items:center;gap:1.5cqw;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:3.3cqw}
+#tabs::-webkit-scrollbar,#sub::-webkit-scrollbar,#cards::-webkit-scrollbar{display:none}
+#tabs{height:calc(var(--up) * 10.2);min-height:32px;margin:0 3.3cqw 0;border-bottom:1px solid #ded8cd;justify-content:space-between;gap:0}
+#tabs button{position:relative;flex:1;color:#756d64;font-size:3.8cqw;letter-spacing:.03em;height:100%;font-weight:500}
+#tabs button[aria-pressed=true]{color:#24211d;font-weight:800}
+#tabs button[aria-pressed=true]:after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:.74cqw;border-radius:10px;background:currentColor}
+#sub{padding:0 3.3cqw;gap:1.8cqw;height:calc(11 * var(--up));min-height:35px}
+#sub button{height:calc(var(--up) * 7);min-height:25px;min-width:15.8cqw;font-size:3.38cqw;border-radius:100px;background:#eae5db;color:#635d56;padding:0 3cqw;line-height:1;font-weight:500}
+#sub button[aria-pressed=true]{background:#332e29;color:#fffaf1;font-weight:650}
+#cards{padding:0 3.3cqw;gap:1.65cqw;height:calc(var(--up) * 23.7);min-height:66px;justify-content:flex-start}
+.piece{position:relative;width:22.1cqw;height:100%;border-radius:3.3cqw;scroll-snap-align:start;background:linear-gradient(151deg,#e6ded2,#f3ecdf);box-shadow:inset 0 0 0 1px #fff3;isolation:isolate;overflow:hidden}
+.piece canvas{display:block;width:100%;height:100%;object-fit:contain}
+.piece[aria-pressed=true]{background:linear-gradient(150deg,#eeeacc,#f5efdf)}
+.piece[aria-pressed=true]:before{content:"";position:absolute;inset:0;border:.54cqw solid #687b32;border-radius:inherit;z-index:1}
+.piece .tick{display:none;position:absolute;right:5%;top:5%;width:4.6cqw;height:4.6cqw;background:#434f25;color:#fffff7;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 1px 3px #3c396133;z-index:2}
+.piece[aria-pressed=true] .tick{display:flex}
+.tick svg{width:78%;height:78%;stroke-width:3.1}
+#actions{display:flex;gap:1.65cqw;margin:calc(3.7 * var(--up)) 3.3cqw 0;height:calc(10.3 * var(--up));min-height:35px}
+#actions button{border-radius:100px;height:100%;gap:1.3cqw}
+#start{color:#60594f;border:1px solid #d9d3c8;box-shadow:0 .7cqw #dcd3c8;font-size:3.8cqw;font-weight:650;width:26cqw}
+#save{background:linear-gradient(180deg,#dcf589,#d1ee77);border:1px solid #a3ba54;box-shadow:0 .7cqw #889f43;color:#29281d;font-weight:800;font-size:4.32cqw;flex:1}
+#save svg{stroke-width:2.7;width:5cqw;height:5cqw}
+#toast{position:absolute;top:calc(env(safe-area-inset-top) + 4.4cqw);left:50%;transform:translate(-50%,-50%);font-size:3.55cqw;line-height:1.4;max-width:90%;font-weight:600;border-radius:90px;padding:2cqw 4.5cqw;z-index:20;opacity:0;transition:opacity .2s,transform .2s;background:#f9f4ea;color:#2b2825;text-align:center;box-shadow:0 2px 15px #1e181742;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#open{display:none;gap:1.6cqw;padding:2.4cqw 5cqw;background:#faf6ef;color:#302c27;font-weight:bold;font-size:4.25cqw;border-radius:50px;margin:1cqw auto calc(4cqw + env(safe-area-inset-bottom))}
+#room.collapsed #drawer,#room.focus #drawer,#room.focus #toolbar,#room.focus #open,#room.focus #mark{display:none}
+#room.collapsed:not(.focus) #open{display:flex}
+#room.focus #viewarea{margin-bottom:env(safe-area-inset-bottom)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;z-index:9;background:#322d2a;color:#f6efe9}
+#loading i{width:8cqw;height:8cqw;border:2px solid #ffffff26;border-left-color:#e1edb6;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-aspect-ratio:4/5){#room{width:100vw}}
+@media (max-height:710px){#drawer{padding-top:.85cqw;padding-bottom:calc(2.8cqw + env(safe-area-inset-bottom))}#toolbar{padding-bottom:1.4cqw}}
+@media (min-aspect-ratio:1/1) and (max-height:650px){
+#room{width:min(100vw,215dvh);flex-direction:row;--m:min(1vw,2.1dvh)}
+#back{width:53%;flex-shrink:0;padding-left:env(safe-area-inset-left)}
+#toolbar{container-type:inline-size;gap:1.75cqw;padding:1cqh 0 1.8cqh}
+#toolbar button,#modebar{min-height:6cqh;max-height:8.6cqh}
+#drawer{container-type:size;width:47%;height:100%;border-radius:3cqw 0 0 3cqw;justify-content:center;gap:1.75cqh;--up:min(.48cqw,1.03cqh);margin-left:-.2cqw;margin-top:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) 0}
+#drawer>*{--up:min(1cqw,1.03cqh)}
+#room{background:#2b2624}
+#dhead{height:11cqh}
+#open{font-size:4.6cqh;padding:1.5cqh 5cqh;margin:1.4cqh auto 3cqh}
+#toast{font-size:3.9cqh;padding:1.5cqh 4cqh}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#dhead #sexSwitch{display:flex;padding:2px;border-radius:40px;background:#e9e3d6}
+#dhead #sexSwitch button{border:0;width:9.2cqw;min-width:26px;min-height:23px;height:6.8cqw;line-height:1;font-weight:600;font-size:3.5cqw;border-radius:30px}
+#dhead #sexSwitch button[aria-pressed=true]{color:white;background:#36302b}
+#backTo{position:absolute;top:0;left:0;border:0}
+#loading .retry{background:#dcf589;color:#25221f;padding:10px 20px;margin:25px auto;border-radius:50px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hang" viewBox="0 0 24 24"><path d="M9.5 6a2.5 2.5 0 1 1 3.7 2.2q-1.2.6-1.2 2v1.3m0 0 10 5q1.4 1 .2 2H1.8q-1.3-1 .2-2z"/></symbol>
+<symbol id="yes" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="max" viewBox="0 0 24 24"><path d="M2 9V5Q2 2 5 2h4M15 2h4q3 0 3 3v4M22 15v4q0 3-3 3h-4M9 22H5q-3 0-3-3v-4"/></symbol>
+<symbol id="min" viewBox="0 0 24 24"><path d="M9 2v5q0 2-2 2H2M22 9h-5q-2 0-2-2V2M15 22v-5q0-2 2-2h5M2 15h5q2 0 2 2v5"/></symbol>
+</defs></svg>
+<main id="room">
+<section id="back">
+<div id="viewarea" data-mode="0">
+<svg id="art" viewBox="0 0 864 1076" preserveAspectRatio="none" aria-hidden="true">
+<g opacity=".42" stroke-width="7.8">
+<path d="M575 194 838 138 729 312 665 261 625 308 633 234 575 194M633 234 838 138 665 261M625 308 681 271" stroke-linejoin="round"/>
+</g>
+<path d="M682 310C634 392 697 450 545 485C373 532 256 505 154 565C74 612 64 709 169 722" stroke-width="4.6" stroke-dasharray="14 16" opacity=".4"/>
+<path d="M191 240Q192 259 210 260Q192 262 191 280Q189 262 171 260Q189 259 191 240ZM695 538Q696 552 710 553Q696 554 695 568Q694 554 681 553Q694 552 695 538Z" stroke-width="3.6" opacity=".85"/>
+</svg>
+<div id="mark"><span>BEIJING</span><b>下班我先飞</b></div>
+<button id="expand" aria-label="全屏预览" title="全屏预览"><svg class="glyph"><use href="#max"/></svg></button>
+<div id="base"></div>
+<canvas id="doll" width="1200" height="1400" aria-label="女主造型预览"></canvas>
+</div>
+<div id="toolbar">
+<button class="disk" id="dice" title="随机造型" aria-label="随机造型"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4.4" stroke-width="1.7"/><path d="M7.8 7.8h.01m8.3 0h.01M12 12h.01m-4.2 4.2h.01m8.3 0h.01" stroke-width="2.35"/></svg></button>
+<nav id="modebar" aria-label="视图"><button aria-pressed="true">全身</button><button aria-pressed="false">半身</button><button aria-pressed="false">面部</button></nav>
+<button id="undo" class="disk" disabled title="撤销" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="m9 5-5 5 5 5M5 10h8c5 0 7 2 7 7v1.5" stroke-width="1.9"/></svg></button>
+</div>
+<button id="open"><svg class="glyph"><use href="#hang"/></svg>我的衣橱</button>
+</section>
+<section id="drawer">
+<header id="dhead"><h1><svg class="glyph"><use href="#hang"/></svg>我的衣橱</h1>
+<div id="sexSwitch"><button id="girl" aria-pressed="true">女</button><button id="boy" aria-pressed="false">男</button></div><button id="export" hidden aria-label="导出造型图片" title="导出造型图片"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg></button>
+<button id="close" aria-label="取消编辑" title="取消编辑"><svg viewBox="0 0 24 24"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13" stroke-width="2.2"/></svg></button></header>
+<nav id="tabs" aria-label="造型分类"></nav>
+<nav id="sub" aria-label="单品分类"></nav>
+<div id="cards" aria-label="选择单品"></div>
+<div id="actions"><button id="start">还原初始</button><button id="save"><svg class="glyph"><use href="#yes"/></svg>保存造型</button></div>
+</section>
+<div id="toast" role="status"></div>
+<div id="loading"><i></i></div>
+</main>
+<script>
+const files={"head":"./head.webp","upper":"./upper.webp","skirt":"./skirt.webp","pants":"./pants.webp","shoes":"./shoes.webp","bag":"./bag.webp","maleHead":"./maleHead.webp","maleTop":"./maleTop.webp"};
+'use strict';
+const item=(key,name,options,view=0)=>({key,name,options:options.split(' '),view});
+const groups=[
+ {label:'穿搭',items:[item('top','上衣','奶油羊羔绒 樱红赛车夹克 冰蓝费尔岛 咖色机车皮衣'),item('pants','裤子','水洗弯刀裤 银灰降落伞裤 咖色条纹西裤 复古运动裤'),item('skirt','裙子','双扣裹身裙 束绳花苞裙 红格百褶裙 水洗牛仔裙'),item('shoes','鞋子','摩卡骑士靴 银灰越野鞋 漆皮玛丽珍 皮毛一体雪地靴'),item('sock','袜子','浓缩咖啡 烟灰 奶杏 樱桃红')]},
+ {label:'面容',items:[item('shape','脸型','鹅蛋脸 圆圆脸 小尖脸 软方脸',2),item('skin','肤色','暖蜜桃 冷白瓷 小麦色 深琥珀',2),item('blush','腮红','清透 玫瑰 橘子汽水 微醺',2),item('mood','表情','偷笑 惊喜 高冷 眯眼笑',2)]},
+ {label:'头发',items:[item('hair','发型','丝绒高马尾 法式短卷 双丸子 狼尾短发',2),item('tint','发色','原生色 红丝绒 燕麦金 黑咖啡',2)]},
+ {label:'眉眼',items:[item('eye','眼型','丹凤眼 圆杏眼 细长眼 桃花眼',2),item('iris','瞳色','栗子棕 橄榄绿 雾霾蓝 蜂蜜金',2),item('brow','眉形','自然 平直 弧形 挑眉',2)]},
+ {label:'鼻唇',items:[item('nose','鼻型','圆鼻头 小翘鼻 水滴鼻 短圆鼻',2),item('mouth','唇形','微笑唇 饱满唇 薄唇 花瓣唇',2),item('lip','唇色','奶茶 玫瑰 绯红 红棕',2)]},
+ {label:'配饰',items:[item('glasses','眼镜','香槟细框 勃艮第 黑色圆框 摘下眼镜',2),item('ear','耳饰','珍珠 银环 红樱桃 摘下耳饰',2),item('bag','包包','小羊包挂 羊羔绒 银色链条 黑色机车 不背包',0)]}
+];
+const atlas={}, headCache=new Map();
+const box={ maleTop:[[38,37,1177,1185]],
+ upper:[[15,175,510,500],[544,179,517,495],[20,818,511,510],[544,830,525,502]],
+ pants:[[128,10,341,688],[592,10,380,688],[135,730,333,709],[611,731,338,707]],
+ skirt:[[60,120,510,443],[662,124,552,426],[45,732,542,432],[669,733,540,432]],
+ shoes:[[107,11,414,605],[673,46,530,564],[82,653,469,592],[659,730,561,511]],
+ bag:[[111,24,451,578],[673,21,507,574],[71,649,482,586],[672,642,532,583]]
+}
+const boyHead=[[0,0,348,354],[627,0,322,354],[0,627,348,334],[627,627,340,334]]
+const cutHead=[[0,0,380,350],[627,0,328,350],[0,627,335,351],[627,627,329,351]]
+const shades=['#48322f','#333438','#f1ddcb','#812236']
+function off(w,h=w){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+function hairMask(){
+ const a=off(627),c=a.getContext('2d',{willReadFrequently:true});
+ const p=new Path2D('M -139 0 Q-148 -25 -110 -58 Q -58 -69 -57 -105 Q -47 -150 15 -156 Q 59 -158 79 -125 Q 90 -86 125 -70 L137 -5 Q 158 -9 179 4 Q 204 29 179 71 Q 162 100 132 100 L111 95 Q92 119 77 130 L52 142 L47 222 L-45 222 L-49 140 Q-96 130 -119 102 Q-176 114 -184 62 Q-204 4 -139 0Z')
+ c.translate(335,351);c.fillStyle='#fff';c.filter='blur(4px)';c.fill(p);return c.getImageData(0,0,627,627).data
+}
+let bunMask;
+async function initDoll(){
+ bunMask=hairMask()
+ await Promise.all(Object.entries(files).map(async ([k,url])=>{const m=new Image; m.src=url;await m.decode();atlas[k]=m;delete files[k]}));
+ for(const male of [0,1])for (const [i,[x,y]] of (male?boyHead:cutHead).entries()){let a=off(627),c=a.getContext('2d',{willReadFrequently:true});c.drawImage(male?atlas.maleHead:atlas.head,x,y,627,627,0,0,627,627);atlas['face'+(i+4*male)]=c.getImageData(0,0,627,627)}
+}
+function clamp(n){return n>1?1:n<0?0:n}
+function bell(x){return x<-1||x>1?0:(1-x*x)**2}
+function path(c,d,fill,stroke,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke(p)}}
+function ellipse(c,x,y,w,h,paint){c.fillStyle=paint;c.beginPath();c.ellipse(x,y,w,h,0,0,Math.PI*2);c.fill()}
+function gradient(c,x,y,x2,y2,colors){let g=c.createLinearGradient(x,y,x2,y2);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+function jewel(c,x,y,r,colors){let g=c.createRadialGradient(x-r*.3,y-r*.42,0,x,y,r);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));ellipse(c,x,y,r,r,g)}
+const pearl=['#ffffff','#f8e9db','#be9983','#8d6457','#ebd1b1'];
+const silver=['#fffffb','#abb0b2','#55505b','#f0f2f3','#7e7165'];
+const gold=['#fff8cd','#dfb875','#845237','#f9cf87','#9e6739'];
+function makeFace(s){
+ const key=[+!!s.male,s.hair,s.tint,s.eye,s.brow,s.mouth,s.skin,s.nose,s.iris,s.lip,s.mood,s.shape,s.blush].join('')
+ if(headCache.has(key))return headCache.get(key)
+ const [,,ox,oy]=(s.male?boyHead:cutHead)[s.hair], base=atlas['face'+(s.hair+(s.male?4:0))].data,cv=off(627),ctx=cv.getContext('2d'),im=ctx.createImageData(627,627),out=im.data;
+ const [r0,g0,b0]=[[1,1,1],[1.07,1.13,1.16],[.85,.79,.735],[.66,.54,.5]][s.skin]
+ const [ex,ey,et]=[[1,1,0],[1.03,1.46,.025],[1.14,.88,-.035],[1.055,1.20,-.11]][s.eye];
+ const [nw,nh,ny]=[[1,1,0],[.73,.79,-6],[.82,1.24,1],[1.26,.83,-4]][s.nose];
+ const [lipW,lipH]=[[1,1],[1.06,1.5],[1.24,.73],[.82,1.38]][s.mouth]
+ const hue=[[1,1,1],[.46,.99,.48],[.5,.78,1.36],[1.48,1.1,.45]][s.iris];
+ const hair=[[1,1,1],[1.26,.31,.38],[1.52,1.18,.81],[.47,.39,.4]][s.tint];
+ const lit=[0,1.10,1.36,.85][s.tint]/[.94,.89,1.50,.81][s.hair]
+ const cheek=[0,.33,.4,.56][s.blush]
+ const R=[1,1.02,1.04,.84][s.lip],G=[1,.56,.36,.41][s.lip],B=[1,.81,.47,.4][s.lip];
+ for(let y=0;y<627;y++)for(let x=0;x<627;x++){
+  const k=(627*y+x)*4;if(base[k+3]===0&&s.shape===0)continue
+  let u=x-ox,v=y-oy,X=u,Y=v;
+  const j=v+.058*u,a=Math.abs(u+4),z=u<0?-1:1
+  if(s.shape){
+   let q=bell((v-64)/105)*bell((a-100)/124);
+   X-=z*q*[0,14,-11,12][s.shape];
+   Y+=bell(u/153)*bell((v-132)/55)*[0,13,-7,-2][s.shape];
+   if(s.shape===3)Y-=bell((a-80)/50)*bell((v-106)/70)*16
+  }
+  let iris=0,lips=0
+  if(a>8&&a<162&&j>-53&&j<50){
+   const dx=a-71,dy=j+4;
+   const t=bell(dx/80)*bell(dy/48),dm=[0,1.06,-.1,-.83][s.mood]
+   X+=z*t*dx*(1/ex-1);
+   Y+=t*(dy*(1/ey-1)+dx*et-dm*dy*.58);
+   iris=clamp(1-((Math.hypot(dx,dy)-13)*.22))*bell(dy/18);
+  }
+  if(a>7&&a<152&&j< -34&&j>-137){
+    const t=bell((a-73)/83)*bell((j+78)/50)
+    Y+=t*([0,8-((a-71)**2)/205,14-(a-73)**2/114,(a-45)*.32][s.brow]+[0,13,-6,3][s.mood])
+  }
+  if(u>-53&&u<48&&v>-5&&v<61){
+   const t=bell((u+6)/48)*bell((v-30)/32)
+   X+=t*(u+6)*(1/nw-1);
+   Y+=t*((v-30)*(1/nh-1)-ny)
+  }
+  if(u>-65&&u<86&&v>45&&v<125){
+   const mx=u-6,my=j-72,a=Math.abs(mx)
+   let t=bell(mx/74)*bell(my/36)
+   X+=t*mx*(1/lipW-1);
+   Y+=t*my*(1/lipH-1)+[0,2,-16,17][s.mood]*Math.min(1,(a/34)**2)*bell(mx/76)*bell(my/30);
+   lips=clamp(1-(Math.hypot((X-6)/42,(Y-72+.08*u)/9)-.65)*2.1)
+  }
+  const sx=X+ox,sy=Y+oy,ix=Math.floor(sx),iy=Math.floor(sy)
+  if(ix<0||iy<0||ix>625||iy>625)continue
+  const a0=(ix+iy*627)*4,fx=sx-ix,fy=sy-iy
+  for(let cc=0;cc<4;cc++){
+    const n=a0+cc
+    out[k+cc]=(base[n]*(1-fx)+base[n+4]*fx)*(1-fy)+(base[n+2508]*(1-fx)+base[n+2512]*fx)*fy;
+  }
+  if(!out[k+3])continue
+  let red=out[k],gr=out[k+1],bl=out[k+2];
+  const face=clamp((144-Math.abs(X)-Math.pow(Math.max(0,Y-47),2)*.0036)/9)*clamp((Y+193)/32)*clamp((161-Y)/13)
+  const ear=clamp((1.15-Math.hypot((Math.abs(X-5)-144)/49,(Y-52)/56))/.21)
+  const neck=clamp((52-Math.abs(X))/9)*clamp((Y-118)/18)
+  let skin=Math.max(face,ear,neck)
+  if((Y<-48||(Y<-2&&Math.abs(X)>102))&&s.hair!==2)skin*=clamp((gr-79)/50)
+  if(s.hair===2&&Y< -64)skin*=clamp((38-(gr-bl))/13)*clamp((red-gr-21)/17)
+  if(!s.male&&s.hair===2){
+    const m=bunMask[a0+3]/255;
+    if(Y< -50)skin=m*(.03+.97*clamp((41-(gr-bl))/12));
+    if(Y>=-50)skin=Math.max(skin,m);
+  }
+  if(s.male){
+      const maleSkin=Math.max(clamp((159-Math.abs(X))/11)*clamp((Y+172)/44)*clamp((182-Y)/8),clamp((1.2-Math.hypot((Math.abs(X)-176)/48,(Y-64)/57))/.16),clamp((59-Math.abs(X))/8)*clamp((Y-141)/15));
+      skin=maleSkin*(Y< -39 ? clamp((gr-76)/62)*clamp((60-gr+bl)/26) : 1)
+    }
+    let light=(red*.43+gr*.46+bl*.11)*lit;
+  if(s.tint){
+    let f=1-skin;
+    if(Y> -175&&Y< -56&&s.hair!==2&&red>200&&gr>128)f*=1-clamp((red-199)/21)
+    if(!s.male&&s.hair===2&&Y< -55){
+     f=1-bunMask[a0+3]/255*clamp((42-(gr-bl))/9);
+     if(Y< -64&&X< -58)f=Math.max(f,clamp((-X-67)/25)*clamp((-Y-64)/21))
+     if(Y< -74&&X> 58)f=Math.max(f,clamp((X-74)/29)*clamp((-Y-74)/22))
+    }
+    if(s.hair===2&&s.tint===2)f=0;
+    if(Y> -21&&Y<113&&Math.abs(X)<198&&skin>.04)f*=1-clamp((red-123)/60);
+    if(s.hair===0&&s.tint===2)light=light*.71+25;
+    if(s.hair===2&&s.tint!==2&&Y>= -55&&Y<0&&a>120)f=Math.max(f,clamp((gr-bl-26)/20));
+    red+=(light*hair[0]-red)*f;gr+=(light*hair[1]-gr)*f;bl+=(light*hair[2]-bl)*f
+  }
+  red*=1+(r0-1)*skin;gr*=1+(g0-1)*skin;bl*=1+(b0-1)*skin
+  if(cheek){let t=bell((a-91)/56)*bell((j-39)/31)*cheek;red+=(255-red)*t;gr*=1-t*.72;bl*=1-t*(s.blush===2?.92:.34)}
+  if(iris>0&&s.iris){let c0=Math.max(0,red+gr*.4);red+=(c0*hue[0]-red)*iris;gr+=(c0*hue[1]-gr)*iris;bl+=(c0*hue[2]-bl)*iris}
+  if(lips>0){red*=1+(R-1)*lips;gr*=1+(G-1)*lips;bl*=1+(B-1)*lips}
+  out[k]=red;out[k+1]=gr;out[k+2]=bl
+ }
+ ctx.putImageData(im,0,0);
+ if(headCache.size>=12)headCache.delete(headCache.keys().next().value)
+ headCache.set(key,cv);return cv;
+}
+function ear(c,which,x,y){
+ if(which===3)return;
+ c.save();c.translate(x,y)
+ const wire=gradient(c,-8,-10,9,12,which===1?silver:gold)
+ if(which===0){
+  jewel(c,0,0,6,gold);path(c,'M0 4v11',null,wire,3);jewel(c,0,20,11,pearl)
+ }else if(which===1){c.beginPath();c.ellipse(0,11,10,15,0,0,Math.PI*2);c.strokeStyle=wire;c.lineWidth=5;c.stroke()}
+ else {jewel(c,0,0,4,gold);path(c,'M-7 23Q0 14 0 1Q7 9 8 18',null,wire,2.2);for(const [x,y] of [[-6,21],[8,18]])jewel(c,x,y,8,['#fef1d1','#ba1e3a','#7e1119','#4a0405'])}
+ c.restore()
+}
+function glasses(c,n){
+ if(n===3)return;
+ let frame=gradient(c,0,-26,2,28,n===0?gold:n===1?['#bd4541','#61090e','#370609','#af3b39']:['#695549','#180f0f','#291715','#060507']);
+ let lens=gradient(c,0,-26,0,31,[['#67261572','#a4562d65','#ffd29636'],['#5e0d0cda','#aa2f2eaa','#f3897455'],['#25191877','#50322255','#ddd7c627']][n])
+ const shape=['M15 -5 C21 -27 91 -31 130 -27 C143 -23 134 -5 123 7 C100 35 31 38 17 14 Q12 6 15 -5Z','M12 -16 Q17 -23 66 -23 L135 -25 Q147 -24 141 -6 L132 18 Q129 26 115 26 L29 26 Q13 26 12 13 Z','M14 1 C14 -56 131 -56 131 -2 C131 56 14 60 14 1Z'][n]
+ c.save();c.translate(-5,9);c.rotate(-.061)
+ c.lineJoin='round';c.lineCap='round'
+ c.shadowColor='#17050136';c.shadowBlur=5;c.shadowOffsetY=5
+ path(c,'M-16 0 Q0 -13 16 0',null,frame,n===0?3:7)
+ for(const sign of [-1,1]){
+   c.save();c.scale(sign,1)
+   path(c,'M132 -11L155 -12L174 2',null,frame,n===0?3:6)
+   path(c,shape,lens,frame,[2.8,8.7,5.4][n])
+   c.shadowColor='transparent'
+   c.clip(new Path2D(shape));path(c,'M94 -38L48 35H69L111 -38Z','#fff0d112')
+   path(c,'M8 -7Q32 -25 126 -24',null,'#fffde37d',1.8)
+   c.restore()
+ }
+ c.restore()
+}
+function portrait(c,s){
+ const [,,ox,oy]=(s.male?boyHead:cutHead)[s.hair];
+ c.save();c.translate(598,321);c.rotate(s.male?-.04:-.071);const scale=s.male?.58:.61;c.scale(scale,scale);c.translate(0,s.male?-150:-128)
+ c.drawImage(makeFace(s),-ox,-oy)
+ ear(c,s.ear,s.male?174:150,s.male?102:83);if(s.hair!==0)ear(c,s.ear,s.male?-174:-150,s.male?110:91)
+ glasses(c,s.glasses);c.restore()
+}
+function sprite(c,kind,i,x,y,w,h,angle=0){
+ let [l,t,a,b]=box[kind][i];
+ c.save();c.translate(x,y);c.rotate(angle);c.drawImage(atlas[kind],l,t,a,b,-w/2,0,w,h);c.restore()
+}
+function leg(c,s,sign){
+ c.save();c.translate(600,0);c.scale(sign,1);c.translate(0,815);c.transform(1,0,sign<0?.099:.036,1,0,0);c.translate(0,-815)
+ const d='M 0 816 Q 4 925 25 1020 Q 28 1034 25 1062 Q 21 1082 30 1152 L 40 1240 L 92 1240 L 94 1180 Q 99 1143 104 1125 Q 107 1083 99 1048 Q 92 1026 98 998 Q 117 875 104 815 Z'
+ const g=gradient(c,7,1027,110,1017,[
+ ['#2a1816','#422a25','#553935','#513531','#342525'],
+ ['#17171a','#302f34','#434248','#353539','#242527'],
+ ['#9d897b','#ded0bf','#fcf2e1','#efddc9','#b7a396'],
+ ['#491724','#85262f','#a2343a','#852733','#4b141d']][s.sock])
+ c.beginPath();c.rect(0,790,220,[257,348,329,400][s.shoes]);c.clip();path(c,d,g);c.clip(new Path2D(d))
+ c.fillStyle=gradient(c,80,876,80,1028,['#1905009e','#15070450','#0000']);c.fillRect(0,810,250,320)
+ c.restore()
+}
+function boots(c,s){
+ const i=s.shoes,[l,t,a,b]=box.shoes[i], split=[313,936,316,935][i], w=[114,154,128,162][i],h=[343,251,280,213][i];
+ const margin=sign=>s.leg==='pants'?[87,83,87,88][s.pants]:(sign<0?107:81);
+ for(const sign of [-1,1]){
+   let left=sign<0?l:split,right=sign<0?split:l+a;
+   c.save();c.translate(600+sign*margin(sign),1368);c.rotate(s.leg==="skirt"&&sign<0?.064:sign*-.023)
+   c.drawImage(atlas.shoes,left,t,right-left,b,-w/2,-h,w,h)
+   c.restore()
+ }
+}
+function garment(c,s){
+ const isSkirt=s.leg==='skirt';
+ if(isSkirt){leg(c,s,-1);leg(c,s,1)}
+ boots(c,s)
+ if(isSkirt){
+   const i=s.skirt;sprite(c,'skirt',i,600,662,[369,401,395,364][i],[283,275,301,270][i])
+ }else{
+   const i=s.pants;sprite(c,'pants',i,600,662,[342,372,349,344][i],[643,613,646,639][i])
+ }
+ const b=s.bag;
+
+ const i=s.top
+ c.save();c.shadowColor='#1c0b0355';c.shadowBlur=8;c.shadowOffsetY=7;
+ if(s.male&&!i)sprite(c,'maleTop',0,600,349,412,359);else sprite(c,'upper',i,[594,600,595,600][i],[362,362,356,355][i],[391,389,394,398][i],[335,334,349,347][i]);c.restore()
+ // The neck is tucked behind the lip of each collar.
+ c.save()
+ const end=s.male&&!i?391:[380,378,378,394][i]
+ c.clip(new Path2D('M549 338L560 '+(end-10)+'Q600 '+(end+8)+' 644 '+(end-10)+'L646 338Z'))
+ c.translate(600,end-2)
+ c.fillStyle=gradient(c,-32,0,34,0,[['#8f4e36','#d88e73','#e7a68f','#e9a890','#bd735b'],['#9f6550','#ebb29c','#f6c2b0','#eeb8a3','#bd8468'],['#713e2d','#ae7059','#cd846f','#c18564','#995f46'],['#4f2e25','#835345','#985743','#8e5039','#764433']][s.skin])
+ c.beginPath();c.moveTo(-28,-44);c.lineTo(26,-44);c.quadraticCurveTo(23,-10,34,5);c.lineTo(-35,5);c.quadraticCurveTo(-25,-15,-28,-44);c.fill()
+ c.clip();c.fillStyle=gradient(c,0,-41,0,0,["#501e0b7f","#6b2a1133","#8b462a00"]);c.fillRect(-40,-46,80,50);c.restore()
+ if(b<4){c.save();c.translate([469,475,470,468][b], [570,570,570,570][i]);c.rotate(.077)
+   c.shadowColor='#1508014d';c.shadowBlur=7;c.shadowOffsetY=6;
+   c.clip(new Path2D('M -171 -24 L -72 -24 Q -54 71 -10 92 L 130 86 L130 315 L-171 315 Z'))
+   sprite(c,'bag',b,0,0,[199,195,184,186][b],[249,216,212,215][b]);c.restore()
+   c.save(); c.translate([469,475,470,468][b],570);c.rotate(.077)
+   const hh=[249,216,212,215][b],ww=[199,195,184,186][b];
+   c.clip(new Path2D('M-21 -5L131 -5 L131 125L-6 125 Q6 40 -21 -5 Z'))
+   c.shadowColor='#23110640';c.shadowBlur=4;c.shadowOffsetY=4;sprite(c,'bag',b,0,0,ww,hh);c.restore()
+ }
+}
+function drawDoll(canvas,s){
+ let c=canvas.getContext('2d');c.clearRect(0,0,canvas.width,canvas.height)
+ c.save();c.scale(canvas.width/1200,canvas.height/1400);c.imageSmoothingQuality='high';
+ for(let d of [-1,1]){
+  const x=600+d*85;c.save();c.translate(x,1357);c.scale(1,.2);
+  const g=c.createRadialGradient(0,0,12,0,0,94);g.addColorStop(0,'#130b0585');g.addColorStop(.72,'#10090241');g.addColorStop(1,'#0d060400');ellipse(c,0,0,96,96,g);c.restore()
+ }
+ portrait(c,s);garment(c,s);c.restore()
+}
+function drawThumb(canvas,state,key,i){
+ let c=canvas.getContext('2d');c.imageSmoothingQuality='high';const s={...state,[key]:i}
+ const kind=key==='top'?(s.male&&!i?'maleTop':'upper'):key;
+ if((kind==='bag'&&i===4)||((key==='glasses'||key==='ear')&&i===3)){
+   c.strokeStyle='#83786a';c.lineWidth=5;c.beginPath();c.arc(120,120,49,0,Math.PI*2);c.moveTo(85,155);c.lineTo(155,85);c.stroke();return
+ }
+ if(box[kind]){
+   const [,,a,b]=box[kind][i],k=Math.min(207/a,203/b);
+   sprite(c,kind,i,120,120-b*k/2,a*k,b*k);return
+ }
+ if(key==='sock'){
+   c.save();c.translate(122,119);c.rotate(.16);
+   c.shadowColor='#3e281728';c.shadowBlur=6;c.shadowOffsetY=6;
+   const shade=shades[i],g=gradient(c,-60,0,45,0,[shade,shade,shade]);
+   const shape='M -37 -86 Q 8 -82 56 -89 L 55 14 Q 60 50 36 64 L -36 93 C -78 101 -95 56 -64 39 L -33 16 Q -27 8 -31 -15Z';
+   path(c,shape,shade);c.shadowColor='transparent';c.clip(new Path2D(shape))
+   c.fillStyle=gradient(c,-43,0,59,0,['#291f1f57','#ffffff14','#ffffff32','#1107073e']);c.fillRect(-111,-115,220,220)
+   path(c,'M-46 -62 Q6 -57 67 -67',null,'#1006064a',2);
+   for(let x=-40;x<=60;x+=5)path(c,'M'+x+' -90v29',null,'#22121646',1.6);
+   path(c,'M-67 36Q-31 53 -43 106 M20 66Q25 28 61 23',null,'#fdf9f536',2)
+   c.restore();return
+ }
+ if(key==='glasses'){c.translate(122,120);c.scale(.63,.63);glasses(c,i);return}
+ if(key==='ear'){c.translate(120,86);c.scale(4,4);ear(c,i,0,0);return}
+ s.glasses=3;s.ear=3
+ const [,,ox,oy]=(s.male?boyHead:cutHead)[s.hair]
+ c.translate(120,120);const g=['hair','tint'].includes(key)?[.37,s.hair===0&&!s.male?-75:0,-48]:['eye','iris','brow'].includes(key)?[1.28,-74,-31]:key==='nose'?[1.85,-5,28]:['mouth','lip'].includes(key)?[1.76,6,71]:[.56,0,-20]
+ c.scale(g[0],g[0]);c.drawImage(makeFace(s),-ox-g[1],-oy-g[2])
+}
+window.exportDoll=async s=>{
+ const cv=off(1160,1640),c=cv.getContext('2d');
+ c.fillStyle=gradient(c,0,0,0,1640,['#3d3530','#2d2927']);c.fillRect(0,0,1160,1640)
+ c.fillStyle='#ffeed80c';for(let i=0;i<1640;i+=62){c.fillRect(i,0,2,1640);c.fillRect(0,i,1160,2)}
+ ellipse(c,580,1515,390,62,'#231d19');ellipse(c,580,1492,390,55,'#554b44');
+ const fig=off(1200,1400);drawDoll(fig,s);c.drawImage(fig,-20,136);
+ c.fillStyle='#f6efe5';c.font='600 24px sans-serif';c.fillText('B E I J I N G',50,72);c.font='bold 40px sans-serif';c.fillText('下班我先飞',48,130)
+ const a=document.createElement('a');a.download='下班我先飞-我的造型.png';a.href=cv.toDataURL('image/png');a.click()
+}
+
+</script>
+<script>
+(async()=>{
+'use strict';
+const $=id=>document.getElementById(id),room=$('room'),view=$('viewarea'),canvas=$('doll'),modes=[...$('modebar').children],storeKey='bj.wardrobe.studio.female.v1';
+let toastTimeout=0,category=0,index=0,cam=0,oldCam=0;
+const history=[],remember=[];
+function pop(t){clearTimeout(toastTimeout);$('toast').textContent=t;$('toast').classList.add('on');toastTimeout=setTimeout(()=>$('toast').classList.remove('on'),1700)}
+const button=(label,pressed,action)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(pressed));b.addEventListener('click',action);return b
+};
+function mode(n){cam=Math.max(0,Math.min(2,Number(n)||0));view.dataset.mode=cam;modes.forEach((x,i)=>x.setAttribute('aria-pressed',i===cam))}
+function measure(){
+ let r=view.clientWidth/Math.max(1,Math.min(view.clientHeight,view.clientWidth*1.866));
+ view.style.setProperty('--half',Math.min(1.76,r*2.27));view.style.setProperty('--face',Math.min(3.05,r*3.02))
+}
+function showPanel(){room.classList.remove('collapsed');mode(oldCam)}
+function toggleFull(){
+ const active=room.classList.toggle('focus'),name=active?'退出全屏':'全屏预览';
+ $('expand').setAttribute('aria-label',name);$('expand').title=name;
+ $('expand').querySelector('use').setAttribute('href',active?'#min':'#max')
+}
+try{
+ const items=groups.flatMap(g=>g.items);
+ const base={leg:'skirt',male:false};items.forEach(o=>base[o.key]=0);
+
+ const boy={...base,male:true,leg:'pants',pants:2,shoes:1,bag:4,ear:1};
+ const memory=[{...base},{...boy}];
+ function cleanse(saved,sex){
+   const o={...memory[sex]};
+   if(saved){
+    for(const it of items){const n=saved[it.key];if(Number.isInteger(n)&&n>=0&&n<it.options.length)o[it.key]=n}
+    if(['skirt','pants'].includes(saved.leg))o.leg=saved.leg
+   }
+   return o;
+ }
+ const parentData=window.parent.getLookData?window.parent.getLookData():{};
+ let sex=parentData.male?1:0;
+ for(let i=0;i<2;i++)memory[i]=cleanse(parentData.outfits?.[i],i)
+ let state={...memory[sex]};
+ const updateSex=()=>{
+   $('girl').setAttribute('aria-pressed',String(!sex));$('boy').setAttribute('aria-pressed',String(!!sex))
+   canvas.setAttribute('aria-label',sex?'男生造型预览':'女生造型预览')
+   items.find(o=>o.key==='top').options[0]=sex?'橄榄绿飞行夹克':'奶油羊羔绒'
+   items.find(o=>o.key==='hair').options=sex?['焦糖卷发','黑色短发','浅金中分','酒红碎发']:['丝绒高马尾','法式短卷','双丸子','狼尾短发']
+ }
+ updateSex()
+ const switchTo=n=>{
+   if(n===sex)return;
+   memory[sex]={...state};sex=n;state={...memory[n]};updateSex();history.length=0;remember.length=0;render();enter(0)
+ };
+ $('save').lastChild.textContent=parentData.flying?'保存，继续飞行':'保存，选路线';
+ await initDoll();
+ const picked=()=>groups[category].items[index];
+ const isLeg=k=>k==='pants'||k==='skirt';
+ const current=(k,i)=>state[k]===i&&(!isLeg(k)||state.leg===k);
+ const render=()=>{drawDoll(canvas,state);$('undo').disabled=!history.length};
+ function change(update){
+   const next={...state,...update};
+   if(Object.keys(next).every(k=>next[k]===state[k]))return;
+   history.push(state);if(history.length>40)history.shift();state=next;render()
+ }
+ function select(i){
+   const k=picked().key;change(isLeg(k)?{leg:k,[k]:i}:{[k]:i});
+   Array.from($('cards').children).forEach((b,j)=>b.setAttribute('aria-pressed',current(k,j)));
+   const b=$('cards').children[i];reveal(b); if(k==='sock'&&state.leg==='pants')pop('长裤遮住了袜子，换上裙子可查看');
+ }
+ function reveal(b){if(!b)return;const wrap=b.parentElement,r=b.getBoundingClientRect(),v=wrap.getBoundingClientRect();if(r.right>v.right||r.left<v.left)wrap.scrollLeft+=r.x-v.x+(r.width-v.width)/2}
+ function gallery(){
+   const o=picked(),container=$('cards');container.replaceChildren();container.scrollLeft=0;
+   o.options.forEach((option,i)=>{
+     const label=typeof option==='string'?option:(option.label||option.name||o.name+' '+(i+1));
+     const b=button('',current(o.key,i),()=>select(i));b.className='piece';b.title=label;b.setAttribute('aria-label',label);
+     const tile=document.createElement('canvas');tile.width=tile.height=240;b.append(tile);
+     const check=document.createElement('span');check.className='tick';check.innerHTML='<svg class="glyph"><use href="#yes"/></svg>';b.append(check);container.append(b);
+     drawThumb(tile,{...state},o.key,i);
+   });
+   reveal(container.querySelector('[aria-pressed=true]'))
+ }
+ function display(item){
+   index=item;remember[category]=item;
+   const bar=$('sub');Array.from(bar.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===item));
+   reveal(bar.children[item]);
+   const o=picked(),v=o.view??(category===0?0:2);
+   mode(({full:0,half:1,face:2})[v]??v);gallery()
+ }
+ function enter(i){
+   category=i;Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+   const bar=$('sub');bar.replaceChildren();bar.scrollLeft=0;
+   groups[i].items.forEach((o,j)=>bar.append(button(o.name,false,()=>display(j))));
+   display(remember[i]||0)
+ }
+ groups.forEach((g,i)=>$('tabs').append(button(g.label,i===0,()=>enter(i))));
+ modes.forEach((b,i)=>b.onclick=()=>mode(i));
+ $('undo').onclick=()=>{if(history.length){state=history.pop();render();gallery()}};
+ $('dice').onclick=()=>{const random={leg:Math.random()<.5?'skirt':'pants'};for(const o of items)random[o.key]=Math.floor(Math.random()*o.options.length);change(random);gallery();mode(0)};
+ $('start').onclick=()=>{change(sex?boy:base);remember.length=0;enter(0);mode(0);pop('已还原初始造型')};
+
+ $('boy').onclick=()=>switchTo(1);$('girl').onclick=()=>switchTo(0);
+ $('save').onclick=()=>{
+   memory[sex]={...state};
+   if(parent.commitLook)parent.commitLook({male:!!sex,outfits:memory.map(o=>({...o}))})
+ };
+ if(typeof window.exportDoll==='function'){
+   $('export').hidden=false;$('export').onclick=async()=>{try{await window.exportDoll({...state})}catch{pop('暂时无法导出图片')}}
+ }
+ $('close').onclick=()=>parent.leaveLook?.();
+ $('open').onclick=showPanel;$('expand').onclick=toggleFull;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(room.classList.contains('focus'))toggleFull();else parent.leaveLook?.()}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$('undo').click()}});
+ for(const id of ['sub','cards']){$(id).addEventListener('wheel',e=>{if(e.currentTarget.scrollWidth>e.currentTarget.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();e.currentTarget.scrollLeft+=e.deltaY}},{passive:false})}
+ new ResizeObserver(measure).observe(view);measure();render();enter(0);$('loading').hidden=true;parent.lookIsReady?.()
+}catch(e){console.error(e);$('loading').innerHTML='<div>衣橱加载中断<button class="retry">重新加载</button><button style="margin:auto">返回</button></div>';$('loading').querySelector('.retry').onclick=()=>parent.retryLook();$('loading').querySelectorAll('button')[1].onclick=()=>parent.leaveLook()}
+})();
+</script>
+</body>
+</html>
